@@ -1,0 +1,76 @@
+#electronics-builder {
+  width: min(62rem, calc(100% - 20px));
+  max-height: 92dvh;
+  overflow: auto;
+  padding: clamp(12px, 3vw, 24px);
+  border: 1px solid #9aafcc;
+  border-radius: 18px;
+  color: #122742;
+  background: #f8fbff;
+}
+
+#electronics-builder::backdrop { background: #0b1739b5; }
+#electronics-builder header, #eb-palette, .eb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+#electronics-builder header { justify-content: space-between; }
+#electronics-builder h2 { font-size: clamp(1.2rem, 4vw, 1.65rem); margin: 0; }
+#electronics-builder p, #electronics-builder details { margin: 10px 0; }
+#electronics-builder label { display: block; font-weight: 700; }
+#electronics-builder input, #electronics-builder button, #electronics-builder select {
+  min-height: 44px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid #a0b3cb;
+  color: #122742;
+  background: white;
+  font-size: .9rem;
+}
+#eb-name { width: min(100%, 28rem); margin: 4px 0 10px; }
+#eb-canvas {
+  position: relative;
+  min-height: 360px;
+  margin-top: 12px;
+  border: 1px solid #a0b3cb;
+  border-radius: 12px;
+  background: radial-gradient(#abbfd5 1px, #edf4fc 1px) 0 0 / 16px 16px;
+  overflow: hidden;
+}
+#eb-wires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#eb-wires path { fill: none; stroke-width: 3; }
+#eb-board {
+  position: absolute;
+  top: 15px;
+  left: 7px;
+  width: 78px;
+  min-height: 128px;
+  padding: 8px;
+  border-radius: 8px;
+  background: #146460;
+  color: #fff;
+  overflow-wrap: anywhere;
+  font-size: .8rem;
+}
+#eb-board small, #eb-board span { display: block; margin-top: 6px; color: #fff; }
+#electronics-builder .eb-part {
+  position: absolute;
+  width: 132px;
+  padding: 4px;
+  border: 2px solid var(--part-color);
+  border-radius: 10px;
+  background: white;
+}
+#electronics-builder .eb-part > * { display: block; width: 100%; margin: 0 0 3px; }
+#electronics-builder .eb-part .eb-handle {
+  touch-action: none;
+  cursor: grab;
+  font-weight: 700;
+  color: #fff !important;
+  background: var(--part-color) !important;
+  white-space: normal;
+}
+#electronics-builder .eb-part .eb-handle:active { cursor: grabbing; }
+#eb-run { color: #fff !important; background: #155a6b !important; }

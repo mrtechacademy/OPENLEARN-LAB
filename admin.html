@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OPENLEARN LAB — Admin dashboard</title>
+    <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <link rel="stylesheet" href="css/premium.css?v=20261109-1" />
+      <link rel="stylesheet" href="css/readable-colors.css?v=20261110" />
+  </head>
+  <body class="bg-slate-100 min-h-screen font-sans text-slate-800 admin-page">
+    <header class="bg-slate-900 text-white px-4 py-3 flex items-center gap-3">
+      <a href="index.html" class="text-sm text-slate-300 hover:text-white">← Back to the site</a>
+      <h1 class="font-extrabold flex-1 text-center">🛡️ OPENLEARN LAB — Admin dashboard</h1>
+      <span id="who" class="text-xs text-slate-300"></span>
+    </header>
+    <main class="max-w-6xl mx-auto p-4">
+      <div id="login" class="hidden max-w-sm mx-auto mt-10 bg-white rounded-2xl shadow p-6">
+        <h2 class="text-lg font-extrabold mb-1">Admin sign in</h2>
+        <p class="text-sm text-slate-500 mb-4">
+          The first account created on this server is the admin.
+        </p>
+        <form
+          onsubmit="
+            event.preventDefault();
+            login();
+          "
+          class="space-y-2"
+        >
+          <input id="n" placeholder="Name" class="w-full border rounded-xl px-3 py-2 text-sm" />
+          <input
+            id="p"
+            type="password"
+            placeholder="Password"
+            class="w-full border rounded-xl px-3 py-2 text-sm"
+          />
+          <button class="w-full bg-slate-900 text-white font-bold py-2.5 rounded-xl">
+            Sign in
+          </button>
+        </form>
+        <p id="err" class="text-sm text-rose-600 mt-2"></p>
+      </div>
+      <div id="dash" class="hidden">
+        <div id="stats" class="grid grid-cols-2 md:grid-cols-7 gap-3 mb-5"></div>
+        <div class="bg-white rounded-2xl shadow p-4">
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <h2 class="font-extrabold flex-1">🐞 Bug reports &amp; feedback</h2>
+            <select id="fk" onchange="draw()" class="border rounded-lg px-2 py-1 text-sm">
+              <option value="">All kinds</option>
+              <option value="bug">🐞 Bugs</option>
+              <option value="problem">⚠️ Problems</option>
+              <option value="idea">💡 Ideas</option>
+              <option value="praise">❤️ Praise</option>
+            </select>
+            <select id="fs" onchange="draw()" class="border rounded-lg px-2 py-1 text-sm">
+              <option value="">Any status</option>
+              <option>open</option>
+              <option>fixed</option>
+              <option>closed</option>
+            </select>
+            <input
+              id="fq"
+              oninput="draw()"
+              placeholder="Search…"
+              class="border rounded-lg px-2 py-1 text-sm"
+            />
+            <button
+              onclick="exportJson()"
+              class="bg-slate-100 hover:bg-slate-200 rounded-lg px-3 py-1 text-sm font-bold"
+            >
+              ⬇️ Export
+            </button>
+            <button
+              onclick="load()"
+              class="bg-slate-100 hover:bg-slate-200 rounded-lg px-3 py-1 text-sm font-bold"
+            >
+              ↻ Refresh
+            </button>
+          </div>
+          <div id="list" class="space-y-2"></div>
+        </div>
+        <div class="bg-white rounded-2xl shadow p-4 mt-5">
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <h2 class="font-extrabold flex-1">👥 Accounts</h2>
+            <input
+              id="uq"
+              oninput="drawUsers()"
+              placeholder="Find a name…"
+              class="border rounded-lg px-2 py-1 text-sm"
+            />
+            <a
+              href="/api/admin/backup"
+              onclick="
+                event.preventDefault();
+                backup();
+              "
+              class="bg-slate-100 hover:bg-slate-200 rounded-lg px-3 py-1 text-sm font-bold"
+              >💾 Back up all data</a
+            >
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead>
+                <tr class="text-left text-xs text-slate-500 border-b">
+                  <th class="py-2">Name</th>
+                  <th>Role</th>
+                  <th>Joined</th>
+                  <th>Last seen</th>
+                  <th>Synced</th>
+                  <th class="text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="ulist"></tbody>
+            </table>
+          </div>
+          <p id="umsg" class="text-sm mt-2"></p>
+        </div>
+        <div class="bg-white rounded-2xl shadow p-4 mt-5 text-sm text-slate-600">
+          <h2 class="font-extrabold text-slate-900 mb-2">🤖 Site AI setup</h2>
+          <p>
+            Signed-in learners use Gemini through this server. Set the private
+            <code class="bg-slate-100 px-1 rounded">GEMINI_API_KEY</code> environment variable
+            before starting the server, or put
+            <code class="bg-slate-100 px-1 rounded">{ "geminiKey": "…" }</code> in
+            <code class="bg-slate-100 px-1 rounded">server\data\config.json</code> and restart it.
+            Never enter the key in a browser or share it in chat. Each learner is limited to 60 AI
+            requests per hour. Gemini conversation storage is disabled for these requests.
+          </p>
+        </div>
+        <div class="bg-white rounded-2xl shadow p-4 mt-5 text-sm text-slate-600">
+          <h2 class="font-extrabold text-slate-900 mb-2">
+            🔑 Google sign-in setup <span id="gstate" class="text-xs font-bold ml-2"></span>
+          </h2>
+          <p class="mb-2">
+            Let learners sign in with their Google account. You need a free
+            <b>OAuth Client ID</b> from Google (5 minutes, once):
+          </p>
+          <ol class="list-decimal ml-5 space-y-1 mb-3">
+            <li>
+              Open
+              <a
+                href="https://console.cloud.google.com/apis/credentials"
+                target="_blank"
+                rel="noopener"
+                class="underline text-violet-700"
+                >Google Cloud Console → Credentials</a
+              >
+              and sign in. Create a project if asked (any name, e.g. “OPENLEARN LAB”).
+            </li>
+            <li>
+              If asked, set up the <b>OAuth consent screen</b>: User type <b>External</b>, app name
+              “OPENLEARN LAB”, your email, then Save. Add test users while the app is in testing.
+            </li>
+            <li>
+              Click <b>+ Create credentials → OAuth client ID</b>, type <b>Web application</b>.
+            </li>
+            <li>
+              Under <b>Authorized JavaScript origins</b> add
+              <code class="bg-slate-100 px-1 rounded" id="gorigin"></code> as its own entry.
+              For localhost testing, add <code class="bg-slate-100 px-1 rounded">http://localhost</code>
+              as a second entry. Use one origin per row, with no path or trailing slash.
+            </li>
+            <li>
+              Click <b>Create</b>, copy the <b>Client ID</b> (ends with
+              <code class="bg-slate-100 px-1 rounded">.apps.googleusercontent.com</code>) and paste
+              it here:
+            </li>
+          </ol>
+          <form
+            onsubmit="
+              event.preventDefault();
+              saveGoogle();
+            "
+            class="flex flex-wrap gap-2"
+          >
+            <input
+              id="gcid"
+              placeholder="1234567890-abc….apps.googleusercontent.com"
+              class="flex-1 min-w-[16rem] border rounded-xl px-3 py-2 text-sm font-mono"
+            />
+            <button class="bg-slate-900 text-white font-bold px-4 py-2 rounded-xl">Save</button>
+            <button
+              type="button"
+              onclick="
+                gcid.value = '';
+                saveGoogle();
+              "
+              class="bg-slate-100 hover:bg-slate-200 font-bold px-4 py-2 rounded-xl"
+            >
+              Turn off
+            </button>
+          </form>
+          <p id="gmsg" class="text-sm mt-2"></p>
+          <p class="text-xs text-slate-400 mt-2">
+            The Client ID is public (it is not a secret). The server checks every Google sign-in
+            with Google before letting anyone in. A Google account becomes a normal OPENLEARN LAB
+            account; learners can add a password later.
+          </p>
+        </div>
+      </div>
+    </main>
+    <script>
+      let token = localStorage.getItem('olab_token'),
+        items = [];
+      const esc = (s) =>
+        String(s == null ? '' : s)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+      async function api(path, opts) {
+        opts = opts || {};
+        const r = await fetch('/api' + path, {
+          method: opts.method || 'GET',
+          headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+          body: opts.body ? JSON.stringify(opts.body) : undefined,
+        });
+        const d = await r.json().catch(() => null);
+        if (!r.ok) throw Object.assign(new Error((d && d.error) || r.status), { status: r.status });
+        return d;
+      }
+      async function login() {
+        try {
+          const r = await fetch('/api/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              name: n.value,
+              password: p.value,
+              device: {
+                id: localStorage.getItem('olab_device') || '',
+                type: 'computer',
+                name: 'Admin dashboard',
+              },
+            }),
+          });
+          const d = await r.json();
+          if (!r.ok) throw new Error(d.error);
+          token = d.token;
+          localStorage.setItem('olab_token', token);
+          localStorage.setItem('olab_user', JSON.stringify(d.user));
+          start();
+        } catch (e) {
+          err.textContent = e.message;
+        }
+      }
+      async function start() {
+        try {
+          const me = await api('/auth/me');
+          if (me.pending) {
+            login_.show(
+              '🔐 This device is not verified yet. Open the main site — it shows how to verify it (Approve from another device, the 6-digit code, or your recovery code). Then reload this page.',
+            );
+            return;
+          }
+          if (me.user.role !== 'admin') {
+            login_.show('This account is not an admin.');
+            return;
+          }
+          meId = me.user.id;
+          who.textContent = (me.user.avatar || '👤') + ' ' + me.user.name;
+          dash.classList.remove('hidden');
+          document.getElementById('login').classList.add('hidden');
+          load();
+        } catch (e) {
+          login_.show(e.status === 401 ? '' : e.message);
+        }
+      }
+      const login_ = {
+        show(msg) {
+          document.getElementById('login').classList.remove('hidden');
+          dash.classList.add('hidden');
+          err.textContent = msg || '';
+        },
+      };
+      async function load() {
+        const s = await api('/admin/stats');
+        const card = (n, l, c) =>
+          `<div class="bg-white rounded-2xl shadow p-4"><div class="text-2xl font-extrabold ${c || ''}">${n}</div><div class="text-xs text-slate-500">${l}</div></div>`;
+        stats.innerHTML =
+          card(s.users, 'Accounts') +
+          card(s.active7, 'Active this week') +
+          card(s.synced, 'Synced learners') +
+          card(s.feedback, 'Reports') +
+          card(s.open, 'Open reports', 'text-rose-600') +
+          card(s.scores, 'Leaderboard scores') +
+          card(s.ai ? '🟢 On' : '⚪ Off', 'Site AI');
+        items = (await api('/feedback')).slice().reverse();
+        draw();
+        loadUsers();
+        loadGoogle();
+      }
+      function draw() {
+        const k = fk.value,
+          st = fs.value,
+          q = fq.value.toLowerCase();
+        const show = items.filter(
+          (r) =>
+            (!k || r.kind === k) &&
+            (!st || r.status === st) &&
+            (!q || (r.text + ' ' + r.where + ' ' + r.user).toLowerCase().includes(q)),
+        );
+        list.innerHTML = show.length
+          ? show
+              .map(
+                (
+                  r,
+                ) => `<div class="border rounded-xl p-3 ${r.status === 'open' ? 'border-rose-200' : 'border-slate-200'}">
+    <div class="flex flex-wrap items-center gap-2 text-xs"><b>${{ bug: '🐞 Bug', problem: '⚠️ Problem', idea: '💡 Idea', praise: '❤️ Praise' }[r.kind] || esc(r.kind)}</b><span class="text-slate-500">${new Date(r.t).toLocaleString()}</span><span class="text-slate-500">by ${esc(r.user)}</span>${r.stars ? '<span>' + '⭐'.repeat(r.stars) + '</span>' : ''}
+      <select onchange="setStatus('${r.id}',this.value)" class="ml-auto border rounded px-1">${['open', 'fixed', 'closed'].map((x) => `<option ${r.status === x ? 'selected' : ''}>${x}</option>`).join('')}</select></div>
+    <div class="text-xs text-slate-500 mt-1">${esc(r.where)}</div><div class="text-sm mt-1 whitespace-pre-wrap">${esc(r.text)}</div>
+    ${r.diag ? `<details class="text-xs text-slate-500 mt-1"><summary>Technical details</summary><pre class="whitespace-pre-wrap">${esc(JSON.stringify(r.diag, null, 2))}</pre></details>` : ''}</div>`,
+              )
+              .join('')
+          : '<p class="text-sm text-slate-400 text-center py-6">No reports match.</p>';
+      }
+      async function setStatus(id, status) {
+        await api('/feedback/' + id, { method: 'POST', body: { status } });
+        const r = items.find((x) => x.id === id);
+        if (r) r.status = status;
+        draw();
+      }
+      function exportJson() {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(
+          new Blob([JSON.stringify(items, null, 2)], { type: 'application/json' }),
+        );
+        a.download = 'openlearn-reports.json';
+        a.click();
+      }
+      async function loadGoogle() {
+        gorigin.textContent = location.origin;
+        try {
+          const c = await api('/admin/config');
+          gcid.value = c.googleClientId || '';
+          gcid.disabled = c.googleFromEnv;
+          gstate.textContent = c.googleClientId ? '🟢 On' : '⚪ Off';
+          gstate.className =
+            'text-xs font-bold ml-2 ' + (c.googleClientId ? 'text-emerald-600' : 'text-slate-400');
+          if (c.googleFromEnv) {
+            gmsg.textContent = 'Set by the GOOGLE_CLIENT_ID environment variable on the server.';
+          }
+        } catch (e) {}
+      }
+      async function saveGoogle() {
+        try {
+          const c = await api('/admin/config', {
+            method: 'POST',
+            body: { googleClientId: gcid.value.trim() },
+          });
+          gmsg.className = 'text-sm mt-2 text-emerald-700';
+          gmsg.textContent = c.googleClientId
+            ? '✅ Saved. The “Sign in with Google” button now appears in the account window (reload the site).'
+            : 'Google sign-in is turned off.';
+          loadGoogle();
+        } catch (e) {
+          gmsg.className = 'text-sm mt-2 text-rose-600';
+          gmsg.textContent = '⚠️ ' + e.message;
+        }
+      }
+      let users = [],
+        meId = null;
+      async function loadUsers() {
+        users = await api('/admin/users');
+        drawUsers();
+      }
+      const ago = (t) => {
+        if (!t) return '—';
+        const m = (Date.now() - new Date(t)) / 60000;
+        return m < 60
+          ? Math.max(1, Math.round(m)) + ' min ago'
+          : m < 1440
+            ? Math.round(m / 60) + ' h ago'
+            : Math.round(m / 1440) + ' days ago';
+      };
+      function drawUsers() {
+        const q = uq.value.toLowerCase();
+        ulist.innerHTML =
+          users
+            .filter((u) => !q || u.name.toLowerCase().includes(q))
+            .map(
+              (u) => `<tr class="border-b last:border-0">
+    <td class="py-2 font-bold">${esc(u.avatar || '🙂')} ${esc(u.name)}${u.google ? ' <span title="Signs in with Google" class="text-[10px] bg-sky-100 text-sky-700 rounded px-1">Google</span>' : ''}${u.id === meId ? ' <span class="text-xs text-slate-400">(you)</span>' : ''}</td>
+    <td><select onchange="setRole('${u.id}',this.value)" ${u.id === meId ? 'disabled' : ''} class="border rounded px-1 text-xs"><option ${u.role === 'learner' ? 'selected' : ''}>learner</option><option ${u.role === 'admin' ? 'selected' : ''}>admin</option></select></td>
+    <td class="text-xs text-slate-500">${u.created ? new Date(u.created).toLocaleDateString() : '—'}</td><td class="text-xs text-slate-500">${ago(u.lastSeen)}</td><td>${u.synced ? '☁️' : ''}</td>
+    <td class="text-right whitespace-nowrap">${u.id === meId ? '' : `<button onclick="resetPw('${u.id}','${esc(u.name)}')" class="text-xs bg-amber-100 hover:bg-amber-200 rounded px-2 py-1 font-bold">🔑 Reset password</button> <button onclick="delUser('${u.id}','${esc(u.name)}')" class="text-xs bg-rose-100 hover:bg-rose-200 text-rose-700 rounded px-2 py-1 font-bold">🗑 Delete</button>`}</td></tr>`,
+            )
+            .join('') ||
+          '<tr><td colspan="6" class="py-4 text-center text-slate-400">No accounts.</td></tr>';
+      }
+      const umsgSet = (t, ok) => {
+        umsg.textContent = t;
+        umsg.className = 'text-sm mt-2 ' + (ok ? 'text-emerald-700' : 'text-rose-600');
+      };
+      async function setRole(id, role) {
+        try {
+          await api('/admin/users/' + id, { method: 'POST', body: { role } });
+          umsgSet('✅ Role changed.', true);
+        } catch (e) {
+          umsgSet('⚠️ ' + e.message);
+        }
+        loadUsers();
+      }
+      async function resetPw(id, name) {
+        if (
+          !confirm(
+            'Reset the password for ' +
+              name +
+              '? They will be signed out and need the temporary password you get next.',
+          )
+        )
+          return;
+        try {
+          const r = await api('/admin/users/' + id, {
+            method: 'POST',
+            body: { resetPassword: true },
+          });
+          umsgSet(
+            '🔑 Temporary password for ' +
+              name +
+              ': ' +
+              r.tempPassword +
+              '  — give it to them privately; they can change it on their account page.',
+            true,
+          );
+        } catch (e) {
+          umsgSet('⚠️ ' + e.message);
+        }
+      }
+      async function delUser(id, name) {
+        if (
+          !confirm(
+            'Delete the account "' +
+              name +
+              '" and all its saved progress and scores? This cannot be undone.',
+          )
+        )
+          return;
+        try {
+          await api('/admin/users/' + id, { method: 'POST', body: { delete: true } });
+          umsgSet('🗑 Deleted ' + name + '.', true);
+          loadUsers();
+          load();
+        } catch (e) {
+          umsgSet('⚠️ ' + e.message);
+        }
+      }
+      async function backup() {
+        try {
+          const d = await api('/admin/backup');
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(
+            new Blob([JSON.stringify(d, null, 2)], { type: 'application/json' }),
+          );
+          a.download = 'openlearn-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+          a.click();
+          umsgSet(
+            '💾 Backup downloaded. Keep it somewhere safe — it contains every account.',
+            true,
+          );
+        } catch (e) {
+          umsgSet('⚠️ ' + e.message);
+        }
+      }
+      token ? start() : login_.show('');
+    </script>
+  </body>
+</html>

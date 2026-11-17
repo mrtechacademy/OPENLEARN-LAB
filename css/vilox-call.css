@@ -1,0 +1,128 @@
+/* Full-screen call. Scoped so the rest of the site's palette stays independent. */
+#call-ui {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: radial-gradient(ellipse at 50% 45%, #33236b, transparent 57%), linear-gradient(165deg, #11172c, #241747 62%, #33205a);
+  color: #f7f4ff;
+  color-scheme: dark;
+}
+
+#call-ui [hidden] { display: none !important; }
+#call-ui .call-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-height: 100%;
+  height: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: clamp(14px, 3vw, 34px);
+}
+
+#call-ui .call-header,
+#call-ui .call-brand,
+#call-ui .call-header-actions,
+#call-ui .call-controls { display: flex; align-items: center; gap: 10px; }
+#call-ui .call-header { justify-content: space-between; flex-wrap: wrap; padding-block: 16px; border-bottom: 1px solid #6d6195; }
+#call-ui .call-brand { min-width: 0; }
+#call-ui .call-brand h2 { margin: 0; font-size: clamp(1.15rem, 3vw, 1.5rem); font-weight: 800; line-height: 1.25; color: #fff; }
+#call-ui .call-mark {
+  display: grid;
+  place-items: center;
+  flex: 0 0 42px;
+  height: 42px;
+  border-radius: 14px;
+  background: #5932a6;
+  border: 1px solid #a99add;
+  font-weight: 800;
+}
+#call-ui .call-note { margin: 0; color: #e0d7f4; font-size: .875rem; line-height: 1.5; }
+#call-ui .call-header-actions { flex-wrap: wrap; min-width: 0; }
+#call-ui #call-input-choice { min-width: 0; max-width: 100%; }
+#call-ui #call-device { width: min(100%, 16rem); text-overflow: ellipsis; }
+#call-ui .call-stage { display: flex; overflow: auto; min-height: 0; text-align: center; }
+#call-ui .call-stage-inner { width: min(100%, 44rem); margin: auto; padding-block: clamp(16px, 4vh, 40px); }
+#call-ui .call-orb {
+  width: clamp(82px, 18vh, 146px);
+  aspect-ratio: 1;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  border: 1px solid #b59bff;
+  background: radial-gradient(circle at 34% 29%, #d8c8ff, #9969f7 36%, #612bc1 70%, #492484);
+  box-shadow: 0 0 42px #ad75ff66, inset 0 0 14px #e6d2ff55;
+}
+#call-ui[data-state="recording"] .call-orb {
+  border-color: #8ef4d0;
+  background: radial-gradient(circle at 34% 29%, #a9ffe1, #43b69b 43%, #19635f 78%);
+  box-shadow: 0 0 40px #73ffd466;
+  animation: vilox-pulse 1.55s ease-in-out infinite;
+}
+#call-ui:is([data-state="connecting"], [data-state="opening"], [data-state="transcribing"], [data-state="thinking"], [data-state="speaking"]) .call-orb { animation: vilox-pulse 1.8s ease-in-out infinite; }
+@keyframes vilox-pulse { 50% { transform: scale(1.06); } }
+@media (prefers-reduced-motion: reduce) { #call-ui .call-orb { animation: none !important; } }
+#call-ui #call-status { margin: 0 0 9px; color: #fff; font-size: clamp(1.1rem, 3vw, 1.45rem); font-weight: 750; line-height: 1.4; overflow-wrap: anywhere; }
+#call-ui .call-guide { max-width: 31rem; margin-inline: auto; }
+#call-ui #call-meter { display: block; width: min(10rem, 75%); height: 12px; margin: 0 auto 10px; }
+#call-ui #call-log {
+  margin: 14px auto 0;
+  padding: 10px 14px;
+  max-height: 22vh;
+  overflow: auto;
+  border: 1px solid #8f7fb8;
+  border-radius: 12px;
+  background: #251b46;
+  color: #fff;
+  line-height: 1.55;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+#call-ui .call-dock {
+  width: min(100%, 48rem);
+  margin-inline: auto;
+  padding-block: 12px max(14px, env(safe-area-inset-bottom));
+  border-top: 1px solid #6d6195;
+}
+#call-ui .call-controls { justify-content: center; flex-wrap: wrap; margin-bottom: 12px; }
+#call-ui button, #call-ui select, #call-ui input {
+  min-height: 44px;
+  max-width: 100%;
+  border: 1px solid #a497c9;
+  border-radius: 10px;
+  padding: 8px 14px;
+  background: #392c61 !important;
+  color: #fff !important;
+  font-size: 1rem;
+  line-height: 1.25;
+}
+#call-ui button { font-weight: 700; }
+#call-ui button:not(:disabled) { cursor: pointer; }
+#call-ui button:disabled { background: #2e2745 !important; color: #c1b6d5 !important; border-color: #766b8e; }
+#call-ui #call-end { background: #832849 !important; border-color: #e795b2; padding-inline: 24px; }
+#call-ui button:not(:disabled):hover { filter: brightness(1.14); }
+#call-ui #call-form label { display: block; margin-bottom: 5px; font-size: .9rem; font-weight: 700; }
+#call-ui #call-type { width: 100%; min-width: 0; background: #241b40 !important; }
+/* Override the general-purpose light form palette, which also styles descendants of body. */
+#call-ui #call-form #call-type::placeholder { color: #d6cbea !important; opacity: 1; }
+#call-ui #call-log p { margin-block: 6px 10px; }
+#call-ui #call-log a { color: #bce8ff; text-decoration: underline; }
+#call-ui .call-reminder { margin-top: 8px; font-size: .8rem; text-align: center; }
+#call-ui :focus-visible { outline: 3px solid #e3d4ff !important; outline-offset: 3px; box-shadow: none !important; }
+#call-ui .call-visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 560px), (max-height: 650px) {
+  #call-ui .call-shell { height: auto; grid-template-rows: auto minmax(0,1fr) auto; }
+  #call-ui .call-header { padding-block: 12px; }
+  #call-ui .call-stage { overflow: visible; }
+  #call-ui .call-orb { width: clamp(68px, 15vh, 110px); margin-bottom: 14px; }
+}

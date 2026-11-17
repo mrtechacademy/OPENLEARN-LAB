@@ -1,0 +1,24 @@
+# Local accounts, settings, backup exports, and server state
+/server/data/
+/server/preview-data/
+/server/backups/
+/.env*
+!/.env.example
+*.bak
+*.log
+*.pid
+
+# Downloaded Vilox engines, weights, and private runtime key
+/server/local-ai/*
+!/server/local-ai/*.ps1
+!/server/local-ai/README.md
+!/server/local-ai/bangla-asr/
+/server/local-ai/bangla-asr/*
+!/server/local-ai/bangla-asr/README.md
+/server/local-ai/speech-*
+
+# Generated and local tooling files
+/public-site/
+/.vercel/
+/.vscode/launch.json
+/node_modules/

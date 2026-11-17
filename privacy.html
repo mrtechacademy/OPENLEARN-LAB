@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy — OPENLEARN LAB</title>
+    <meta name="description" content="How OPENLEARN LAB handles your data." />
+    <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+    <style>
+      :root {
+        --bg: #f8fafc;
+        --card: #fff;
+        --ink: #0f172a;
+        --muted: #475569;
+        --line: #e2e8f0;
+        --accent: #7c3aed;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0f172a;
+          --card: #1e293b;
+          --ink: #f1f5f9;
+          --muted: #cbd5e1;
+          --line: #334155;
+          --accent: #a78bfa;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.65 system-ui,
+          -apple-system,
+          'Segoe UI',
+          Roboto,
+          'Noto Sans',
+          sans-serif;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 16px;
+        border-bottom: 1px solid var(--line);
+        background: var(--card);
+      }
+      header a {
+        color: var(--ink);
+        text-decoration: none;
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      header img {
+        width: 32px;
+        height: 32px;
+      }
+      main {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 24px 16px 60px;
+      }
+      h1 {
+        font-size: 1.9rem;
+        line-height: 1.2;
+        margin: 0.2em 0 0.1em;
+      }
+      h2 {
+        font-size: 1.15rem;
+        margin: 1.8em 0 0.4em;
+      }
+      p,
+      li {
+        color: var(--muted);
+      }
+      a {
+        color: var(--accent);
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 18px 20px;
+        margin-top: 16px;
+      }
+      .small {
+        font-size: 0.85rem;
+      }
+      .btn {
+        display: inline-block;
+        background: var(--accent);
+        color: #fff;
+        padding: 10px 18px;
+        border-radius: 12px;
+        text-decoration: none;
+        font-weight: 700;
+        margin-top: 10px;
+      }
+    </style>
+    <link rel="stylesheet" href="css/premium.css?v=20261109-1" />
+      <link rel="stylesheet" href="css/readable-colors.css?v=20261110" />
+  </head>
+  <body class="legal-page">
+    <header>
+      <a href="index.html"><img src="assets/logo.svg" alt="" /> OPENLEARN LAB</a>
+    </header>
+    <main>
+      <h1>Privacy policy</h1>
+      <p class="small">Last updated: 15 October 2026</p>
+      <div class="card">
+        <p>
+          <b>Short version:</b> you can use OPENLEARN LAB without an account. Without one, your
+          progress stays in your own browser. If you create an account, we keep only what's needed
+          to save your progress. We never sell your data and we show no ads.
+        </p>
+      </div>
+
+      <h2>Without an account</h2>
+      <p>
+        Your lessons learned, notes, quiz results, game scores, settings and AI chats are saved in
+        your browser's local storage on your own device. They are not sent to our server. Clearing
+        your browser data removes them, so use <b>My Work → Save a backup</b> to keep a copy.
+      </p>
+
+      <h2>With an account</h2>
+      <ul>
+        <li>
+          <b>Name and picture</b>: the name and emoji you choose. Your name appears on game
+          leaderboards.
+        </li>
+        <li>
+          <b>Password</b>: stored only as a salted PBKDF2-SHA256 hash. Nobody, including the site
+          admin, can read it.
+        </li>
+        <li><b>Recovery code</b>: stored only as a hash, the same way as your password.</li>
+        <li>
+          <b>Progress</b>: a copy of your saved learning data (the same data your browser keeps), so
+          you can continue on other devices.
+        </li>
+        <li>
+          <b>Scores and reports</b>: your best game scores and any feedback or bug reports you send.
+        </li>
+        <li>
+          <b>Google sign-in</b> (only if you use it): your Google account number, email address and
+          name, as Google shares them. We never see your Google password, and we don't store your
+          Google photo or contacts. You can remove Google from your account page at any time.
+        </li>
+        <li>
+          <b>Sign-in sessions</b>: a random sign-in token, its expiry date (30 days) and your
+          browser's name, so sessions can be ended.
+        </li>
+      </ul>
+      <p>
+        Your account page lets you <b>download all of this data</b>,
+        <b>sign out on every device</b>, or <b>delete your account</b>. Deleting removes your
+        account, saved progress and scores from the server.
+      </p>
+
+      <h2>Bug reports and feedback</h2>
+      <p>
+        When you send a report, it includes your message, the page you were on and basic technical
+        details (browser, screen size and recent error messages). These help us fix the problem.
+      </p>
+
+      <h2>Services your browser talks to</h2>
+      <p>
+        To show knowledge, pictures, translations and videos, your browser fetches content from
+        these services. They receive the words you search or translate, plus your IP address:
+      </p>
+      <ul>
+        <li>Wikipedia, Wiktionary and Wikimedia Commons: articles, word meanings and pictures</li>
+        <li>
+          Google Translate and MyMemory: translations. Read-aloud voices for some languages come
+          from Google through our server.
+        </li>
+        <li>Open Library and Project Gutenberg: book covers and public-domain books</li>
+        <li>YouTube: videos, when you open them</li>
+        <li>
+          Anthropic (Claude): only when you use the AI tutor. With your own key, your browser talks
+          to Anthropic directly. With the site AI, our server forwards your messages.
+        </li>
+        <li>
+          Font and code libraries from Google Fonts, cdn.tailwindcss.com, unpkg, jsDelivr and cdnjs
+        </li>
+      </ul>
+
+      <h2>Cookies</h2>
+      <p>
+        We don't use tracking or advertising cookies. Your sign-in token is kept in your browser's
+        local storage.
+      </p>
+
+      <h2>Children</h2>
+      <p>
+        OPENLEARN LAB is made for learners of all ages. An account needs only a name, not an email
+        or real name. Young learners should choose a nickname and use the site with a parent or
+        teacher.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        Questions or a data request? Use <b>Report a problem</b> on the site, or ask the person who
+        runs this OPENLEARN LAB server.
+      </p>
+      <a class="btn" href="index.html">← Back to learning</a>
+    </main>
+  </body>
+</html>

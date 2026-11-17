@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111a2b" />
+    <title>Inclusive Code Academy | OPENLEARN LAB</title>
+    <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+    <link rel="stylesheet" href="css/academy.css?v=1" />
+    <link rel="stylesheet" href="css/module-icons.css?v=20261112-icons" />
+    <script defer src="js/content/courses/inclusive-code.js?v=1"></script>
+    <script defer src="js/content/branding/logos.js?v=20261112-icons-2"></script>
+    <script defer src="js/features/learning/code-academy.js?v=20261112-icons"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#course">Skip to the course</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="28" height="28" /> OPENLEARN LAB</a>
+        <nav aria-label="Academy navigation">
+          <a href="#course">Course guide</a>
+          <a href="index.html">Learning Library</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="hero" aria-labelledby="academy-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Beginner to intermediate</p>
+          <svg class="module-icon module-icon--lg" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#code-xml"></use></svg>
+          <h1 id="academy-title">Inclusive Code<br />Academy</h1>
+          <p>Build your first website, animate with code, and put your skills to work in two hands-on projects.</p>
+          <a class="button primary" id="continue-course" href="#lesson">Start learning</a>
+        </div>
+        <aside class="hero-progress" aria-labelledby="progress-title">
+          <h2 id="progress-title">Your progress</h2>
+          <p id="total-progress">0 lessons complete</p>
+          <progress id="course-progress" value="0" max="32" aria-labelledby="progress-title"></progress>
+          <div class="track-progress">
+            <span><svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#brand-html5"></use></svg> Web development</span><strong id="html-progress">0 / 20</strong>
+            <span><svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#brand-p5dotjs"></use></svg> Creative coding</span><strong id="p5-progress">0 / 12</strong>
+          </div>
+        </aside>
+      </section>
+
+      <section id="course" aria-labelledby="course-title">
+        <div class="section-heading">
+          <div>
+            <h2 id="course-title">Course guide</h2>
+            <p>New to coding? Start with HTML foundations. Choose Creative coding if you want to learn by drawing and making games.</p>
+          </div>
+          <button id="reset-course" class="button quiet" type="button">Reset academy progress</button>
+        </div>
+        <div class="course-layout">
+          <aside class="course-nav panel" aria-label="Course modules">
+            <label for="course-track">Learning track</label>
+            <select id="course-track">
+              <option value="html">Web development</option>
+              <option value="p5">Creative coding</option>
+            </select>
+            <p class="track-description" id="track-description"></p>
+            <div id="course-modules"></div>
+          </aside>
+          <article id="lesson" class="panel lesson">
+            <div class="lesson-copy">
+              <p class="eyebrow" id="lesson-module"></p>
+              <h2 id="lesson-title" tabindex="-1"></h2>
+              <p id="lesson-concept"></p>
+              <div class="practice">
+                <div><h3>Try it</h3><ol id="lesson-tasks"></ol></div>
+                <div><h3>Check your work</h3><p id="lesson-check"></p></div>
+              </div>
+            </div>
+            <div class="workbench">
+              <div class="workspace-pane">
+                <div class="pane-heading">
+                  <label for="raw-code" id="editor-label">index.html</label>
+                  <button type="button" class="button primary compact" id="run-code">Run code</button>
+                </div>
+                <textarea id="raw-code" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-describedby="editor-help"></textarea>
+                <p id="editor-help" class="pane-help">Ctrl or ⌘ + Enter to run. Drafts save in this browser.</p>
+              </div>
+              <div class="workspace-pane">
+                <div class="pane-heading">
+                  <h3>Live preview</h3>
+                  <span id="preview-status" role="status"></span>
+                </div>
+                <div id="preview-mount"></div>
+              </div>
+            </div>
+            <div class="lesson-actions">
+              <div class="action-group">
+                <button type="button" class="button quiet" id="restore-starter">Reset starter</button>
+                <button type="button" class="button quiet" id="read-lesson">Read lesson aloud</button>
+              </div>
+              <div class="action-group">
+                <button type="button" class="button quiet" id="previous-lesson">Previous</button>
+                <button type="button" class="button" id="complete-lesson" aria-pressed="false">Mark complete</button>
+                <button type="button" class="button primary" id="next-lesson">Next lesson</button>
+              </div>
+              <p class="save-status" id="save-status" role="status"></p>
+            </div>
+          </article>
+        </div>
+      </section>
+      <noscript><p>Turn on JavaScript to use the course editor and save lesson progress.</p></noscript>
+    </main>
+    <footer class="wrap">
+      Need help with a concept? Open the Learning Library and select <strong>Call AI</strong> to talk to Vilox.
+    </footer>
+  </body>
+</html>

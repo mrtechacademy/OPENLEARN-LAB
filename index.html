@@ -1,0 +1,2056 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OPENLEARN LAB — Learn Anything, Free</title>
+    <meta
+      name="description"
+      content="OPENLEARN LAB is a free learning platform: 5,237 short lessons across 18 subjects, including Web Browsers, plus quizzes, a book library, translation tools, a game lab, a coding academy and an AI tutor."
+    />
+    <meta name="theme-color" content="#4f46e5" />
+    <meta property="og:title" content="OPENLEARN LAB — Learn Anything, Free" />
+    <meta
+      property="og:description"
+      content="Lessons, world knowledge, quizzes, games, coding and an AI tutor — in 110+ languages."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="assets/logo.svg" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="OpenLearn" />
+    <link rel="apple-touch-icon" href="assets/logo.svg" />
+    <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: [
+                'Inter',
+                'system-ui',
+                '-apple-system',
+                'Segoe UI',
+                'Roboto',
+                'Noto Sans',
+                'sans-serif',
+              ],
+            },
+          },
+        },
+      };
+    </script>
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/colorful.css" />
+    <link rel="stylesheet" href="css/all-ages.css?v=20261113-display" />
+    <link rel="stylesheet" href="css/premium.css?v=20261113-scroll" />
+    <link rel="stylesheet" href="css/circuit-boards.css?v=1" />
+      <link rel="stylesheet" href="css/language-layout.css?v=20261110-dialog" />
+      <link rel="stylesheet" href="css/electronics-builder.css?v=20261110" />
+      <link rel="stylesheet" href="css/readable-colors.css?v=20261110" />
+    <link rel="stylesheet" href="css/display-settings.css?v=20261113-chat" />
+    <link rel="stylesheet" href="css/vilox-call.css?v=20261113-mic3" />
+    <link rel="stylesheet" href="css/module-icons.css?v=20261112-icons" />
+  </head>
+  <body class="bg-slate-50 text-slate-800 min-h-screen font-sans">
+    <a href="#welcome-paths" class="skip-content">Skip to learning choices</a>
+    <!-- class safelist for dynamically-added Tailwind classes -->
+    <div
+      class="hidden bg-gradient-to-br from-amber-500 to-orange-700 from-sky-500 to-indigo-700 from-yellow-500 to-amber-600 from-violet-600 to-slate-800 from-rose-500 to-fuchsia-700 from-emerald-500 to-teal-700 from-yellow-400 to-amber-500 from-slate-400 to-slate-600 from-amber-700 to-amber-900 from-emerald-600 to-teal-700 from-rose-500 to-orange-500 from-slate-700 to-slate-900 from-teal-500 to-emerald-600 from-indigo-500 to-purple-700 from-orange-500 to-blue-600 from-cyan-500 to-sky-700 from-fuchsia-500 to-rose-600 bg-amber-100 text-amber-700 bg-sky-100 text-sky-700 bg-yellow-100 text-yellow-800 bg-violet-100 text-violet-700 bg-rose-100 text-rose-700 bg-emerald-100 text-emerald-700 bg-emerald-200 text-emerald-900 bg-violet-500/30 bg-white/10 bg-emerald-500/20 bg-rose-500/20 text-emerald-300 text-rose-300 text-yellow-300 text-violet-200 text-violet-300 bg-teal-100 text-teal-700 bg-indigo-100 text-indigo-700 bg-orange-100 text-orange-700 bg-cyan-100 text-cyan-700 bg-fuchsia-100 text-fuchsia-700 bg-emerald-50/50 border-emerald-200 border-emerald-400 ring-2 ring-emerald-100 bg-emerald-500 bg-slate-100 text-slate-500 text-emerald-700 h-40 h-28 h-20 rounded-t-xl bg-rose-500 hover:bg-rose-600 border-rose-200 border-rose-300 text-rose-600 hover:bg-rose-50 line-clamp-2 animate-spin border-white/30 border-t-white"
+    ></div>
+
+    <!-- ============ TOP NAVIGATION ============ -->
+    <header
+      id="topnav"
+      class="relative z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80"
+    >
+      <div class="reading-settings-row max-w-[1760px] mx-auto px-3 sm:px-5 h-14 flex items-center gap-2 sm:gap-3">
+        <button
+          onclick="showScreen('library')"
+          class="flex items-center gap-2 shrink-0"
+          aria-label="OPENLEARN LAB home"
+        >
+          <img src="assets/logo.svg" alt="" class="w-9 h-9 drop-shadow-sm" width="36" height="36" />
+          <span
+            class="hidden sm:inline font-extrabold tracking-tight text-slate-900 text-[15px]"
+            data-notr
+            >OPENLEARN<span class="text-emerald-600"> LAB</span></span
+          >
+        </button>
+        <span class="flex-1"></span>
+        <button
+          onclick="openAccount()"
+          id="acct-btn"
+          class="shrink-0 h-9 px-3 rounded-lg bg-white border border-slate-200 hover:border-violet-300 text-xs font-bold text-slate-700 transition whitespace-nowrap"
+        >
+          👤 Sign in
+        </button>
+        <button
+          onclick="wnOpen()"
+          class="shrink-0 h-9 w-9 rounded-lg bg-white border border-slate-200 hover:border-violet-300 text-sm transition"
+          title="Meaning of any word — explained and spoken in your language"
+          aria-label="Word meaning"
+        >
+          <svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#book-open-text"></use></svg>
+        </button>
+        <button
+          onclick="openHelp()"
+          class="shrink-0 h-9 w-9 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-black transition"
+          title="How does this screen work?"
+          aria-label="Help for this screen"
+        >
+          ?
+        </button>
+        <div class="reading-settings" id="reading-settings" hidden>
+          <button
+            type="button"
+            class="reading-settings-toggle"
+            id="reading-settings-toggle"
+            aria-label="Settings"
+            title="Settings"
+            aria-expanded="false"
+            aria-controls="reading-settings-panel"
+          >
+            <svg class="module-icon" aria-hidden="true" focusable="false">
+              <use href="assets/module-icons.svg?v=20261113-settings#settings"></use>
+            </svg>
+          </button>
+          <div
+            class="reading-settings-panel"
+            id="reading-settings-panel"
+            role="group"
+            aria-labelledby="reading-settings-label"
+            hidden
+          >
+            <p id="reading-settings-label">Settings</p>
+            <div class="reading-settings-section" role="group" aria-labelledby="settings-device-help">
+              <h2 id="settings-device-help">Device and help</h2>
+              <button type="button" class="reading-settings-action" onclick="openDeviceChooser()">
+                <svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#monitor"></use></svg>
+                <span>Which device are you using?<small id="settings-current-device"></small></span>
+              </button>
+              <button type="button" class="reading-settings-action" onclick="openFeedback({ kind: 'bug' })">
+                <svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#bug"></use></svg>
+                <span>Report a bug</span>
+              </button>
+            </div>
+            <h2 class="reading-settings-section-title">Display</h2>
+            <label for="reading-settings-theme">Appearance</label>
+            <select id="reading-settings-theme">
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+              <option value="system">Use device setting</option>
+            </select>
+            <fieldset id="reading-settings-sizes"><legend>Text size</legend></fieldset>
+            <label class="reading-settings-check"><input type="checkbox" id="reading-settings-spacing" /> More reading space</label>
+            <label class="reading-settings-check"><input type="checkbox" id="reading-settings-motion" /> Reduce motion</label>
+            <button type="button" id="reading-settings-reset">Reset display settings</button>
+          </div>
+        </div>
+      </div>
+      <nav class="max-w-[1760px] mx-auto px-2 sm:px-5 pb-2" aria-label="Main">
+        <div
+          id="navlinks"
+          class="flex items-center gap-1.5 text-[13px] font-semibold whitespace-nowrap overflow-x-auto no-scrollbar lg:flex-wrap lg:justify-center lg:overflow-visible lg:gap-y-1.5"
+        >
+          <button data-nav="library" onclick="showScreen('library')" class="navlink">
+            <svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#library-big"></use></svg>
+            Library
+          </button>
+          <a href="chess.html" class="navlink">
+            <svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#chess-knight"></use></svg>
+            Chess
+          </a>
+          <button data-nav="explore" onclick="openExplore()" class="navlink">
+            <svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#telescope"></use></svg>
+            Explore
+          </button>
+          <button data-nav="quiz" onclick="openQuizHome()" class="navlink">
+            <svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#clipboard-check"></use></svg>
+            Quiz
+          </button>
+          <button data-nav="gamelab" onclick="showScreen('gamelab')" class="navlink">
+            <svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#gamepad-2"></use></svg>
+            Game Lab
+          </button>
+          <button data-nav="circuit" onclick="showScreen('circuit')" class="navlink">
+            <svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#plug"></use></svg>
+            Circuit Lab
+          </button>
+          <button onclick="openAcademy()" class="navlink">
+            <svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#code-xml"></use></svg>
+            Coding Academy
+          </button>
+          <button data-nav="videos" onclick="showScreen('videos')" class="navlink">
+            <svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#clapperboard"></use></svg>
+            Videos
+          </button>
+          <button data-nav="translate" onclick="openTranslator()" class="navlink">
+            <svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#languages"></use></svg>
+            Translator
+          </button>
+          <button data-nav="books" onclick="openBooks()" class="navlink">
+            <svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#book-open"></use></svg>
+            Books
+          </button>
+          <button data-nav="reading" onclick="openReadingLounge()" class="navlink">
+            <svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#book-open-text"></use></svg>
+            Reading
+          </button>
+          <button data-nav="settings" onclick="showScreen('settings')" class="navlink">
+            <svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#folder-open"></use></svg>
+            My Work
+          </button>
+          <button data-nav="aistudio" onclick="openAIStudio()" class="navlink">
+            <svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#bot"></use></svg>
+            AI
+          </button>
+          <button data-nav="hub" onclick="openHub('all')" class="navlink">
+            <svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#graduation-cap"></use></svg>
+            Exams
+          </button>
+          <button data-nav="study" onclick="showScreen('study')" class="navlink">
+            <svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#notebook-pen"></use></svg>
+            Study Hub
+          </button>
+          <button data-nav="guide" onclick="showScreen('guide')" class="navlink">
+            <svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#circle-help"></use></svg>
+            Guide
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- ============ SCREEN 1: LIBRARY HOME ============ -->
+    <div id="screen-library" class="min-h-screen flex flex-col">
+      <header class="max-w-5xl mx-auto w-full px-4 pt-10 pb-6 text-center">
+        <p class="text-xs font-bold tracking-[0.25em] uppercase text-emerald-600 mb-3">
+          OPENLEARN LAB · Your Learning Library
+        </p>
+        <h1 class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-3">
+          A little curiosity. A world to discover.
+        </h1>
+        <p class="text-slate-500 text-sm md:text-base">
+          For kids, teens, adults and lifelong learners. Start at your own pace — everyone is
+          welcome.
+        </p>
+      </header>
+
+      <section
+        id="welcome-paths"
+        class="welcome-paths"
+        tabindex="-1"
+        aria-labelledby="welcome-title"
+      >
+        <h2 id="welcome-title">Start with something you enjoy</h2>
+        <p>No experience needed. Choose a path, and learn at your own pace.</p>
+        <div class="path-grid">
+          <button
+            onclick="document.getElementById('topics-grid').scrollIntoView({ behavior: 'smooth' })"
+          >
+            <strong><svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#library-big"></use></svg> Learn something new</strong
+            ><span>Short lessons in science, history, languages and more.</span
+            ><b>Browse subjects →</b>
+          </button>
+          <button onclick="openBooks()">
+            <strong><svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#book-open"></use></svg> Read and discover</strong
+            ><span>Find books for children, teens and adults.</span><b>Find a book →</b>
+          </button>
+          <button onclick="openTopic('webdev')">
+            <strong><svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#palette"></use></svg> Play and create</strong
+            ><span>Try games, build an app or make your first website.</span><b>Try creating →</b>
+          </button>
+        </div>
+      </section>
+      <!-- Learn anything: search all of the world's knowledge -->
+      <div class="max-w-5xl mx-auto w-full px-4 mb-6">
+        <form
+          onsubmit="
+            event.preventDefault();
+            openExplore(document.getElementById('home-explore-q').value);
+          "
+          class="bg-gradient-to-r from-indigo-600 to-violet-600 rounded-2xl p-4 sm:p-5 shadow-lg"
+        >
+          <p class="text-white font-extrabold text-base sm:text-lg mb-1">
+            <svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#telescope"></use></svg> Learn anything — search the world's knowledge
+          </p>
+          <p class="text-white/80 text-xs mb-3">
+            Millions of articles on every topic, plus a quiz on each one. There's no end to what you
+            can learn.
+          </p>
+          <div class="flex gap-2">
+            <input
+              id="home-explore-q"
+              aria-label="What would you like to learn about?"
+              type="text"
+              placeholder="e.g. black holes, Roman Empire, how vaccines work…"
+              class="flex-1 min-w-0 rounded-xl px-4 py-3 text-sm outline-none focus:ring-4 focus:ring-white/30"
+            />
+            <button
+              class="bg-white text-indigo-700 font-extrabold text-sm px-5 rounded-xl hover:bg-indigo-50 transition shrink-0"
+            >
+              Explore
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Book Library banner -->
+      <div class="max-w-5xl mx-auto w-full px-4 mb-3">
+        <button
+          onclick="openBooks()"
+          class="w-full text-left bg-gradient-to-r from-amber-700 via-rose-700 to-purple-800 text-white rounded-2xl p-4 sm:p-5 shadow hover:shadow-lg hover:opacity-95 transition flex items-center gap-4"
+        >
+          <div class="text-4xl shrink-0"><svg class="module-icon module-icon--lg" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#book-open"></use></svg></div>
+          <div class="flex-1 min-w-0">
+            <div class="font-extrabold text-base sm:text-lg leading-tight">
+              Book Library
+            </div>
+            <div class="text-xs text-white/85 mt-0.5">
+              Browse fiction, nonfiction and horror, or search for a book to read.
+            </div>
+          </div>
+          <div class="hidden sm:flex gap-2 shrink-0 text-xs font-bold">
+            <span
+              onclick="
+                event.stopPropagation();
+                openBooks('kids');
+              "
+              class="bg-white/15 hover:bg-white/25 rounded-lg px-3 py-2"
+              >🧒 Kids</span
+            >
+            <span
+              onclick="
+                event.stopPropagation();
+                openBooks('teens');
+              "
+              class="bg-white/15 hover:bg-white/25 rounded-lg px-3 py-2"
+              >🧑‍🎓 Teens</span
+            >
+            <span
+              onclick="
+                event.stopPropagation();
+                openBooks('adults');
+              "
+              class="bg-white/15 hover:bg-white/25 rounded-lg px-3 py-2"
+              >📖 Adults</span
+            >
+          </div>
+        </button>
+      </div>
+
+      <div class="max-w-5xl mx-auto w-full px-4 grid grid-cols-2 md:grid-cols-3 gap-3 mb-6">
+        <button
+          onclick="showScreen('study')"
+          class="text-left bg-gradient-to-br from-amber-400 to-orange-600 text-white rounded-2xl p-4 sm:p-5 shadow hover:shadow-lg hover:opacity-95 transition"
+        >
+          <div class="text-3xl mb-1"><svg class="module-icon module-icon--md" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#notebook-pen"></use></svg></div>
+          <div class="font-extrabold text-base sm:text-lg leading-tight">Study Hub</div>
+          <div class="text-xs text-white/80 mt-0.5">Lesson of the day & flashcards</div>
+          <div class="text-[11px] mt-2 text-white/90">Notes · progress · review</div>
+        </button>
+        <button
+          onclick="openExplore()"
+          class="text-left bg-gradient-to-br from-indigo-500 to-violet-700 text-white rounded-2xl p-4 sm:p-5 shadow hover:shadow-lg hover:opacity-95 transition"
+        >
+          <div class="text-3xl mb-1"><svg class="module-icon module-icon--md" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#telescope"></use></svg></div>
+          <div class="font-extrabold text-base sm:text-lg leading-tight">Explore Anything</div>
+          <div class="text-xs text-white/80 mt-0.5">Endless world knowledge</div>
+          <div id="explore-badge" class="text-[11px] mt-2 text-white/90"></div>
+        </button>
+        <button
+          onclick="openTranslator()"
+          class="text-left bg-gradient-to-br from-sky-500 to-cyan-700 text-white rounded-2xl p-4 sm:p-5 shadow hover:shadow-lg hover:opacity-95 transition"
+        >
+          <div class="text-3xl mb-1"><svg class="module-icon module-icon--md" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#languages"></use></svg></div>
+          <div class="font-extrabold text-base sm:text-lg leading-tight">Translator</div>
+          <div class="text-xs text-white/80 mt-0.5">110+ languages + read aloud</div>
+          <div class="text-[11px] mt-2 text-white/90">Translate any text</div>
+        </button>
+        <button
+          onclick="showScreen('gamelab')"
+          class="text-left bg-gradient-to-br from-fuchsia-500 to-rose-600 text-white rounded-2xl p-4 sm:p-5 shadow hover:shadow-lg hover:opacity-95 transition"
+        >
+          <div class="text-3xl mb-1"><svg class="module-icon module-icon--md" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#gamepad-2"></use></svg></div>
+          <div class="font-extrabold text-base sm:text-lg leading-tight">Game Lab</div>
+          <div class="text-xs text-white/80 mt-0.5">Play, edit & test games</div>
+          <div class="text-[11px] mt-2 text-white/90">273 games · 134 in 3D · 🔥 Hits</div>
+        </button>
+        <button
+          onclick="openQuizHome()"
+          class="text-left bg-gradient-to-br from-violet-600 to-fuchsia-600 text-white rounded-2xl p-4 sm:p-5 shadow hover:shadow-lg hover:opacity-95 transition"
+        >
+          <div class="text-3xl mb-1"><svg class="module-icon module-icon--md" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#clipboard-check"></use></svg></div>
+          <div class="font-extrabold text-base sm:text-lg leading-tight">Quiz Arena</div>
+          <div class="text-xs text-white/80 mt-0.5">Kahoot-style rapid quiz</div>
+          <div id="quiz-best-badge" class="text-[11px] mt-2 text-white/90"></div>
+        </button>
+        <button
+          onclick="openReadingLounge()"
+          class="text-left bg-gradient-to-br from-emerald-600 to-teal-600 text-white rounded-2xl p-4 sm:p-5 shadow hover:shadow-lg hover:opacity-95 transition"
+        >
+          <div class="text-3xl mb-1"><svg class="module-icon module-icon--md" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#book-open-text"></use></svg></div>
+          <div class="font-extrabold text-base sm:text-lg leading-tight">Reading Lounge</div>
+          <div class="text-xs text-white/80 mt-0.5">Read aloud, themes & stats</div>
+          <div id="reading-stats-badge" class="text-[11px] mt-2 text-white/90"></div>
+        </button>
+        <button
+          onclick="showScreen('videos')"
+          class="text-left bg-gradient-to-br from-rose-500 to-orange-500 text-white rounded-2xl p-4 sm:p-5 shadow hover:shadow-lg hover:opacity-95 transition"
+        >
+          <div class="text-3xl mb-1"><svg class="module-icon module-icon--md" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#clapperboard"></use></svg></div>
+          <div class="font-extrabold text-base sm:text-lg leading-tight">Video Zone</div>
+          <div class="text-xs text-white/80 mt-0.5">Featured video, Dr. Binocs & more</div>
+          <div class="text-[11px] mt-2 text-white/90">100+ educational channels</div>
+        </button>
+        <button
+          onclick="openAcademy()"
+          class="text-left bg-gradient-to-br from-slate-800 to-emerald-700 text-white rounded-2xl p-4 sm:p-5 shadow hover:shadow-lg hover:opacity-95 transition"
+        >
+          <div class="text-3xl mb-1"><svg class="module-icon module-icon--md" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#code-xml"></use></svg></div>
+          <div class="font-extrabold text-base sm:text-lg leading-tight">Coding Academy</div>
+          <div class="text-xs text-white/80 mt-0.5">Processing & HTML, live canvas</div>
+          <div class="text-[11px] mt-2 text-white/90">32 lessons · Beginner to intermediate</div>
+        </button>
+        <button
+          onclick="showScreen('settings')"
+          class="text-left bg-gradient-to-br from-slate-700 to-slate-900 text-white rounded-2xl p-4 sm:p-5 shadow hover:shadow-lg hover:opacity-95 transition"
+        >
+          <div class="text-3xl mb-1"><svg class="module-icon module-icon--md" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#folder-open"></use></svg></div>
+          <div class="font-extrabold text-base sm:text-lg leading-tight">My Work</div>
+          <div class="text-xs text-white/80 mt-0.5">Save, restore & reset progress</div>
+          <div id="work-stats-badge" class="text-[11px] mt-2 text-white/90"></div>
+        </button>
+      </div>
+
+      <div class="max-w-5xl mx-auto w-full px-4 flex flex-col sm:flex-row gap-3 mb-8">
+        <div class="flex-1 relative">
+          <i
+            data-lucide="search"
+            class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"
+          ></i>
+          <input
+            id="lib-search"
+            oninput="renderHome()"
+            type="text"
+            placeholder="Search any lesson...  (press / to focus)"
+            class="w-full bg-white border border-slate-200 rounded-xl pl-10 pr-4 py-3 text-sm outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100 transition shadow-sm"
+          />
+        </div>
+        <div class="relative">
+          <select
+            id="lib-category"
+            onchange="renderHome()"
+            class="appearance-none bg-white border border-slate-200 rounded-xl pl-4 pr-10 py-3 text-sm outline-none cursor-pointer focus:border-emerald-400 shadow-sm min-w-[150px] w-full"
+          >
+            <option value="all">ALL</option>
+            <option value="history">History</option>
+            <option value="science">Science</option>
+            <option value="inventions">Inventions</option>
+            <option value="computers">Computers</option>
+            <option value="languages">Languages</option>
+            <option value="general">General Knowledge</option>
+            <option value="arduino">Arduino</option>
+            <option value="esp32">ESP32</option>
+            <option value="blender">Blender</option>
+            <option value="uoi">UOI · Unit of Inquiry</option>
+            <option value="chemistry">Chemistry</option>
+            <option value="physics">Physics</option>
+            <option value="socialstudies">Social Studies</option>
+            <option value="webdev">Web Development</option>
+            <option value="browsers">Web Browsers</option>
+            <option value="gamedev">Game Development</option>
+            <option value="roblox">Roblox Studio</option>
+            <option value="math">Mathematics</option>
+          </select>
+          <i
+            data-lucide="chevron-down"
+            class="w-4 h-4 absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
+          ></i>
+        </div>
+      </div>
+
+      <div
+        id="topics-grid"
+        class="max-w-5xl mx-auto w-full px-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 content-start"
+      ></div>
+
+      <div id="search-lessons" class="max-w-5xl mx-auto w-full px-4 mt-8 hidden">
+        <h3
+          class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3 flex items-center gap-1.5"
+        >
+          <i data-lucide="bookmark" class="w-3.5 h-3.5"></i> Matching Lessons
+        </h3>
+        <div id="search-lessons-list" class="space-y-2"></div>
+      </div>
+
+      <footer class="mt-16 bg-slate-900 text-slate-400">
+        <div
+          class="max-w-6xl mx-auto px-4 pt-10 pb-6 grid grid-cols-2 md:grid-cols-5 gap-8 text-sm"
+        >
+          <div class="col-span-2">
+            <div class="flex items-center gap-2 mb-3">
+              <img src="assets/logo.svg" alt="" class="w-8 h-8" width="32" height="32" />
+              <span class="font-extrabold tracking-tight text-white" data-notr
+                >OPENLEARN<span class="text-emerald-400"> LAB</span></span
+              >
+            </div>
+            <p class="leading-relaxed text-[13px] max-w-sm">
+              Free learning for everyone: short lessons, world knowledge, quizzes, games and coding
+              — in 110+ languages, on any device.
+            </p>
+            <p id="total-progress" class="mt-3 text-emerald-400 font-semibold text-[13px]"></p>
+          </div>
+          <div>
+            <p class="text-white font-bold text-xs uppercase tracking-wider mb-3">Learn</p>
+            <ul class="space-y-2 text-[13px]">
+              <li>
+                <button
+                  onclick="
+                    document.getElementById('topics-grid').scrollIntoView({ behavior: 'smooth' })
+                  "
+                  class="hover:text-white"
+                >
+                  Lessons
+                </button>
+              </li>
+              <li>
+                <button onclick="openExplore()" class="hover:text-white">Explore Anything</button>
+              </li>
+              <li><button onclick="openQuizHome()" class="hover:text-white">Quiz Arena</button></li>
+              <li>
+                <button onclick="openReadingLounge()" class="hover:text-white">
+                  Reading Lounge
+                </button>
+              </li>
+              <li>
+                <button onclick="showScreen('videos')" class="hover:text-white">Video Zone</button>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <p class="text-white font-bold text-xs uppercase tracking-wider mb-3">Create</p>
+            <ul class="space-y-2 text-[13px]">
+              <li>
+                <button onclick="showScreen('gamelab')" class="hover:text-white">Game Lab</button>
+              </li>
+              <li>
+                <button onclick="openAcademy()" class="hover:text-white">Coding Academy</button>
+              </li>
+              <li>
+                <button onclick="openTranslator()" class="hover:text-white">Translator</button>
+              </li>
+              <li>
+                <button onclick="toggleChat()" class="hover:text-white">Vilox AI tutor</button>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <p class="text-white font-bold text-xs uppercase tracking-wider mb-3">Help</p>
+            <ul class="space-y-2 text-[13px]">
+              <li><button onclick="showScreen('guide')" class="hover:text-white">Guide</button></li>
+              <li>
+                <button onclick="openLangModal()" class="hover:text-white">Change language</button>
+              </li>
+              <li>
+                <button onclick="downloadBackup()" class="hover:text-white">Save a backup</button>
+              </li>
+              <li>
+                <button onclick="showScreen('settings')" class="hover:text-white">My Work</button>
+              </li>
+              <li>
+                <button onclick="resetAll()" class="hover:text-rose-400">Reset progress</button>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="border-t border-slate-800">
+          <div
+            class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap justify-between items-center gap-3 text-xs"
+          >
+            <span
+              >© <span id="year">2026</span> OPENLEARN LAB · Knowledge from Wikipedia (CC BY-SA) ·
+              Brand logos belong to their owners</span
+            >
+            <span class="flex flex-wrap gap-x-4 gap-y-1"
+              ><a href="privacy.html" class="hover:text-white">Privacy</a
+              ><a href="terms.html" class="hover:text-white">Terms</a
+              ><button onclick="openFeedback()" class="hover:text-white">Report a problem</button
+              ><button onclick="openAccount()" class="hover:text-white">Account</button>
+            </span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- ============ SCREEN 2: TOPIC ============ -->
+    <div id="screen-topic" class="hidden min-h-screen bg-slate-50 flex flex-col">
+      <div class="bg-white border-b border-slate-200 px-4 py-3">
+        <button
+          onclick="showScreen('library')"
+          class="text-xs font-medium text-slate-500 hover:text-slate-900 flex items-center gap-1.5 mx-auto sm:mx-0"
+        >
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Back to Library
+        </button>
+      </div>
+      <div id="topic-banner" class="bg-gradient-to-br text-white">
+        <div class="max-w-3xl mx-auto px-4 pt-8 pb-8 text-center">
+          <div id="topic-icon" class="text-5xl mb-3"></div>
+          <h1 id="topic-title" class="text-2xl md:text-3xl font-extrabold"></h1>
+          <p id="topic-desc" class="text-white/85 text-sm mt-2"></p>
+          <div class="max-w-md mx-auto mt-5">
+            <div class="h-2.5 bg-white/25 rounded-full overflow-hidden">
+              <div
+                id="topic-progress-bar"
+                class="h-full bg-white rounded-full transition-all"
+                style="width: 0%"
+              ></div>
+            </div>
+            <p id="topic-progress-text" class="text-xs text-white/90 mt-2"></p>
+            <button
+              onclick="continueTopic()"
+              class="mt-4 bg-white/20 hover:bg-white/30 border border-white/40 text-white font-bold text-sm px-6 py-2.5 rounded-xl transition"
+            >
+              ▶ Continue Learning
+            </button>
+            <button
+              onclick="startQuiz(state.topic, 10)"
+              class="mt-2 block w-full bg-black/20 hover:bg-black/30 border border-white/30 text-white font-bold text-xs px-5 py-2 rounded-xl transition"
+            >
+              🎯 Quiz this topic
+            </button>
+            <button
+              id="topic-watch-btn"
+              onclick="openVideosFor(state.topic)"
+              class="mt-2 block w-full bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-xs px-5 py-2 rounded-xl transition"
+            >
+              📺 Watch videos on this topic
+            </button>
+            <div class="grid grid-cols-3 gap-2 mt-2">
+              <button
+                onclick="openSlides(state.topic)"
+                class="bg-white text-slate-900 hover:bg-slate-100 font-bold text-xs px-2 py-2.5 rounded-xl transition"
+              >
+                🖼️ Slides
+              </button>
+              <button
+                onclick="openRevision(state.topic)"
+                class="bg-white text-slate-900 hover:bg-slate-100 font-bold text-xs px-2 py-2.5 rounded-xl transition"
+              >
+                📝 Revision
+              </button>
+              <button
+                onclick="openModuleDownload(state.topic)"
+                class="bg-white text-slate-900 hover:bg-slate-100 font-bold text-xs px-2 py-2.5 rounded-xl transition"
+              >
+                ⬇️ Download
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="max-w-3xl mx-auto w-full px-4 py-8 flex-1">
+        <a
+          id="app-builder-launch"
+          href="builder.html?mode=app"
+          class="hidden mb-5 items-center justify-center gap-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white px-6 py-4 font-extrabold text-lg shadow"
+          style="min-height: 52px"
+          ><svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#smartphone"></use></svg> Open App Builder →</a
+        >
+        <a
+          id="web-builder-launch"
+          href="builder.html?mode=web"
+          class="hidden mb-5 items-center justify-center gap-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white px-6 py-4 font-extrabold text-lg shadow"
+          style="min-height: 52px"
+          ><svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#panel-top"></use></svg> Open Web Builder →</a
+        >
+        <section
+          id="topic-builders"
+          class="hidden mb-6 grid sm:grid-cols-2 gap-4"
+          aria-label="Build your own project"
+        >
+          <a
+            href="builder.html?mode=app"
+            class="block bg-slate-900 text-white rounded-2xl p-6 hover:shadow-xl transition"
+            ><div class="text-3xl"><svg class="module-icon module-icon--md" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#smartphone"></use></svg></div>
+            <h2 class="text-xl font-extrabold mt-2">App Builder</h2>
+            <p class="text-sm text-slate-300 mt-2">
+              Create a browser app or game. Edit code, try it live, and download your creation.
+            </p>
+            <span class="inline-block mt-4 font-bold text-emerald-300">Build an app →</span></a
+          >
+          <a
+            href="builder.html?mode=web"
+            class="block bg-emerald-700 text-white rounded-2xl p-6 hover:shadow-xl transition"
+            ><div class="text-3xl"><svg class="module-icon module-icon--md" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#panel-top"></use></svg></div>
+            <h2 class="text-xl font-extrabold mt-2">Web Builder</h2>
+            <p class="text-sm text-emerald-100 mt-2">
+              Choose website templates, use builder tools and get help from the AI coding assistant.
+            </p>
+            <span class="inline-block mt-4 font-bold">Build a website →</span></a
+          >
+        </section>
+        <section id="topic-resources" aria-label="Official browser guides" class="hidden mb-4 rounded-2xl border border-slate-200 bg-white p-4"></section>
+        <div id="topic-lessons" class="space-y-2.5"></div>
+        <div
+          id="topic-academy-cta"
+          class="hidden mt-8 rounded-2xl bg-slate-900 text-white p-6 text-center"
+        >
+          <div class="text-3xl mb-2"><svg class="module-icon module-icon--md" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#code-xml"></use></svg></div>
+          <h3 class="font-bold text-lg">Ready to write real code?</h3>
+          <p class="text-xs text-slate-400 mt-1 mb-4">
+            Open the InclusiveCode Academy — Processing lessons, a live canvas and an AI voice
+            mentor.
+          </p>
+          <button
+            onclick="openAcademy()"
+            class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm px-6 py-2.5 rounded-xl transition"
+          >
+            <svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#code-xml"></use></svg> Launch Coding Academy
+          </button>
+        </div>
+        <div
+          id="topic-gamelab-cta"
+          class="hidden mt-4 rounded-2xl bg-gradient-to-br from-fuchsia-600 to-rose-600 text-white p-6 text-center"
+        >
+          <div class="text-3xl mb-2"><svg class="module-icon module-icon--md" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#gamepad-2"></use></svg></div>
+          <h3 class="font-bold text-lg">Test a real game</h3>
+          <p class="text-xs text-white/80 mt-1 mb-4">
+            Play 273 real games — 134 of them in 3D, plus a 🔥 Hits pack: racing, flying, sports,
+            puzzles and more. Then change the code and playtest your version.
+          </p>
+          <button
+            onclick="showScreen('gamelab')"
+            class="bg-white text-rose-600 font-bold text-sm px-6 py-2.5 rounded-xl transition hover:bg-rose-50"
+          >
+            ▶ Open Game Lab
+          </button>
+          <a
+            href="builder.html?mode=game"
+            class="inline-block mt-2 bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm px-6 py-2.5 rounded-xl transition"
+            >🎮 Open Game Builder</a
+          >
+          <button
+            onclick="openGameBuilderAI()"
+            class="mt-2 bg-violet-900/50 hover:bg-violet-900/70 border border-white/40 text-white font-bold text-sm px-6 py-2.5 rounded-xl transition"
+          >
+            🤖 Ask Vilox for game ideas and code help
+          </button>
+          <button
+            onclick="openBugHunt()"
+            class="mt-2 bg-rose-900/40 hover:bg-rose-900/60 border border-white/40 text-white font-bold text-sm px-6 py-2.5 rounded-xl transition"
+          >
+            🐞 Bug Hunt: fix 11 broken games
+          </button>
+        </div>
+        <!-- Endless related reading for this subject (filled by study.js) -->
+        <section class="mt-10">
+          <h3
+            id="subject-feed-title"
+            class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3"
+          >
+            Keep exploring
+          </h3>
+          <div id="subject-feed" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          <div id="subject-feed-sentinel" class="py-6 text-center text-xs text-slate-400">
+            Loading more to explore…
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ============ SCREEN 3: LESSON READER ============ -->
+    <div id="screen-lesson" class="hidden min-h-screen flex flex-col">
+      <div
+        class="bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between max-w-2xl mx-auto w-full"
+      >
+        <button
+          onclick="showScreen('topic')"
+          class="text-xs font-medium text-slate-500 hover:text-slate-900 flex items-center gap-1.5"
+        >
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> All Lessons
+        </button>
+        <span id="lesson-topic-badge" class="text-xs font-bold px-2.5 py-1 rounded-full"></span>
+      </div>
+      <div
+        class="sticky top-0 z-20 bg-white/95 backdrop-blur border-b border-slate-200"
+      >
+        <div class="max-w-2xl mx-auto w-full px-4 py-2 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5">
+            <button
+              id="tts-btn"
+              onclick="toggleSpeech()"
+              title="Read aloud"
+              class="w-9 h-9 rounded-lg border border-slate-200 flex items-center justify-center hover:border-emerald-400 text-emerald-600 transition"
+            >
+              <i data-lucide="volume-2" class="w-4 h-4"></i>
+            </button>
+            <button
+              onclick="stopSpeech()"
+              title="Stop reading"
+              class="w-9 h-9 rounded-lg border border-slate-200 flex items-center justify-center hover:border-rose-300 text-rose-500 transition"
+            >
+              <i data-lucide="square" class="w-3.5 h-3.5"></i>
+            </button>
+            <span id="tts-status" class="text-[11px] text-slate-400 hidden">🔊 Reading…</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button
+              onclick="fontStep(-1)"
+              title="Smaller text"
+              class="w-9 h-9 rounded-lg border border-slate-200 text-xs font-black text-slate-500 hover:border-slate-400 transition"
+            >
+              A−
+            </button>
+            <button
+              onclick="fontStep(1)"
+              title="Bigger text"
+              class="w-9 h-9 rounded-lg border border-slate-200 text-xs font-black text-slate-500 hover:border-slate-400 transition"
+            >
+              A+
+            </button>
+            <button
+              id="serif-btn"
+              onclick="toggleSerif()"
+              title="Serif typeface"
+              class="w-9 h-9 rounded-lg border border-slate-200 text-xs font-black text-slate-500 hover:border-slate-400 transition"
+            >
+              Aa
+            </button>
+            <button
+              id="theme-btn"
+              onclick="cycleTheme()"
+              title="Reading theme"
+              class="w-9 h-9 rounded-lg border border-slate-200 text-base hover:border-slate-400 transition"
+            >
+              ☀️
+            </button>
+          </div>
+        </div>
+        <div class="h-1 bg-slate-100">
+          <div
+            id="lesson-progress-bar"
+            class="h-full bg-emerald-500 transition-all"
+            style="width: 0%"
+          ></div>
+        </div>
+      </div>
+      <article class="max-w-2xl mx-auto w-full px-4 py-10 flex-1">
+        <h1
+          id="lesson-title"
+          class="text-2xl md:text-3xl font-extrabold text-slate-900 mb-2 leading-snug"
+        ></h1>
+        <p id="lesson-meta" class="text-xs text-slate-400 mb-6"></p>
+        <div id="lesson-body" class="space-y-4 text-[15px] text-slate-600 leading-relaxed"></div>
+        <div id="lesson-idea" class="mt-8 rounded-2xl border-2 p-5">
+          <p id="lesson-idea-label" class="text-xs font-bold uppercase tracking-wider mb-1.5">
+            💡 One New Idea
+          </p>
+          <p id="lesson-idea-text" class="text-sm leading-relaxed text-slate-700"></p>
+        </div>
+        <div
+          id="lesson-example"
+          class="hidden mt-6 rounded-2xl border-2 border-sky-200 bg-sky-50/60 p-5"
+        >
+          <p class="text-xs font-bold uppercase tracking-wider mb-2 text-sky-700">🧪 Example</p>
+          <div id="lesson-example-note" class="text-sm leading-relaxed text-slate-700"></div>
+          <div id="lesson-example-code-wrap" class="hidden mt-3">
+            <div
+              class="flex items-center justify-between bg-slate-800 text-slate-300 text-[11px] px-3 py-1.5 rounded-t-lg"
+              data-notr
+            >
+              <span id="lesson-example-lang">code</span>
+              <span class="flex gap-2">
+                <button onclick="copyExample()" class="hover:text-white">📋 Copy</button>
+                <button
+                  id="lesson-example-run"
+                  onclick="runExample()"
+                  class="hidden hover:text-white font-bold text-emerald-300"
+                >
+                  ▶ Try it
+                </button>
+              </span>
+            </div>
+            <pre
+              id="lesson-example-code"
+              data-notr
+              class="bg-slate-900 text-emerald-300 text-[12px] leading-relaxed p-3 rounded-b-lg overflow-x-auto"
+            ></pre>
+            <iframe
+              id="lesson-example-frame"
+              sandbox="allow-scripts allow-forms"
+              class="hidden w-full h-56 mt-2 rounded-lg border border-sky-200 bg-white"
+              title="Example preview"
+            ></iframe>
+          </div>
+        </div>
+        <div id="lesson-plus" class="mt-6"></div>
+        <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button
+            onclick="goDeeper()"
+            class="bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold py-3 rounded-xl transition"
+          >
+            🔭 Go deeper: read more on this topic
+          </button>
+          <button
+            onclick="askAIAboutLesson()"
+            class="bg-violet-600 hover:bg-violet-700 text-white text-sm font-bold py-3 rounded-xl transition"
+          >
+            🤖 Ask AI about this lesson
+          </button>
+          <button
+            onclick="showScreen('study')"
+            class="bg-white border border-amber-300 text-amber-700 hover:bg-amber-50 text-sm font-bold py-3 rounded-xl transition"
+          >
+            🃏 Review with flashcards
+          </button>
+        </div>
+        <div class="mt-6 rounded-2xl border border-slate-200 bg-white p-4">
+          <div class="flex items-center justify-between mb-2">
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-500">
+              📝 My notes for this lesson
+            </p>
+            <span id="lesson-note-status" class="text-[11px] text-emerald-600"></span>
+          </div>
+          <textarea
+            id="lesson-note"
+            rows="3"
+            oninput="saveLessonNote()"
+            placeholder="Write what you learned, questions you have, or ideas to try…"
+            class="w-full text-sm bg-slate-50 border border-slate-200 rounded-xl p-3 outline-none focus:border-indigo-400 resize-y"
+          ></textarea>
+        </div>
+        <button
+          id="lesson-watch-btn"
+          onclick="openVideosFor(state.topic)"
+          class="mt-6 w-full bg-white border border-rose-200 text-rose-600 hover:bg-rose-50 text-sm font-bold py-3 rounded-xl transition"
+        >
+          📺 Watch videos on this topic
+        </button>
+        <div class="mt-8 grid grid-cols-3 gap-3">
+          <button
+            id="lesson-prev-btn"
+            onclick="prevLesson()"
+            class="bg-white border border-slate-300 text-slate-600 text-sm font-bold py-3 rounded-xl hover:border-slate-400 transition"
+          >
+            ← Prev
+          </button>
+          <button
+            id="lesson-done-btn"
+            onclick="toggleLearned()"
+            class="text-sm font-bold py-3 rounded-xl transition"
+          ></button>
+          <button
+            id="lesson-next-btn"
+            onclick="nextLesson()"
+            class="bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold py-3 rounded-xl transition"
+          >
+            Next →
+          </button>
+        </div>
+      </article>
+    </div>
+
+    <!-- ============ SCREEN 4: QUIZ ARENA HOME ============ -->
+    <div id="screen-quiz" class="hidden min-h-screen bg-slate-50 flex flex-col">
+      <div class="bg-white border-b border-slate-200 px-4 py-3">
+        <button
+          onclick="showScreen('library')"
+          class="text-xs font-medium text-slate-500 hover:text-slate-900 flex items-center gap-1.5 mx-auto sm:mx-0"
+        >
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Back to Library
+        </button>
+      </div>
+      <div class="max-w-2xl mx-auto w-full px-4 py-10 flex-1">
+        <div class="text-center mb-8">
+          <div class="text-5xl mb-2"><svg class="module-icon module-icon--lg" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#clipboard-check"></use></svg></div>
+          <h1 class="text-3xl font-extrabold text-slate-900">Quiz Arena</h1>
+          <p class="text-slate-500 text-sm mt-2">
+            Kahoot-style blitz: beat the 20-second clock, build your streak, outscore the bots.
+          </p>
+        </div>
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
+          1 · Choose your battlefield
+        </h3>
+        <div id="quiz-topic-chips" class="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-6"></div>
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
+          2 · How many questions?
+        </h3>
+        <div class="grid grid-cols-3 gap-2 mb-6">
+          <button class="qcount" data-n="5" onclick="setQuizCount(5)">5</button>
+          <button class="qcount" data-n="10" onclick="setQuizCount(10)">10</button>
+          <button class="qcount" data-n="15" onclick="setQuizCount(15)">15</button>
+        </div>
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
+          🏆 Best scores
+        </h3>
+        <div id="quiz-best-list" class="mb-6 text-sm text-slate-500"></div>
+        <button
+          onclick="launchQuiz()"
+          class="w-full bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white font-extrabold text-lg py-4 rounded-2xl shadow hover:opacity-95 transition"
+        >
+          ▶ Start Quiz
+        </button>
+        <p class="text-[11px] text-slate-400 text-center mt-3">
+          Answer fast for more points · streaks give bonus points · sounds on 🔊
+        </p>
+      </div>
+    </div>
+
+    <!-- ============ SCREEN 5: QUIZ PLAY ============ -->
+    <div
+      id="screen-quiz-play"
+      class="hidden min-h-screen bg-slate-900 text-white flex flex-col relative overflow-hidden"
+    >
+      <div
+        id="quiz-countdown"
+        class="hidden absolute inset-0 z-40 bg-slate-900/95 flex items-center justify-center"
+      >
+        <div id="quiz-countdown-num" class="text-8xl font-black text-yellow-300 kpop">3</div>
+      </div>
+      <div class="px-4 py-3 flex items-center justify-between max-w-3xl mx-auto w-full text-sm">
+        <button
+          onclick="quitQuiz()"
+          class="text-slate-400 hover:text-white flex items-center gap-1.5 font-medium"
+        >
+          <i data-lucide="x" class="w-4 h-4"></i> Quit
+        </button>
+        <div id="quiz-qnum" class="font-bold text-slate-300">Q1/10</div>
+        <div class="font-bold text-yellow-300">🏆 <span id="quiz-score">0</span></div>
+      </div>
+      <div class="px-4 max-w-3xl mx-auto w-full">
+        <div class="flex items-center gap-3">
+          <div class="flex-1 h-2.5 bg-white/15 rounded-full overflow-hidden">
+            <div
+              id="quiz-timerbar"
+              class="timerbar h-full bg-gradient-to-r from-yellow-300 to-rose-500 rounded-full"
+              style="width: 100%"
+            ></div>
+          </div>
+          <span id="quiz-timertxt" class="text-xs font-bold w-10 text-right">20s</span>
+        </div>
+      </div>
+      <div class="max-w-3xl mx-auto w-full px-4 py-6 flex-1 flex flex-col">
+        <div
+          id="quiz-question"
+          class="text-xl md:text-2xl font-extrabold text-center leading-snug mb-6 min-h-[64px] flex items-center justify-center"
+        ></div>
+        <div
+          id="quiz-answers"
+          class="grid grid-cols-1 sm:grid-cols-2 gap-3 flex-1 content-start"
+        ></div>
+        <div id="quiz-feedback" class="hidden mt-5 rounded-xl p-4 text-center font-bold"></div>
+        <div id="quiz-streak" class="mt-3 text-center text-sm text-slate-400"></div>
+      </div>
+      <div class="px-4 py-2 bg-slate-800/80 border-t border-slate-700">
+        <div
+          id="quiz-leaderboard"
+          class="max-w-3xl mx-auto w-full flex items-center justify-between gap-2 text-xs"
+        ></div>
+      </div>
+    </div>
+
+    <!-- ============ SCREEN 6: QUIZ RESULTS ============ -->
+    <div id="screen-quiz-result" class="hidden min-h-screen bg-slate-900 text-white flex flex-col">
+      <div class="px-4 py-3">
+        <button
+          onclick="showScreen('library')"
+          class="text-xs font-medium text-slate-400 hover:text-white flex items-center gap-1.5 mx-auto sm:mx-0"
+        >
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Back to Library
+        </button>
+      </div>
+      <div class="max-w-2xl mx-auto px-4 py-8 flex-1 w-full">
+        <h1 class="text-center text-3xl font-black mb-2">🏁 Quiz Complete!</h1>
+        <p id="quiz-result-label" class="text-center text-slate-400 text-sm mb-8"></p>
+        <div id="podium" class="flex items-end justify-center gap-2 sm:gap-3 mb-10"></div>
+        <div id="quiz-result-stats" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4"></div>
+        <div
+          id="quiz-newbest"
+          class="hidden mb-4 text-center font-bold text-yellow-300 bg-yellow-300/10 border border-yellow-300/30 rounded-xl py-3"
+        >
+          🎉 New best score for this topic!
+        </div>
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">
+          Review your answers
+        </h3>
+        <div id="quiz-review" class="space-y-2 mb-8 max-h-72 overflow-y-auto pr-1"></div>
+        <div class="grid grid-cols-2 gap-3">
+          <button
+            onclick="launchQuiz()"
+            class="bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white font-bold text-sm py-3.5 rounded-xl hover:opacity-95 transition"
+          >
+            🔄 Play Again
+          </button>
+          <button
+            onclick="showScreen('quiz')"
+            class="bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-sm py-3.5 rounded-xl transition"
+          >
+            Choose Topic
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ SCREEN 7: READING LOUNGE ============ -->
+    <div id="screen-reading" class="hidden min-h-screen bg-slate-50 flex flex-col">
+      <div class="bg-white border-b border-slate-200 px-4 py-3">
+        <button
+          onclick="showScreen('library')"
+          class="text-xs font-medium text-slate-500 hover:text-slate-900 flex items-center gap-1.5 mx-auto sm:mx-0"
+        >
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Back to Library
+        </button>
+      </div>
+      <div class="max-w-3xl mx-auto w-full px-4 py-8 flex-1">
+        <div class="text-center mb-8">
+          <div class="text-5xl mb-2"><svg class="module-icon module-icon--lg" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#book-open-text"></use></svg></div>
+          <h1 class="text-3xl font-extrabold text-slate-900">Reading Lounge</h1>
+          <p class="text-slate-500 text-sm mt-2">
+            Track your reading, continue where you left off, and tune your comfort settings.
+          </p>
+        </div>
+        <button
+          onclick="openBooks()"
+          class="w-full text-left bg-white border border-slate-200 rounded-2xl p-4 mb-6 shadow-sm hover:border-emerald-300 flex items-center gap-3"
+        >
+          <span class="text-3xl"><svg class="module-icon module-icon--md" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#book-open"></use></svg></span>
+          <span class="flex-1"
+            ><span class="block font-extrabold text-slate-900">Book Library</span
+            ><span class="block text-xs text-slate-500"
+              >Find books for kids, teens and adults by title, author or genre</span
+            ></span
+          >
+          <span class="text-sm font-bold text-emerald-600">Open →</span>
+        </button>
+        <div id="reading-stat-cards" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8"></div>
+        <div id="reading-continue" class="mb-8"></div>
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">
+          Recently read
+        </h3>
+        <div id="reading-recent" class="space-y-2 mb-8"></div>
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">
+          Jump to a topic
+        </h3>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-8">
+          <button onclick="openTopic('history')" class="pbtn"><svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#landmark"></use></svg> History</button>
+          <button onclick="openTopic('science')" class="pbtn"><svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#microscope"></use></svg> Science</button>
+          <button onclick="openTopic('inventions')" class="pbtn"><svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#lightbulb"></use></svg> Inventions</button>
+          <button onclick="openTopic('computers')" class="pbtn"><svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#monitor"></use></svg> Computers</button>
+          <button onclick="openTopic('languages')" class="pbtn"><svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#languages"></use></svg> Languages</button>
+          <button onclick="openTopic('general')" class="pbtn"><svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#globe"></use></svg> General</button>
+          <button onclick="openTopic('arduino')" class="pbtn"><svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#brand-arduino"></use></svg> Arduino</button>
+          <button onclick="openTopic('esp32')" class="pbtn">📡 ESP32</button>
+          <button onclick="openTopic('blender')" class="pbtn"><svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#brand-blender"></use></svg> Blender</button>
+          <button onclick="openTopic('webdev')" class="pbtn"><svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#brand-html5"></use></svg> Web Dev</button>
+          <button onclick="openTopic('gamedev')" class="pbtn"><svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#brand-godotengine"></use></svg> Game Dev</button>
+          <button onclick="openTopic('roblox')" class="pbtn"><svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#brand-robloxstudio"></use></svg> Roblox Studio</button>
+          <button onclick="openTopic('math')" class="pbtn"><svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#calculator"></use></svg> Mathematics</button>
+          <button onclick="openAcademy()" class="pbtn"><svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#code-xml"></use></svg> Coding Academy</button>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <h3 class="font-bold mb-2 flex items-center gap-2">
+            <i data-lucide="settings-2" class="w-4 h-4 text-slate-400"></i> Reading comfort
+          </h3>
+          <div class="flex items-center justify-between py-2.5">
+            <span class="text-sm text-slate-600">Text size</span>
+            <div class="flex items-center gap-2">
+              <button class="pbtn" onclick="fontStep(-1)">A −</button>
+              <span id="pref-fontval" class="text-xs font-bold text-slate-500 w-11 text-center"
+                >100%</span
+              >
+              <button class="pbtn" onclick="fontStep(1)">A +</button>
+            </div>
+          </div>
+          <div
+            class="flex flex-wrap items-center justify-between gap-2 py-2.5 border-t border-slate-100"
+          >
+            <span class="text-sm text-slate-600">Reading theme</span>
+            <div class="flex gap-2">
+              <button id="pref-theme-light" class="pbtn" onclick="setTheme('light')">
+                ☀️ Light
+              </button>
+              <button id="pref-theme-sepia" class="pbtn" onclick="setTheme('sepia')">
+                📜 Sepia
+              </button>
+              <button id="pref-theme-dark" class="pbtn" onclick="setTheme('dark')">🌙 Night</button>
+            </div>
+          </div>
+          <div class="flex items-center justify-between py-2.5 border-t border-slate-100">
+            <span class="text-sm text-slate-600">Serif typeface</span>
+            <button id="pref-serif" class="pbtn" onclick="toggleSerif()">Aa Serif</button>
+          </div>
+          <div class="flex items-center justify-between py-2.5 border-t border-slate-100">
+            <span class="text-sm text-slate-600">Read-aloud speed</span>
+            <div class="flex items-center gap-2">
+              <input
+                type="range"
+                min="0.6"
+                max="1.4"
+                step="0.1"
+                value="1"
+                id="pref-rate-input"
+                oninput="setRate(this.value)"
+                class="w-32 accent-emerald-600"
+              />
+              <span id="pref-rate" class="text-xs font-bold text-slate-500 w-9 text-center"
+                >1.0×</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ SCREEN 8: VIDEO ZONE ============ -->
+    <div id="screen-videos" class="hidden min-h-screen bg-slate-50 flex flex-col">
+      <div class="bg-white border-b border-slate-200 px-4 py-3">
+        <button
+          onclick="showScreen('library')"
+          class="text-xs font-medium text-slate-500 hover:text-slate-900 flex items-center gap-1.5 mx-auto sm:mx-0"
+        >
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Back to Library
+        </button>
+      </div>
+      <div class="max-w-4xl mx-auto w-full px-4 py-8 flex-1">
+        <div class="text-center mb-8">
+          <div class="text-5xl mb-2"><svg class="module-icon module-icon--lg" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#clapperboard"></use></svg></div>
+          <h1 class="text-3xl font-extrabold text-slate-900">Video Zone</h1>
+          <p class="text-slate-500 text-sm mt-2">
+            <span id="video-count" class="font-bold text-rose-600"></span> creators and learning
+            channels to explore — Dr. Binocs, Mark Rober, Zack D. Films and more.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm mb-6">
+          <label for="video-search" class="block text-sm font-bold text-slate-800 mb-2"
+            >🔎 Find a creator or topic</label
+          >
+          <input
+            id="video-search"
+            type="search"
+            oninput="filterVideoSystem(this.value)"
+            placeholder="Try Mark Rober, Zach D Films, science, history…"
+            class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm outline-none focus:border-rose-400 focus:ring-2 focus:ring-rose-100"
+            autocomplete="off"
+          />
+          <p
+            id="video-filter-status"
+            class="text-xs text-slate-500 mt-2"
+            role="status"
+            aria-live="polite"
+          >
+            Search creators, channels, and topic videos.
+          </p>
+        </div>
+
+        <section
+          class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm mb-8"
+          aria-label="Watch learning videos"
+        >
+          <h2 class="text-xl font-extrabold mb-2">Watch and discover</h2>
+          <p class="text-sm text-slate-600 mb-4">
+            Choose a video to watch here. Playback starts when you press play. You can also watch on
+            YouTube.
+          </p>
+          <div class="flex flex-wrap gap-3 mb-4">
+            <button
+              class="pbtn"
+              onclick="
+                playLearningVideo('w36yxLgwUOc', 'Dr. Binocs — Learn About the Solar System')
+              "
+            >
+              🪐 Dr. Binocs: Solar System
+            </button>
+            <button
+              class="pbtn"
+              onclick="playLearningVideo('hFZFjoX2cGg', 'Mark Rober — Backyard Squirrel Maze')"
+            >
+              🐿️ Mark Rober: Squirrel Maze
+            </button>
+            <a
+              href="https://www.youtube.com/@zackdfilms/shorts"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="pbtn inline-flex items-center"
+              >🎞️ Zack D. Films: Browse Shorts ↗</a
+            >
+          </div>
+          <h3 id="learning-video-title" class="font-bold mb-2">
+            Dr. Binocs — Learn About the Solar System
+          </h3>
+          <div class="video-container" id="learning-video-frame" hidden>
+            <iframe
+              id="learning-video-player"
+              loading="lazy"
+              src="about:blank"
+              title="Dr. Binocs — Learn About the Solar System"
+              allow="encrypted-media; picture-in-picture"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <a
+            id="learning-video-link"
+            href="https://www.youtube.com/watch?v=w36yxLgwUOc"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-block underline text-emerald-800 mt-3"
+            >Watch this video on YouTube ↗</a
+          >
+        </section>
+        <!-- Featured video (from the original OPENLEARN LAB page) -->
+        <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm mb-8">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">
+            🎥 OPENLEARN LAB · Featured video
+          </h3>
+          <p class="text-sm text-slate-500">Watch our featured content below:</p>
+          <div class="video-container">
+            <iframe
+              src="https://www.youtube.com/embed/5MPSIuxfo0E?si=NBi2zuZCZt4wdtlr"
+              title="YouTube video player"
+              allow="
+                accelerometer;
+                autoplay;
+                clipboard-write;
+                encrypted-media;
+                gyroscope;
+                picture-in-picture;
+                web-share;
+              "
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+            >
+            </iframe>
+          </div>
+        </section>
+
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">
+          ⭐ Featured creators
+        </h3>
+        <div id="video-featured" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8"></div>
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">
+          📺 Great channels
+        </h3>
+        <div id="video-channels" class="mb-8"></div>
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">
+          🎯 Videos by topic
+        </h3>
+        <div id="video-topics" class="space-y-4 mb-8"></div>
+        <p class="text-[11px] text-slate-400 text-center">
+          Links open YouTube in a new tab · Learn something today! 🚀
+        </p>
+      </div>
+    </div>
+
+    <!-- ============ SCREEN 9: MY WORK ============ -->
+    <div id="screen-settings" class="hidden min-h-screen bg-slate-50 flex flex-col">
+      <div class="bg-white border-b border-slate-200 px-4 py-3">
+        <button
+          onclick="showScreen('library')"
+          class="text-xs font-medium text-slate-500 hover:text-slate-900 flex items-center gap-1.5 mx-auto sm:mx-0"
+        >
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Back to Library
+        </button>
+      </div>
+      <div class="max-w-2xl mx-auto w-full px-4 py-8 flex-1">
+        <div class="text-center mb-8">
+          <div class="text-5xl mb-2"><svg class="module-icon module-icon--lg" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#folder-open"></use></svg></div>
+          <h1 class="text-3xl font-extrabold text-slate-900">My Work</h1>
+          <p class="text-slate-500 text-sm mt-2">
+            Your work auto-saves in this browser. Save a backup to move it anywhere — and restore it
+            on any device.
+          </p>
+        </div>
+        <div id="settings-stats" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6"></div>
+        <div
+          class="bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-3 mb-6 text-xs text-emerald-700 flex items-center gap-2"
+        >
+          <i data-lucide="check-circle" class="w-4 h-4 shrink-0"></i> Auto-save is ON — every
+          lesson, quiz score and setting is saved instantly on this browser.
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm mb-4">
+          <h3 class="font-bold mb-3 flex items-center gap-2">
+            <i data-lucide="save" class="w-4 h-4 text-emerald-500"></i> Save your work
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button
+              onclick="downloadBackup()"
+              class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm py-3.5 rounded-xl transition"
+            >
+              💾 Save Backup File
+            </button>
+            <button
+              onclick="copyBackup()"
+              class="bg-white border border-emerald-300 text-emerald-700 hover:bg-emerald-50 font-bold text-sm py-3.5 rounded-xl transition"
+            >
+              📋 Copy Backup Code
+            </button>
+          </div>
+          <p class="text-[11px] text-slate-400 mt-3">
+            Backup includes: completed lessons, quiz best scores, reading history, streaks, comfort
+            settings, and your Coding Academy drafts and progress.
+          </p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm mb-4">
+          <h3 class="font-bold mb-3 flex items-center gap-2">
+            <i data-lucide="upload" class="w-4 h-4 text-sky-500"></i> Restore your work
+          </h3>
+          <label
+            class="block bg-white border border-slate-300 text-slate-700 hover:border-slate-400 hover:bg-slate-50 font-bold text-sm py-3.5 rounded-xl transition text-center cursor-pointer"
+          >
+            📁 Choose Backup File (.json)
+            <input
+              type="file"
+              accept=".json,application/json"
+              class="hidden"
+              onchange="restoreFromFile(this)"
+            />
+          </label>
+          <button
+            onclick="toggleRestoreArea()"
+            class="mt-3 w-full bg-white border border-slate-300 hover:border-slate-400 hover:bg-slate-50 text-slate-700 font-bold text-sm py-3.5 rounded-xl transition"
+          >
+            ✏️ Paste Backup Code Instead
+          </button>
+          <div id="restore-code-wrap" class="hidden mt-3">
+            <textarea
+              id="restore-code-area"
+              rows="4"
+              placeholder="Paste your backup code here…"
+              class="w-full text-xs font-mono bg-slate-50 border border-slate-200 rounded-xl p-3 outline-none focus:border-emerald-400 transition"
+            ></textarea>
+            <button
+              onclick="restoreFromCode()"
+              class="mt-2 w-full bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm py-3 rounded-xl transition"
+            >
+              📥 Restore from Code
+            </button>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl border border-rose-200 p-5 mb-4">
+          <h3 class="font-bold text-rose-600 mb-2 flex items-center gap-2">
+            <i data-lucide="alert-triangle" class="w-4 h-4"></i> Danger zone
+          </h3>
+          <p class="text-xs text-slate-500 mb-3">
+            Reset erases ALL completed lessons, quiz scores, streaks and settings from this browser.
+            Save a backup first!
+          </p>
+          <button
+            onclick="resetAll()"
+            class="w-full bg-rose-500 hover:bg-rose-600 text-white font-bold text-sm py-3.5 rounded-xl transition"
+          >
+            🔄 Reset Everything
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ SCREENS 10-12: built by explore.js, translator.js, gamelab.js ============ -->
+    <div id="screen-explore" class="hidden min-h-screen bg-slate-50 flex flex-col"></div>
+    <div id="screen-translate" class="hidden min-h-screen bg-slate-50 flex flex-col"></div>
+    <div id="screen-gamelab" class="hidden min-h-screen bg-slate-50 flex flex-col"></div>
+    <div id="screen-guide" class="hidden min-h-screen bg-slate-50 flex flex-col"></div>
+    <div id="screen-study" class="hidden min-h-screen bg-slate-50 flex flex-col"></div>
+
+    <!-- ============ BOOK LIBRARY (filled by books.js) ============ -->
+    <div id="screen-books" class="hidden min-h-screen bg-slate-50 flex flex-col"></div>
+
+    <!-- ============ BOOK READER ============ -->
+    <div id="screen-reader" class="hidden min-h-screen flex flex-col">
+      <div id="reader-wrap" class="flex-1 flex flex-col bg-white text-slate-800">
+        <div
+          class="sticky top-0 z-20 bg-white/95 backdrop-blur border-b border-slate-200 text-slate-700"
+        >
+          <div class="max-w-3xl mx-auto px-3 py-2 flex flex-wrap items-center gap-2">
+            <button
+              onclick="showScreen('books')"
+              class="pbtn !px-2.5"
+              aria-label="Back to Book Library"
+            >
+              <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            </button>
+            <div
+              id="reader-title"
+              data-notr
+              class="font-bold text-sm truncate flex-1 min-w-[8rem]"
+            ></div>
+            <select
+              id="reader-chapters"
+              onchange="readerGo(+this.value)"
+              data-notr
+              class="max-w-[11rem] bg-white border border-slate-200 rounded-lg px-2 py-1.5 text-xs"
+            ></select>
+            <button class="pbtn !px-2.5" onclick="readerFont(-1)" aria-label="Smaller text">
+              A−
+            </button>
+            <button class="pbtn !px-2.5" onclick="readerFont(1)" aria-label="Bigger text">
+              A+
+            </button>
+            <button class="pbtn !px-2.5" onclick="readerTheme()" aria-label="Page colour">
+              🎨
+            </button>
+            <button id="reader-speak" class="pbtn" onclick="readerSpeak()">🔊 Listen</button>
+            <button id="reader-tr" class="pbtn hidden" onclick="readerTranslate()">
+              🌐 Translate page
+            </button>
+          </div>
+          <div class="h-1 bg-slate-100">
+            <div
+              id="reader-bar"
+              class="h-full bg-emerald-500 transition-all"
+              style="width: 0"
+            ></div>
+          </div>
+        </div>
+        <p id="reader-tr-note" class="hidden max-w-2xl mx-auto mt-4 px-5 text-xs opacity-70">
+          This page was translated automatically. Tap 🔤 Original to read the author's words.
+        </p>
+        <article
+          id="reader-body"
+          data-notr
+          class="max-w-2xl w-full mx-auto px-5 py-8 font-serif leading-relaxed flex-1"
+        ></article>
+        <div class="max-w-2xl w-full mx-auto px-5 pb-10 flex items-center justify-between gap-3">
+          <button id="reader-prev" onclick="readerGo(RD.page - 1)" class="pbtn disabled:opacity-40">
+            ◀ Previous
+          </button>
+          <span id="reader-pageinfo" class="text-xs opacity-70 text-center"></span>
+          <button
+            id="reader-next"
+            onclick="readerGo(RD.page + 1)"
+            class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold px-4 py-2 rounded-xl"
+          >
+            Next ▶
+          </button>
+          <button
+            id="reader-finish"
+            onclick="readerFinish()"
+            class="hidden bg-amber-500 hover:bg-amber-600 text-white text-sm font-bold px-4 py-2 rounded-xl"
+          >
+            🎉 Finished
+          </button>
+        </div>
+        <p class="text-center text-[11px] opacity-60 pb-8 px-4">
+          Free public-domain text from
+          <a href="https://www.gutenberg.org" target="_blank" rel="noopener" class="underline"
+            >Project Gutenberg</a
+          >.
+        </p>
+      </div>
+    </div>
+
+    <!-- ============ MODULE SLIDES & REVISION (filled by modules.js) ============ -->
+    <div id="screen-slides" class="hidden min-h-screen bg-slate-100 flex flex-col"></div>
+    <div id="screen-revision" class="hidden min-h-screen bg-slate-50 flex flex-col"></div>
+
+    <!-- ============ AI STUDIO (filled by ai-studio.js) ============ -->
+    <div id="screen-aistudio" class="hidden min-h-screen bg-slate-50 flex flex-col"></div>
+    <div id="screen-hub" class="hidden min-h-screen bg-slate-50"></div>
+    <div id="screen-circuit" class="hidden min-h-screen bg-slate-50"></div>
+
+    <!-- Picture viewer -->
+    <div
+      id="pic-modal"
+      class="hidden fixed inset-0 z-[70] bg-black/85 flex items-center justify-center p-4"
+      onclick="picClose()"
+    >
+      <div class="w-full max-w-4xl relative" onclick="event.stopPropagation()">
+        <button
+          onclick="picClose()"
+          class="absolute -top-2 right-0 w-9 h-9 rounded-lg bg-white/15 text-white font-bold hover:bg-white/25"
+          aria-label="Close"
+        >
+          ✕
+        </button>
+        <div id="pic-body" class="pt-8"></div>
+      </div>
+    </div>
+
+    <!-- Account pop-up -->
+    <div
+      id="acct-modal"
+      class="hidden fixed inset-0 z-[66] bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-3"
+      onclick="closeAccount()"
+    >
+      <div
+        class="account-dialog bg-white rounded-2xl w-full max-w-sm shadow-2xl"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Account"
+        onclick="event.stopPropagation()"
+      >
+        <button
+          onclick="closeAccount()"
+          class="account-dialog-close w-9 h-9 rounded-lg bg-slate-100 text-slate-600 font-bold hover:text-rose-500"
+          aria-label="Close"
+        >
+          ✕
+        </button>
+        <div id="acct-body" role="region" aria-label="Account options" tabindex="0"></div>
+      </div>
+    </div>
+
+    <!-- Word narrator pop-up -->
+    <div
+      id="wn-pop"
+      class="hidden fixed z-[67] right-3 bottom-3 sm:right-5 sm:bottom-5 w-[min(26rem,calc(100vw-1.5rem))] max-h-[80vh] overflow-y-auto bg-white rounded-2xl shadow-2xl border border-slate-200 p-4"
+    >
+      <div class="flex items-center gap-2 mb-2">
+        <span class="font-extrabold text-slate-900 flex-1">🗣️ Word meaning</span>
+        <button onclick="WN.last && wnLookup(WN.last)" id="wn-speak" class="pbtn !py-1">
+          🔊 Narrate
+        </button>
+        <button
+          onclick="wnClose()"
+          class="w-8 h-8 rounded-lg bg-slate-100 text-slate-600 font-bold hover:text-rose-500"
+          aria-label="Close"
+        >
+          ✕
+        </button>
+      </div>
+      <form
+        onsubmit="
+          event.preventDefault();
+          wnLookup(document.getElementById('wn-input').value);
+        "
+        class="flex gap-2 mb-2"
+        data-notr
+      >
+        <input
+          id="wn-input"
+          placeholder="Type any word…"
+          class="flex-1 min-w-0 border border-slate-200 rounded-xl px-3 py-2 text-sm outline-none focus:border-violet-400"
+        />
+        <button class="bg-violet-600 text-white font-bold text-sm px-3 rounded-xl">Explain</button>
+      </form>
+      <label class="flex items-center gap-2 text-xs text-slate-500 mb-2"
+        ><span>Explain in:</span
+        ><select
+          id="wn-lang"
+          onchange="wnSetLang(this.value)"
+          class="flex-1 border border-slate-200 rounded-lg px-2 py-1 text-xs"
+          data-notr
+        ></select
+      ></label>
+      <div id="wn-body"></div>
+      <p id="wn-note" class="text-[11px] text-slate-400 mt-2"></p>
+    </div>
+    <button
+      id="wn-fab"
+      onclick="
+        this.classList.add('hidden');
+        wnOpen(this.dataset.word);
+      "
+      class="hidden fixed z-[68] bg-violet-600 text-white text-xs font-bold px-3 py-2 rounded-full shadow-lg"
+    >
+      📖 Meaning 🔊
+    </button>
+
+    <!-- Feedback / bug report pop-up -->
+    <div
+      id="fb-modal"
+      class="hidden fixed inset-0 z-[66] bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-3"
+      onclick="closeFeedback()"
+    >
+      <div
+        class="bg-white rounded-2xl w-full max-w-xl max-h-[90vh] overflow-y-auto shadow-2xl p-5 sm:p-6 relative"
+        onclick="event.stopPropagation()"
+      >
+        <button
+          onclick="closeFeedback()"
+          class="absolute top-3 right-3 w-9 h-9 rounded-lg bg-slate-100 text-slate-600 font-bold hover:text-rose-500"
+          aria-label="Close"
+        >
+          ✕
+        </button>
+        <div id="fb-body"></div>
+      </div>
+    </div>
+
+    <!-- Game Lab Bug Doctor pop-up -->
+    <div
+      id="gl-fix"
+      class="hidden fixed inset-0 z-[64] bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-3"
+      onclick="glCloseFix()"
+    >
+      <div
+        class="bg-white rounded-2xl w-full max-w-xl max-h-[90vh] overflow-y-auto shadow-2xl p-5 sm:p-6 relative"
+        onclick="event.stopPropagation()"
+      >
+        <button
+          onclick="glCloseFix()"
+          class="absolute top-3 right-3 w-9 h-9 rounded-lg bg-slate-100 text-slate-600 font-bold hover:text-rose-500"
+          aria-label="Close"
+        >
+          ✕
+        </button>
+        <div id="gl-fix-body"></div>
+      </div>
+    </div>
+
+    <!-- Module download pop-up -->
+    <div
+      id="mod-dl"
+      class="hidden fixed inset-0 z-[60] bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-3"
+      onclick="closeModuleDownload()"
+    >
+      <div
+        class="bg-white rounded-2xl w-full max-w-lg max-h-[88vh] overflow-y-auto shadow-2xl p-5 sm:p-6"
+        onclick="event.stopPropagation()"
+        id="mod-dl-body"
+      ></div>
+    </div>
+
+    <!-- Book details pop-up -->
+    <div
+      id="book-modal"
+      class="hidden fixed inset-0 z-[60] bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-3"
+      onclick="closeBook()"
+    >
+      <div
+        class="bg-white rounded-2xl w-full max-w-2xl max-h-[88vh] overflow-y-auto shadow-2xl p-5 sm:p-6 relative"
+        onclick="event.stopPropagation()"
+      >
+        <button
+          onclick="closeBook()"
+          class="absolute top-3 right-3 w-9 h-9 rounded-lg bg-slate-100 text-slate-600 font-bold hover:text-rose-500"
+          aria-label="Close"
+        >
+          ✕
+        </button>
+        <div id="book-modal-body"></div>
+      </div>
+    </div>
+
+    <!-- ============ "How does this work?" pop-up ============ -->
+    <div
+      id="help-modal"
+      class="hidden fixed inset-0 z-[65] bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-3"
+      onclick="closeHelp()"
+    >
+      <div class="w-full max-w-lg max-h-[85vh] overflow-y-auto" onclick="event.stopPropagation()">
+        <div class="flex justify-end mb-2">
+          <button
+            onclick="closeHelp()"
+            class="w-9 h-9 rounded-lg bg-white/90 text-slate-600 font-bold hover:text-rose-500"
+            aria-label="Close help"
+          >
+            ✕
+          </button>
+        </div>
+        <div id="help-modal-body"></div>
+      </div>
+    </div>
+
+    <!-- ============ LANGUAGE PICKER MODAL ============ -->
+    <div
+      id="lang-modal"
+      data-notr
+      class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-3"
+      onclick="closeLangModal()"
+    >
+      <div
+        class="bg-white rounded-2xl w-full max-w-2xl max-h-[85vh] flex flex-col shadow-2xl"
+        onclick="event.stopPropagation()"
+      >
+        <div class="p-5 border-b border-slate-100">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-xl font-extrabold text-slate-900"><svg class="module-icon module-icon--md" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#languages"></use></svg> Translate this site</h2>
+            <button
+              onclick="closeLangModal()"
+              class="w-9 h-9 rounded-lg border border-slate-200 flex items-center justify-center text-slate-500 hover:text-rose-500 hover:border-rose-300 transition"
+            >
+              ✕
+            </button>
+          </div>
+          <p class="text-xs text-slate-500 mb-3">
+            Choose a language for pages, lessons and quizzes.
+            Current language <b id="lang-cur" class="text-sky-600">English</b>
+          </p>
+          <div class="relative">
+            <i
+              data-lucide="search"
+              class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"
+            ></i>
+            <input
+              id="lang-search"
+              oninput="renderLangList()"
+              type="text"
+              placeholder="Search 110 languages… (English, বাংলা, العربية, हिन्दी…)"
+              class="w-full bg-white border border-slate-200 rounded-xl pl-10 pr-4 py-3 text-sm outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-100 transition shadow-sm"
+            />
+          </div>
+          <button
+            onclick="setSiteLang('en')"
+            class="mt-3 w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs py-2.5 rounded-xl transition"
+          >
+            ↩︎ Show original English
+          </button>
+          <p class="text-[10px] text-slate-400 mt-2 text-center">
+            Translating needs internet the first time · translations are cached after that
+          </p>
+        </div>
+        <div
+          id="lang-list"
+          class="flex-1 overflow-y-auto p-4 grid grid-cols-3 sm:grid-cols-4 gap-2"
+        ></div>
+      </div>
+    </div>
+
+    <!-- ============ ON-SCREEN KEYBOARD ============ -->
+    <div
+      id="keyboard"
+      class="hidden fixed bottom-0 left-0 right-0 bg-slate-800/95 backdrop-blur p-2 sm:p-3 shadow-2xl"
+      style="z-index: 60"
+    >
+      <div class="max-w-3xl mx-auto">
+        <div class="flex items-center justify-between mb-2 px-1">
+          <span class="text-[11px] text-slate-300 font-bold"
+            >⌨️ <span id="kb-layout-name" class="text-amber-300" data-notr>ABC</span> · Typing into:
+            <span id="kb-target-name" class="text-white">Search</span> · tap any box to switch</span
+          >
+          <button
+            onclick="toggleKeyboard()"
+            class="text-xs text-slate-200 hover:text-white bg-white/10 hover:bg-white/20 rounded-lg px-3 py-1"
+          >
+            ✕ Close
+          </button>
+        </div>
+        <div
+          id="kb-keys"
+          data-notr
+          class="space-y-1.5 select-none max-h-[45vh] overflow-y-auto"
+        ></div>
+      </div>
+    </div>
+
+    <!-- ============ AI CHATBOT (Vilox) ============ -->
+    <dialog id="vilox-settings-dialog" aria-labelledby="vilox-settings-title">
+      <form method="dialog">
+        <div class="vilox-settings-heading">
+          <h2 id="vilox-settings-title">Vilox AI settings</h2>
+          <button type="submit" aria-label="Close AI settings" autofocus>×</button>
+        </div>
+        <p id="vilox-settings-status"></p>
+        <p id="vilox-settings-details"></p>
+        <p>Vilox runs on this computer. For live weather, the city you give is sent to Open-Meteo.</p>
+      </form>
+    </dialog>
+    <div
+      id="chat-panel"
+      class="hidden fixed bottom-24 right-4 w-[92vw] sm:w-96 h-[68vh] sm:h-[520px] bg-white rounded-2xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden"
+      style="z-index: 75"
+    >
+      <div
+        class="bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white p-4 flex items-center justify-between shrink-0"
+      >
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center text-lg">
+            🤖
+          </div>
+          <div>
+            <div class="font-extrabold text-sm leading-tight">Vilox AI</div>
+            <div id="libro-mode" class="text-[10px] text-white/75" data-notr>
+              Built-in tutor · lessons & summaries
+            </div>
+          </div>
+        </div>
+        <div class="flex gap-1.5">
+          <button
+            onclick="libroSettings()"
+            title="AI settings"
+            aria-label="AI settings"
+            aria-haspopup="dialog"
+            class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center transition"
+          >
+            ⚙️
+          </button>
+          <button
+            onclick="closeChat(true)"
+            aria-label="Close Vilox chat"
+            class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center transition"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+      <div id="chat-body" class="flex-1 overflow-y-auto p-3 space-y-2.5 bg-slate-50"></div>
+      <div id="chat-chips" class="px-3 pb-2 flex gap-1.5 flex-wrap bg-slate-50 shrink-0"></div>
+      <div class="p-3 border-t border-slate-100 flex gap-2 shrink-0 bg-white">
+        <input
+          id="chat-input"
+          type="text"
+          placeholder="Ask me anything…"
+          onkeydown="if (event.key === 'Enter') sendChat();"
+          class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-violet-400 focus:ring-2 focus:ring-violet-100 transition"
+        />
+        <button
+          onclick="sendChat()"
+          class="bg-violet-600 hover:bg-violet-700 text-white font-bold text-sm px-4 rounded-xl transition"
+        >
+          ➤
+        </button>
+      </div>
+    </div>
+
+    <!-- ============ Floating buttons ============ -->
+    <div class="site-tools fixed bottom-4 right-4 flex flex-col gap-2" style="z-index: 70">
+      <button
+        onclick="openLangModal()"
+        title="Translate the whole site"
+        class="w-12 h-12 rounded-full bg-white border border-slate-200 shadow-lg text-xl hover:shadow-xl hover:border-sky-400 transition"
+      >
+        <svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#languages"></use></svg>
+      </button>
+      <button
+        onclick="toggleKeyboard()"
+        title="Show / hide on-screen keyboard"
+        class="w-12 h-12 rounded-full bg-slate-900 text-white shadow-lg ring-2 ring-white/80 text-xl hover:bg-slate-700 transition"
+      >
+        <svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#keyboard"></use></svg>
+      </button>
+      <button
+        onclick="toggleChat()"
+        id="vilox-chat-toggle"
+        title="Chat with Vilox AI"
+        aria-label="Chat with Vilox AI"
+        aria-controls="chat-panel"
+        aria-expanded="false"
+        class="w-12 h-12 rounded-full bg-violet-600 text-white shadow-lg text-xl hover:bg-violet-500 transition"
+      >
+        <svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#message-circle"></use></svg>
+      </button>
+    </div>
+
+    <!-- ============ Translation status toast ============ -->
+    <div
+      id="tr-status"
+      data-notr
+      class="hidden fixed top-3 left-1/2 -translate-x-1/2 z-[80] bg-slate-900 text-white text-xs font-bold px-4 py-2 rounded-full shadow-lg flex items-center gap-2"
+    >
+      <span
+        class="inline-block w-3 h-3 border-2 border-white/30 border-t-white rounded-full animate-spin"
+      ></span>
+      <span id="tr-status-text">Translating…</span>
+    </div>
+
+    <script src="js/features/accessibility/speech-support.js"></script>
+    <script src="js/content/lessons/core/lesson-pack-01.js"></script>
+    <script src="js/content/lessons/core/lesson-pack-02.js"></script>
+    <script src="js/content/lessons/core/lesson-pack-03.js"></script>
+    <script src="js/content/lessons/core/lesson-pack-04.js"></script>
+    <script src="js/content/branding/logos.js?v=20261114-browsers"></script>
+    <script src="js/content/quizzes/quiz-bank.js"></script>
+    <script src="js/content/lessons/core/lesson-pack-05.js"></script>
+    <script src="js/content/examples/example-pack-01.js"></script>
+    <script src="js/content/examples/example-pack-02.js"></script>
+    <script src="js/features/learning/curriculum.js"></script>
+    <script src="js/content/curriculum/history/lesson-bank-01.js"></script>
+    <script src="js/content/curriculum/science/lesson-bank-01.js"></script>
+    <script src="js/content/curriculum/inventions/lesson-bank-01.js"></script>
+    <script src="js/content/curriculum/computers/lesson-bank-01.js"></script>
+    <script src="js/content/curriculum/languages/lesson-bank-01.js"></script>
+    <script src="js/content/curriculum/general-knowledge/lesson-bank-01.js"></script>
+    <script src="js/content/curriculum/arduino/lesson-bank-01.js"></script>
+    <script src="js/content/curriculum/esp32/lesson-bank-01.js"></script>
+    <script src="js/content/curriculum/blender/lesson-bank-01.js"></script>
+    <script src="js/content/curriculum/web-development/lesson-bank-01.js"></script>
+    <script src="js/content/curriculum/game-development/lesson-bank-01.js"></script>
+    <script src="js/content/curriculum/game-development/debugging.js"></script>
+    <script src="js/content/curriculum/game-development/ai-and-npcs.js"></script>
+    <script src="js/content/curriculum/roblox-studio/lesson-bank-01.js"></script>
+    <script src="js/content/curriculum/roblox-studio/lesson-bank-02.js"></script>
+    <script src="js/content/curriculum/mathematics/lesson-bank-01.js"></script>
+    <script src="js/content/curriculum/mathematics/lesson-bank-02.js"></script>
+    <script src="js/content/curriculum/history/lesson-bank-02.js"></script>
+    <script src="js/content/curriculum/history/lesson-bank-03.js"></script>
+    <script src="js/content/curriculum/science/lesson-bank-02.js"></script>
+    <script src="js/content/curriculum/science/lesson-bank-03.js"></script>
+    <script src="js/content/curriculum/inventions/lesson-bank-02.js"></script>
+    <script src="js/content/curriculum/inventions/lesson-bank-03.js"></script>
+    <script src="js/content/curriculum/computers/lesson-bank-02.js"></script>
+    <script src="js/content/curriculum/computers/lesson-bank-03.js"></script>
+    <script src="js/content/curriculum/languages/lesson-bank-02.js"></script>
+    <script src="js/content/curriculum/languages/lesson-bank-03.js"></script>
+    <script src="js/content/curriculum/general-knowledge/lesson-bank-02.js"></script>
+    <script src="js/content/curriculum/general-knowledge/lesson-bank-03.js"></script>
+    <script src="js/content/videos/library.js"></script>
+    <script src="js/content/videos/creator-catalog.js?v=20261110-video"></script>
+    <script src="js/content/curriculum/subject-index.js"></script>
+    <script src="js/content/curriculum/web-browsers/lesson-bank-01.js?v=20261114"></script>
+    <script src="js/core/app-core.js?v=20261114-browsers-2"></script>
+    <script src="js/features/app-features.js?v=20261113-chat"></script>
+    <script src="js/features/localization/language-support.js?v=20261114-translate"></script>
+    <script src="js/features/learning/explore.js?v=20261112-icons"></script>
+    <script src="js/features/localization/translator.js?v=20261114-translate"></script>
+    <script src="js/features/games/game-lab.js?v=20261112-icons"></script>
+    <script src="js/content/games/arcade.js"></script>
+    <script src="js/content/games/puzzle.js"></script>
+    <script src="js/content/games/action.js"></script>
+    <script src="js/content/games/sport.js"></script>
+    <script src="js/content/games/3d/collection-a.js"></script>
+    <script src="js/content/games/3d/collection-b.js"></script>
+    <script src="js/content/games/3d/collection-c.js"></script>
+    <script src="js/content/games/3d/collection-d.js"></script>
+    <script src="js/content/games/3d/collection-e.js"></script>
+    <script src="js/content/games/hits-a.js"></script>
+    <script src="js/content/games/hits-b.js"></script>
+    <script src="js/content/games/bughunt.js"></script>
+    <script src="js/features/games/game-editor-tools.js?v=20261113-local-ai"></script>
+    <script src="js/features/ai/game-tutor.js?v=20261113-local-ai"></script>
+    <script src="js/features/ai/local-tutor-fallback.js?v=20261113-chat"></script>
+    <script src="js/features/support/help-guide.js?v=20261114-browsers"></script>
+    <script src="js/features/accessibility/visual-polish.js"></script>
+    <script src="js/features/learning/study-hub.js?v=20261112-icons"></script>
+    <script src="js/content/books/catalog-data.js?v=20261114-genres"></script>
+    <script src="js/features/reading/book-reader.js?v=20261114-search"></script>
+    <script src="js/content/books/public-domain-collection.js?v=20261112-editions"></script>
+    <script src="js/features/learning/module-menu.js?v=20261112-icons"></script>
+    <script src="js/core/feedback.js"></script>
+    <script src="js/features/ai/assistant-studio.js?v=20261113-chat"></script>
+    <script src="js/features/accessibility/word-narrator.js?v=20261113-local-ai"></script>
+    <script src="js/features/learning/lesson-tools.js?v=20261113-local-ai"></script>
+    <script src="js/features/search/image-search.js"></script>
+    <script src="js/features/search/knowledge-answer.js"></script>
+    <script src="js/features/learning/subject-hub.js?v=20261112-icons"></script>
+    <script src="js/features/creation/circuit-boards.js?v=20261112-icons"></script>
+    <script src="js/features/creation/circuit-lab.js?v=20261112-icons"></script>
+    <script src="js/features/creation/electronics-builder.js?v=20261110-2"></script>
+    <script src="js/features/ai/voice-settings.js"></script>
+    <script src="js/features/ai/gemini-live-audio.js"></script>
+    <script src="js/features/ai/local-speech.js?v=20261113-mic3"></script>
+    <script src="js/features/ai/voice-call.js?v=20261114-vercel"></script>
+    <script src="js/core/data-api.js?v=20261114-vercel"></script>
+    <script src="js/core/device-state.js?v=20261113-scroll"></script>
+    <script src="js/features/search/quick-search.js?v=20261112-icons"></script>
+    <script type="module" src="js/features/ai/deepseek-chat.js?v=20261113-weather"></script>
+    <script src="js/features/accessibility/all-ages.js?v=20261113-organized"></script>
+    <script src="js/features/builders/ai-assistant-entry.js"></script>
+    <script src="js/features/builders/navigation.js"></script>
+    <script>
+      (() => {
+        const pageParams = new URLSearchParams(location.search);
+        if (pageParams.get('screen') === 'videos') showScreen('videos');
+        if (pageParams.get('gamebuilder') === 'help') {
+          let tries = 0;
+          const startGameAI = () => {
+            if (window.ViloxAI || tries++ > 20) openGameBuilderAI();
+            else setTimeout(startGameAI, 250);
+          };
+          setTimeout(startGameAI, 100);
+        }
+      })();
+    </script>
+  </body>
+</html>

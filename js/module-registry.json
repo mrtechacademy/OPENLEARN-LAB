@@ -1,0 +1,933 @@
+{
+  "schemaVersion": 1,
+  "description": "Stable IDs, previous filenames, and actual page script load order for first-party JavaScript.",
+  "entrypoints": {
+    "academy.html": [
+      "js/content/courses/inclusive-code.js",
+      "js/content/branding/logos.js",
+      "js/features/learning/code-academy.js"
+    ],
+    "builder.html": [
+      "js/content/branding/logos.js",
+      "js/features/builders/templates.js",
+      "js/features/accessibility/all-ages.js",
+      "js/features/builders/web-workshop.js",
+      "js/features/builders/navigation-back.js"
+    ],
+    "index.html": [
+      "js/features/accessibility/speech-support.js",
+      "js/content/lessons/core/lesson-pack-01.js",
+      "js/content/lessons/core/lesson-pack-02.js",
+      "js/content/lessons/core/lesson-pack-03.js",
+      "js/content/lessons/core/lesson-pack-04.js",
+      "js/content/branding/logos.js",
+      "js/content/quizzes/quiz-bank.js",
+      "js/content/lessons/core/lesson-pack-05.js",
+      "js/content/examples/example-pack-01.js",
+      "js/content/examples/example-pack-02.js",
+      "js/features/learning/curriculum.js",
+      "js/content/curriculum/history/lesson-bank-01.js",
+      "js/content/curriculum/science/lesson-bank-01.js",
+      "js/content/curriculum/inventions/lesson-bank-01.js",
+      "js/content/curriculum/computers/lesson-bank-01.js",
+      "js/content/curriculum/languages/lesson-bank-01.js",
+      "js/content/curriculum/general-knowledge/lesson-bank-01.js",
+      "js/content/curriculum/arduino/lesson-bank-01.js",
+      "js/content/curriculum/esp32/lesson-bank-01.js",
+      "js/content/curriculum/blender/lesson-bank-01.js",
+      "js/content/curriculum/web-development/lesson-bank-01.js",
+      "js/content/curriculum/game-development/lesson-bank-01.js",
+      "js/content/curriculum/game-development/debugging.js",
+      "js/content/curriculum/game-development/ai-and-npcs.js",
+      "js/content/curriculum/roblox-studio/lesson-bank-01.js",
+      "js/content/curriculum/roblox-studio/lesson-bank-02.js",
+      "js/content/curriculum/mathematics/lesson-bank-01.js",
+      "js/content/curriculum/mathematics/lesson-bank-02.js",
+      "js/content/curriculum/history/lesson-bank-02.js",
+      "js/content/curriculum/history/lesson-bank-03.js",
+      "js/content/curriculum/science/lesson-bank-02.js",
+      "js/content/curriculum/science/lesson-bank-03.js",
+      "js/content/curriculum/inventions/lesson-bank-02.js",
+      "js/content/curriculum/inventions/lesson-bank-03.js",
+      "js/content/curriculum/computers/lesson-bank-02.js",
+      "js/content/curriculum/computers/lesson-bank-03.js",
+      "js/content/curriculum/languages/lesson-bank-02.js",
+      "js/content/curriculum/languages/lesson-bank-03.js",
+      "js/content/curriculum/general-knowledge/lesson-bank-02.js",
+      "js/content/curriculum/general-knowledge/lesson-bank-03.js",
+      "js/content/videos/library.js",
+      "js/content/videos/creator-catalog.js",
+      "js/content/curriculum/subject-index.js",
+      "js/content/curriculum/web-browsers/lesson-bank-01.js",
+      "js/core/app-core.js",
+      "js/features/app-features.js",
+      "js/features/localization/language-support.js",
+      "js/features/learning/explore.js",
+      "js/features/localization/translator.js",
+      "js/features/games/game-lab.js",
+      "js/content/games/arcade.js",
+      "js/content/games/puzzle.js",
+      "js/content/games/action.js",
+      "js/content/games/sport.js",
+      "js/content/games/3d/collection-a.js",
+      "js/content/games/3d/collection-b.js",
+      "js/content/games/3d/collection-c.js",
+      "js/content/games/3d/collection-d.js",
+      "js/content/games/3d/collection-e.js",
+      "js/content/games/hits-a.js",
+      "js/content/games/hits-b.js",
+      "js/content/games/bughunt.js",
+      "js/features/games/game-editor-tools.js",
+      "js/features/ai/game-tutor.js",
+      "js/features/ai/local-tutor-fallback.js",
+      "js/features/support/help-guide.js",
+      "js/features/accessibility/visual-polish.js",
+      "js/features/learning/study-hub.js",
+      "js/content/books/catalog-data.js",
+      "js/features/reading/book-reader.js",
+      "js/content/books/public-domain-collection.js",
+      "js/features/learning/module-menu.js",
+      "js/core/feedback.js",
+      "js/features/ai/assistant-studio.js",
+      "js/features/accessibility/word-narrator.js",
+      "js/features/learning/lesson-tools.js",
+      "js/features/search/image-search.js",
+      "js/features/search/knowledge-answer.js",
+      "js/features/learning/subject-hub.js",
+      "js/features/creation/circuit-boards.js",
+      "js/features/creation/circuit-lab.js",
+      "js/features/creation/electronics-builder.js",
+      "js/features/ai/voice-settings.js",
+      "js/features/ai/gemini-live-audio.js",
+      "js/features/ai/local-speech.js",
+      "js/features/ai/voice-call.js",
+      "js/core/data-api.js",
+      "js/core/device-state.js",
+      "js/features/search/quick-search.js",
+      "js/features/ai/deepseek-chat.js",
+      "js/features/accessibility/all-ages.js",
+      "js/features/builders/ai-assistant-entry.js",
+      "js/features/builders/navigation.js"
+    ],
+    "404.html": [],
+    "admin.html": [],
+    "mugdho2new.html": [],
+    "privacy.html": [],
+    "terms.html": [],
+    "chess.html": [
+      "js/features/games/chess-play.js"
+    ]
+  },
+  "modules": [
+    {
+      "id": "content.courses.inclusive-code",
+      "name": "Inclusive Code Academy curriculum",
+      "category": "content",
+      "file": "js/content/courses/inclusive-code.js",
+      "indexLoadOrder": 0
+    },
+    {
+      "id": "features.learning.code-academy",
+      "name": "Inclusive Code Academy editor and progress",
+      "category": "features",
+      "file": "js/features/learning/code-academy.js",
+      "indexLoadOrder": 0
+    },
+    {
+      "id": "features.ai.microphone-processor",
+      "name": "Vilox Microphone Processor",
+      "category": "features",
+      "file": "js/features/ai/microphone-processor.js",
+      "indexLoadOrder": 0
+    },
+    {
+      "id": "features.ai.voice-call",
+      "name": "Voice Call",
+      "category": "features",
+      "file": "js/features/ai/voice-call.js",
+      "previousFile": "js/ai-call.js",
+      "indexLoadOrder": 86
+    },
+    {
+      "id": "features.ai.assistant-studio",
+      "name": "Assistant Studio",
+      "category": "features",
+      "file": "js/features/ai/assistant-studio.js",
+      "previousFile": "js/ai-studio.js",
+      "indexLoadOrder": 74
+    },
+    {
+      "id": "features.ai.local-tutor-fallback",
+      "name": "Local Tutor Fallback",
+      "category": "features",
+      "file": "js/features/ai/local-tutor-fallback.js",
+      "previousFile": "js/ai.js",
+      "indexLoadOrder": 65
+    },
+    {
+      "id": "features.accessibility.all-ages",
+      "name": "All Ages",
+      "category": "features",
+      "file": "js/features/accessibility/all-ages.js",
+      "previousFile": "js/all-ages.js",
+      "indexLoadOrder": 91
+    },
+    {
+      "id": "features.builders.navigation-back",
+      "name": "Navigation Back",
+      "category": "features",
+      "file": "js/features/builders/navigation-back.js",
+      "previousFile": "js/app-builder-back.js",
+      "indexLoadOrder": 0
+    },
+    {
+      "id": "core.app-core",
+      "name": "App Core",
+      "category": "core",
+      "file": "js/core/app-core.js",
+      "previousFile": "js/app-core.js",
+      "indexLoadOrder": 45
+    },
+    {
+      "id": "features.app-features",
+      "name": "App Features",
+      "category": "features",
+      "file": "js/features/app-features.js",
+      "previousFile": "js/app-features.js",
+      "indexLoadOrder": 46
+    },
+    {
+      "id": "core.data-api",
+      "name": "Data Api",
+      "category": "core",
+      "file": "js/core/data-api.js",
+      "previousFile": "js/backend.js",
+      "indexLoadOrder": 87
+    },
+    {
+      "id": "content.books.public-domain-collection",
+      "name": "Public Domain Collection",
+      "category": "content",
+      "file": "js/content/books/public-domain-collection.js",
+      "previousFile": "js/book-originals.js",
+      "indexLoadOrder": 71
+    },
+    {
+      "id": "content.books.catalog-data",
+      "name": "Catalog Data",
+      "category": "content",
+      "file": "js/content/books/catalog-data.js",
+      "previousFile": "js/books-data.js",
+      "indexLoadOrder": 69
+    },
+    {
+      "id": "features.reading.book-reader",
+      "name": "Book Reader",
+      "category": "features",
+      "file": "js/features/reading/book-reader.js",
+      "previousFile": "js/books.js",
+      "indexLoadOrder": 70
+    },
+    {
+      "id": "features.builders.navigation",
+      "name": "Navigation",
+      "category": "features",
+      "file": "js/features/builders/navigation.js",
+      "previousFile": "js/builder-navigation.js",
+      "indexLoadOrder": 93
+    },
+    {
+      "id": "features.builders.templates",
+      "name": "Templates",
+      "category": "features",
+      "file": "js/features/builders/templates.js",
+      "previousFile": "js/builders.js",
+      "indexLoadOrder": 0
+    },
+    {
+      "id": "content.curriculum.arduino.lesson-bank-01",
+      "name": "Lesson Bank 01",
+      "category": "content",
+      "file": "js/content/curriculum/arduino/lesson-bank-01.js",
+      "previousFile": "js/c-arduino.js",
+      "indexLoadOrder": 18
+    },
+    {
+      "id": "content.curriculum.blender.lesson-bank-01",
+      "name": "Lesson Bank 01",
+      "category": "content",
+      "file": "js/content/curriculum/blender/lesson-bank-01.js",
+      "previousFile": "js/c-blender.js",
+      "indexLoadOrder": 20
+    },
+    {
+      "id": "content.curriculum.computers.lesson-bank-02",
+      "name": "Lesson Bank 02",
+      "category": "content",
+      "file": "js/content/curriculum/computers/lesson-bank-02.js",
+      "previousFile": "js/c-computers-2.js",
+      "indexLoadOrder": 35
+    },
+    {
+      "id": "content.curriculum.computers.lesson-bank-03",
+      "name": "Lesson Bank 03",
+      "category": "content",
+      "file": "js/content/curriculum/computers/lesson-bank-03.js",
+      "previousFile": "js/c-computers-3.js",
+      "indexLoadOrder": 36
+    },
+    {
+      "id": "content.curriculum.computers.lesson-bank-01",
+      "name": "Lesson Bank 01",
+      "category": "content",
+      "file": "js/content/curriculum/computers/lesson-bank-01.js",
+      "previousFile": "js/c-computers.js",
+      "indexLoadOrder": 15
+    },
+    {
+      "id": "content.curriculum.esp32.lesson-bank-01",
+      "name": "Lesson Bank 01",
+      "category": "content",
+      "file": "js/content/curriculum/esp32/lesson-bank-01.js",
+      "previousFile": "js/c-esp32.js",
+      "indexLoadOrder": 19
+    },
+    {
+      "id": "content.curriculum.game-development.ai-and-npcs",
+      "name": "Ai And Npcs",
+      "category": "content",
+      "file": "js/content/curriculum/game-development/ai-and-npcs.js",
+      "previousFile": "js/c-gamedev-ai.js",
+      "indexLoadOrder": 24
+    },
+    {
+      "id": "content.curriculum.game-development.debugging",
+      "name": "Debugging",
+      "category": "content",
+      "file": "js/content/curriculum/game-development/debugging.js",
+      "previousFile": "js/c-gamedev-bugs.js",
+      "indexLoadOrder": 23
+    },
+    {
+      "id": "content.curriculum.game-development.lesson-bank-01",
+      "name": "Lesson Bank 01",
+      "category": "content",
+      "file": "js/content/curriculum/game-development/lesson-bank-01.js",
+      "previousFile": "js/c-gamedev.js",
+      "indexLoadOrder": 22
+    },
+    {
+      "id": "content.curriculum.general-knowledge.lesson-bank-02",
+      "name": "Lesson Bank 02",
+      "category": "content",
+      "file": "js/content/curriculum/general-knowledge/lesson-bank-02.js",
+      "previousFile": "js/c-general-2.js",
+      "indexLoadOrder": 39
+    },
+    {
+      "id": "content.curriculum.general-knowledge.lesson-bank-03",
+      "name": "Lesson Bank 03",
+      "category": "content",
+      "file": "js/content/curriculum/general-knowledge/lesson-bank-03.js",
+      "previousFile": "js/c-general-3.js",
+      "indexLoadOrder": 40
+    },
+    {
+      "id": "content.curriculum.general-knowledge.lesson-bank-01",
+      "name": "Lesson Bank 01",
+      "category": "content",
+      "file": "js/content/curriculum/general-knowledge/lesson-bank-01.js",
+      "previousFile": "js/c-general.js",
+      "indexLoadOrder": 17
+    },
+    {
+      "id": "content.curriculum.history.lesson-bank-02",
+      "name": "Lesson Bank 02",
+      "category": "content",
+      "file": "js/content/curriculum/history/lesson-bank-02.js",
+      "previousFile": "js/c-history-2.js",
+      "indexLoadOrder": 29
+    },
+    {
+      "id": "content.curriculum.history.lesson-bank-03",
+      "name": "Lesson Bank 03",
+      "category": "content",
+      "file": "js/content/curriculum/history/lesson-bank-03.js",
+      "previousFile": "js/c-history-3.js",
+      "indexLoadOrder": 30
+    },
+    {
+      "id": "content.curriculum.history.lesson-bank-01",
+      "name": "Lesson Bank 01",
+      "category": "content",
+      "file": "js/content/curriculum/history/lesson-bank-01.js",
+      "previousFile": "js/c-history.js",
+      "indexLoadOrder": 12
+    },
+    {
+      "id": "content.curriculum.inventions.lesson-bank-02",
+      "name": "Lesson Bank 02",
+      "category": "content",
+      "file": "js/content/curriculum/inventions/lesson-bank-02.js",
+      "previousFile": "js/c-inventions-2.js",
+      "indexLoadOrder": 33
+    },
+    {
+      "id": "content.curriculum.inventions.lesson-bank-03",
+      "name": "Lesson Bank 03",
+      "category": "content",
+      "file": "js/content/curriculum/inventions/lesson-bank-03.js",
+      "previousFile": "js/c-inventions-3.js",
+      "indexLoadOrder": 34
+    },
+    {
+      "id": "content.curriculum.inventions.lesson-bank-01",
+      "name": "Lesson Bank 01",
+      "category": "content",
+      "file": "js/content/curriculum/inventions/lesson-bank-01.js",
+      "previousFile": "js/c-inventions.js",
+      "indexLoadOrder": 14
+    },
+    {
+      "id": "content.curriculum.languages.lesson-bank-02",
+      "name": "Lesson Bank 02",
+      "category": "content",
+      "file": "js/content/curriculum/languages/lesson-bank-02.js",
+      "previousFile": "js/c-languages-2.js",
+      "indexLoadOrder": 37
+    },
+    {
+      "id": "content.curriculum.languages.lesson-bank-03",
+      "name": "Lesson Bank 03",
+      "category": "content",
+      "file": "js/content/curriculum/languages/lesson-bank-03.js",
+      "previousFile": "js/c-languages-3.js",
+      "indexLoadOrder": 38
+    },
+    {
+      "id": "content.curriculum.languages.lesson-bank-01",
+      "name": "Lesson Bank 01",
+      "category": "content",
+      "file": "js/content/curriculum/languages/lesson-bank-01.js",
+      "previousFile": "js/c-languages.js",
+      "indexLoadOrder": 16
+    },
+    {
+      "id": "content.curriculum.mathematics.lesson-bank-02",
+      "name": "Lesson Bank 02",
+      "category": "content",
+      "file": "js/content/curriculum/mathematics/lesson-bank-02.js",
+      "previousFile": "js/c-math-2.js",
+      "indexLoadOrder": 28
+    },
+    {
+      "id": "content.curriculum.mathematics.lesson-bank-01",
+      "name": "Lesson Bank 01",
+      "category": "content",
+      "file": "js/content/curriculum/mathematics/lesson-bank-01.js",
+      "previousFile": "js/c-math.js",
+      "indexLoadOrder": 27
+    },
+    {
+      "id": "content.curriculum.roblox-studio.lesson-bank-02",
+      "name": "Lesson Bank 02",
+      "category": "content",
+      "file": "js/content/curriculum/roblox-studio/lesson-bank-02.js",
+      "previousFile": "js/c-roblox-2.js",
+      "indexLoadOrder": 26
+    },
+    {
+      "id": "content.curriculum.roblox-studio.lesson-bank-01",
+      "name": "Lesson Bank 01",
+      "category": "content",
+      "file": "js/content/curriculum/roblox-studio/lesson-bank-01.js",
+      "previousFile": "js/c-roblox.js",
+      "indexLoadOrder": 25
+    },
+    {
+      "id": "content.curriculum.science.lesson-bank-02",
+      "name": "Lesson Bank 02",
+      "category": "content",
+      "file": "js/content/curriculum/science/lesson-bank-02.js",
+      "previousFile": "js/c-science-2.js",
+      "indexLoadOrder": 31
+    },
+    {
+      "id": "content.curriculum.science.lesson-bank-03",
+      "name": "Lesson Bank 03",
+      "category": "content",
+      "file": "js/content/curriculum/science/lesson-bank-03.js",
+      "previousFile": "js/c-science-3.js",
+      "indexLoadOrder": 32
+    },
+    {
+      "id": "content.curriculum.science.lesson-bank-01",
+      "name": "Lesson Bank 01",
+      "category": "content",
+      "file": "js/content/curriculum/science/lesson-bank-01.js",
+      "previousFile": "js/c-science.js",
+      "indexLoadOrder": 13
+    },
+    {
+      "id": "content.curriculum.web-development.lesson-bank-01",
+      "name": "Lesson Bank 01",
+      "category": "content",
+      "file": "js/content/curriculum/web-development/lesson-bank-01.js",
+      "previousFile": "js/c-webdev.js",
+      "indexLoadOrder": 21
+    },
+    {
+      "id": "features.creation.circuit-boards",
+      "name": "Circuit Lab 3D boards and pin reference",
+      "category": "features",
+      "file": "js/features/creation/circuit-boards.js",
+      "indexLoadOrder": 80
+    },
+    {
+      "id": "features.creation.circuit-lab",
+      "name": "Circuit Lab",
+      "category": "features",
+      "file": "js/features/creation/circuit-lab.js",
+      "previousFile": "js/circuit-lab.js",
+      "indexLoadOrder": 81
+    },
+    {
+      "id": "features.learning.curriculum",
+      "name": "Curriculum",
+      "category": "features",
+      "file": "js/features/learning/curriculum.js",
+      "previousFile": "js/curriculum.js",
+      "indexLoadOrder": 11
+    },
+    {
+      "id": "core.device-state",
+      "name": "Device State",
+      "category": "core",
+      "file": "js/core/device-state.js",
+      "previousFile": "js/devices.js",
+      "indexLoadOrder": 88
+    },
+    {
+      "id": "content.examples.example-pack-01",
+      "name": "Example Pack 01",
+      "category": "content",
+      "file": "js/content/examples/example-pack-01.js",
+      "previousFile": "js/examples-1.js",
+      "indexLoadOrder": 9
+    },
+    {
+      "id": "content.examples.example-pack-02",
+      "name": "Example Pack 02",
+      "category": "content",
+      "file": "js/content/examples/example-pack-02.js",
+      "previousFile": "js/examples-2.js",
+      "indexLoadOrder": 10
+    },
+    {
+      "id": "features.learning.explore",
+      "name": "Explore",
+      "category": "features",
+      "file": "js/features/learning/explore.js",
+      "previousFile": "js/explore.js",
+      "indexLoadOrder": 48
+    },
+    {
+      "id": "core.feedback",
+      "name": "Feedback",
+      "category": "core",
+      "file": "js/core/feedback.js",
+      "previousFile": "js/feedback.js",
+      "indexLoadOrder": 73
+    },
+    {
+      "id": "features.ai.game-tutor",
+      "name": "Game Tutor",
+      "category": "features",
+      "file": "js/features/ai/game-tutor.js",
+      "previousFile": "js/game-ai.js",
+      "indexLoadOrder": 64
+    },
+    {
+      "id": "features.games.game-editor-tools",
+      "name": "Game Editor Tools",
+      "category": "features",
+      "file": "js/features/games/game-editor-tools.js",
+      "previousFile": "js/gamelab-tools.js",
+      "indexLoadOrder": 63
+    },
+    {
+      "id": "features.games.game-lab",
+      "name": "Game Lab",
+      "category": "features",
+      "file": "js/features/games/game-lab.js",
+      "previousFile": "js/gamelab.js",
+      "indexLoadOrder": 50
+    },
+    {
+      "id": "content.games.3d.collection-a",
+      "name": "Collection A",
+      "category": "content",
+      "file": "js/content/games/3d/collection-a.js",
+      "previousFile": "js/games-3d-a.js",
+      "indexLoadOrder": 55
+    },
+    {
+      "id": "content.games.3d.collection-b",
+      "name": "Collection B",
+      "category": "content",
+      "file": "js/content/games/3d/collection-b.js",
+      "previousFile": "js/games-3d-b.js",
+      "indexLoadOrder": 56
+    },
+    {
+      "id": "content.games.3d.collection-c",
+      "name": "Collection C",
+      "category": "content",
+      "file": "js/content/games/3d/collection-c.js",
+      "previousFile": "js/games-3d-c.js",
+      "indexLoadOrder": 57
+    },
+    {
+      "id": "content.games.3d.collection-d",
+      "name": "Collection D",
+      "category": "content",
+      "file": "js/content/games/3d/collection-d.js",
+      "previousFile": "js/games-3d-d.js",
+      "indexLoadOrder": 58
+    },
+    {
+      "id": "content.games.3d.collection-e",
+      "name": "Collection E",
+      "category": "content",
+      "file": "js/content/games/3d/collection-e.js",
+      "previousFile": "js/games-3d-e.js",
+      "indexLoadOrder": 59
+    },
+    {
+      "id": "content.games.action",
+      "name": "Action",
+      "category": "content",
+      "file": "js/content/games/action.js",
+      "previousFile": "js/games-action.js",
+      "indexLoadOrder": 53
+    },
+    {
+      "id": "content.games.arcade",
+      "name": "Arcade",
+      "category": "content",
+      "file": "js/content/games/arcade.js",
+      "previousFile": "js/games-arcade.js",
+      "indexLoadOrder": 51
+    },
+    {
+      "id": "content.games.bughunt",
+      "name": "Bughunt",
+      "category": "content",
+      "file": "js/content/games/bughunt.js",
+      "previousFile": "js/games-bughunt.js",
+      "indexLoadOrder": 62
+    },
+    {
+      "id": "content.games.hits-a",
+      "name": "Hits A",
+      "category": "content",
+      "file": "js/content/games/hits-a.js",
+      "previousFile": "js/games-hits-a.js",
+      "indexLoadOrder": 60
+    },
+    {
+      "id": "content.games.hits-b",
+      "name": "Hits B",
+      "category": "content",
+      "file": "js/content/games/hits-b.js",
+      "previousFile": "js/games-hits-b.js",
+      "indexLoadOrder": 61
+    },
+    {
+      "id": "content.games.puzzle",
+      "name": "Puzzle",
+      "category": "content",
+      "file": "js/content/games/puzzle.js",
+      "previousFile": "js/games-puzzle.js",
+      "indexLoadOrder": 52
+    },
+    {
+      "id": "content.games.sport",
+      "name": "Sport",
+      "category": "content",
+      "file": "js/content/games/sport.js",
+      "previousFile": "js/games-sport.js",
+      "indexLoadOrder": 54
+    },
+    {
+      "id": "features.ai.deepseek-chat",
+      "name": "DeepSeek Chat",
+      "category": "features",
+      "file": "js/features/ai/deepseek-chat.js",
+      "previousFile": "js/gemini-ai.js",
+      "indexLoadOrder": 90
+    },
+    {
+      "id": "features.support.help-guide",
+      "name": "Help Guide",
+      "category": "features",
+      "file": "js/features/support/help-guide.js",
+      "previousFile": "js/help.js",
+      "indexLoadOrder": 66
+    },
+    {
+      "id": "features.localization.language-support",
+      "name": "Language Support",
+      "category": "features",
+      "file": "js/features/localization/language-support.js",
+      "previousFile": "js/i18n-plus.js",
+      "indexLoadOrder": 47
+    },
+    {
+      "id": "features.learning.lesson-tools",
+      "name": "Lesson Tools",
+      "category": "features",
+      "file": "js/features/learning/lesson-tools.js",
+      "previousFile": "js/lesson-plus.js",
+      "indexLoadOrder": 76
+    },
+    {
+      "id": "content.lessons.core.lesson-pack-01",
+      "name": "Lesson Pack 01",
+      "category": "content",
+      "file": "js/content/lessons/core/lesson-pack-01.js",
+      "previousFile": "js/lessons-1.js",
+      "indexLoadOrder": 2
+    },
+    {
+      "id": "content.lessons.core.lesson-pack-02",
+      "name": "Lesson Pack 02",
+      "category": "content",
+      "file": "js/content/lessons/core/lesson-pack-02.js",
+      "previousFile": "js/lessons-2.js",
+      "indexLoadOrder": 3
+    },
+    {
+      "id": "content.lessons.core.lesson-pack-03",
+      "name": "Lesson Pack 03",
+      "category": "content",
+      "file": "js/content/lessons/core/lesson-pack-03.js",
+      "previousFile": "js/lessons-3.js",
+      "indexLoadOrder": 4
+    },
+    {
+      "id": "content.lessons.core.lesson-pack-04",
+      "name": "Lesson Pack 04",
+      "category": "content",
+      "file": "js/content/lessons/core/lesson-pack-04.js",
+      "previousFile": "js/lessons-4.js",
+      "indexLoadOrder": 5
+    },
+    {
+      "id": "content.lessons.core.lesson-pack-05",
+      "name": "Lesson Pack 05",
+      "category": "content",
+      "file": "js/content/lessons/core/lesson-pack-05.js",
+      "previousFile": "js/lessons-5.js",
+      "indexLoadOrder": 8
+    },
+    {
+      "id": "content.branding.logos",
+      "name": "Logos",
+      "category": "content",
+      "file": "js/content/branding/logos.js",
+      "previousFile": "js/logos.js",
+      "indexLoadOrder": 6
+    },
+    {
+      "id": "features.learning.module-menu",
+      "name": "Module Menu",
+      "category": "features",
+      "file": "js/features/learning/module-menu.js",
+      "previousFile": "js/modules.js",
+      "indexLoadOrder": 72
+    },
+    {
+      "id": "features.accessibility.visual-polish",
+      "name": "Visual Polish",
+      "category": "features",
+      "file": "js/features/accessibility/visual-polish.js",
+      "previousFile": "js/polish.js",
+      "indexLoadOrder": 67
+    },
+    {
+      "id": "features.search.quick-search",
+      "name": "Quick Search",
+      "category": "features",
+      "file": "js/features/search/quick-search.js",
+      "previousFile": "js/quick-search.js",
+      "indexLoadOrder": 89
+    },
+    {
+      "id": "content.quizzes.quiz-bank",
+      "name": "Quiz Bank",
+      "category": "content",
+      "file": "js/content/quizzes/quiz-bank.js",
+      "previousFile": "js/quiz-bank.js",
+      "indexLoadOrder": 7
+    },
+    {
+      "id": "features.search.knowledge-answer",
+      "name": "Knowledge Answer",
+      "category": "features",
+      "file": "js/features/search/knowledge-answer.js",
+      "previousFile": "js/search-answer.js",
+      "indexLoadOrder": 78
+    },
+    {
+      "id": "features.search.image-search",
+      "name": "Image Search",
+      "category": "features",
+      "file": "js/features/search/image-search.js",
+      "previousFile": "js/search-images.js",
+      "indexLoadOrder": 77
+    },
+    {
+      "id": "features.accessibility.speech-support",
+      "name": "Speech Support",
+      "category": "features",
+      "file": "js/features/accessibility/speech-support.js",
+      "previousFile": "js/speech-fix.js",
+      "indexLoadOrder": 1
+    },
+    {
+      "id": "features.learning.study-hub",
+      "name": "Study Hub",
+      "category": "features",
+      "file": "js/features/learning/study-hub.js",
+      "previousFile": "js/study.js",
+      "indexLoadOrder": 68
+    },
+    {
+      "id": "features.learning.subject-hub",
+      "name": "Subject Hub",
+      "category": "features",
+      "file": "js/features/learning/subject-hub.js",
+      "previousFile": "js/subject-hub.js",
+      "indexLoadOrder": 79
+    },
+    {
+      "id": "content.curriculum.subject-index",
+      "name": "Subject Index",
+      "category": "content",
+      "file": "js/content/curriculum/subject-index.js",
+      "previousFile": "js/subjects-new.js",
+      "indexLoadOrder": 43
+    },
+    {
+      "id": "content.curriculum.web-browsers.lesson-bank-01",
+      "name": "Web Browsers Lesson Bank",
+      "category": "content",
+      "file": "js/content/curriculum/web-browsers/lesson-bank-01.js",
+      "indexLoadOrder": 44
+    },
+    {
+      "id": "features.localization.translator",
+      "name": "Translator",
+      "category": "features",
+      "file": "js/features/localization/translator.js",
+      "previousFile": "js/translator.js",
+      "indexLoadOrder": 49
+    },
+    {
+      "id": "content.videos.creator-catalog",
+      "name": "Creator Catalog",
+      "category": "content",
+      "file": "js/content/videos/creator-catalog.js",
+      "previousFile": "js/videos-extra.js",
+      "indexLoadOrder": 42
+    },
+    {
+      "id": "content.videos.library",
+      "name": "Library",
+      "category": "content",
+      "file": "js/content/videos/library.js",
+      "previousFile": "js/videos.js",
+      "indexLoadOrder": 41
+    },
+    {
+      "id": "features.ai.voice-settings",
+      "name": "Voice Settings",
+      "category": "features",
+      "file": "js/features/ai/voice-settings.js",
+      "previousFile": "js/voice-picker.js",
+      "indexLoadOrder": 83
+    },
+    {
+      "id": "features.builders.ai-assistant-entry",
+      "name": "Ai Assistant Entry",
+      "category": "features",
+      "file": "js/features/builders/ai-assistant-entry.js",
+      "previousFile": "js/web-assistant-entry.js",
+      "indexLoadOrder": 92
+    },
+    {
+      "id": "features.builders.web-workshop",
+      "name": "Web Workshop",
+      "category": "features",
+      "file": "js/features/builders/web-workshop.js",
+      "previousFile": "js/web-workshop.js",
+      "indexLoadOrder": 0
+    },
+    {
+      "id": "features.accessibility.word-narrator",
+      "name": "Word Narrator",
+      "category": "features",
+      "file": "js/features/accessibility/word-narrator.js",
+      "previousFile": "js/word-narrator.js",
+      "indexLoadOrder": 75
+    },
+    {
+      "id": "features.ai.gemini-live-audio",
+      "name": "Gemini Live Audio",
+      "category": "features",
+      "file": "js/features/ai/gemini-live-audio.js",
+      "previousFile": null,
+      "indexLoadOrder": 84
+    }
+  ],
+  "sourceFragments": [
+    "js/parts/arduino-1.js",
+    "js/parts/arduino-2.js",
+    "js/parts/arduino-3.js",
+    "js/parts/blender-1.js",
+    "js/parts/blender-2.js",
+    "js/parts/blender-3.js",
+    "js/parts/computers-1.js",
+    "js/parts/computers-2.js",
+    "js/parts/computers-3.js",
+    "js/parts/esp32-1.js",
+    "js/parts/esp32-2.js",
+    "js/parts/esp32-3.js",
+    "js/parts/gamedev-1.js",
+    "js/parts/gamedev-2.js",
+    "js/parts/gamedev-3.js",
+    "js/parts/general-1.js",
+    "js/parts/general-2.js",
+    "js/parts/general-3.js",
+    "js/parts/history-1.js",
+    "js/parts/history-2.js",
+    "js/parts/history-3.js",
+    "js/parts/inventions-1.js",
+    "js/parts/inventions-2.js",
+    "js/parts/inventions-3.js",
+    "js/parts/languages-1.js",
+    "js/parts/languages-2.js",
+    "js/parts/languages-3.js",
+    "js/parts/science-1.js",
+    "js/parts/science-2.js",
+    "js/parts/science-3.js",
+    "js/parts/webdev-1.js",
+    "js/parts/webdev-2.js",
+    "js/parts/webdev-3.js",
+    "js/parts/webdev-4.js"
+  ],
+  "thirdParty": [
+    "js/vendor/three.min.js"
+  ]
+}

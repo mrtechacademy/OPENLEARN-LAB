@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Builder · OPENLEARN LAB</title>
+    <link rel="stylesheet" href="css/module-icons.css?v=20261112-icons" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f1f5f9;
+        color: #0f172a;
+        font:
+          15px system-ui,
+          sans-serif;
+      }
+      header {
+        background: #0f172a;
+        color: white;
+        padding: 24px max(20px, 4vw);
+      }
+      a {
+        color: inherit;
+      }
+      h1 {
+        margin: 14px 0 8px;
+        font-size: 30px;
+      }
+      header p {
+        color: #cbd5e1;
+        margin: 0;
+      }
+      main {
+        padding: 24px;
+        max-width: 1600px;
+        margin: auto;
+      }
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 18px;
+      }
+      button,
+      select,
+      input {
+        font: inherit;
+        padding: 10px 14px;
+        border-radius: 9px;
+        border: 1px solid #cbd5e1;
+        background: white;
+        color: #0f172a;
+      }
+      button {
+        cursor: pointer;
+        font-weight: 650;
+      }
+      button:hover {
+        background: #e2e8f0;
+      }
+      .primary {
+        background: #047857;
+        color: white;
+      }
+      .primary:hover {
+        background: #065f46;
+      }
+      nav {
+        display: flex;
+        gap: 16px;
+        margin-top: 18px;
+      }
+      nav a {
+        padding: 8px 12px;
+        border-radius: 8px;
+        background: #334155;
+        text-decoration: none;
+      }
+      nav a[aria-current='page'] {
+        background: #059669;
+      }
+      .workspace {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+      }
+      .panel {
+        background: white;
+        border: 1px solid #cbd5e1;
+        border-radius: 14px;
+        overflow: hidden;
+      }
+      .panel h2 {
+        font-size: 16px;
+        margin: 0;
+        padding: 14px 18px;
+        border-bottom: 1px solid #e2e8f0;
+      }
+      .editors {
+        padding: 14px;
+      }
+      label {
+        display: block;
+        font-weight: 650;
+        margin-bottom: 8px;
+      }
+      textarea {
+        width: 100%;
+        height: 160px;
+        resize: vertical;
+        border: 1px solid #94a3b8;
+        border-radius: 8px;
+        padding: 12px;
+        background: #0f172a;
+        color: #e2e8f0;
+        font:
+          14px/1.5 Consolas,
+          monospace;
+        tab-size: 2;
+        margin: 0 0 16px;
+      }
+      iframe {
+        display: block;
+        width: 100%;
+        height: 650px;
+        border: 0;
+        background: white;
+      }
+      .phone iframe {
+        max-width: 390px;
+        margin: auto;
+        border: 8px solid #334155;
+        border-radius: 22px;
+      }
+      .preview-wrap {
+        padding: 14px;
+        overflow: auto;
+      }
+      #status {
+        min-height: 24px;
+        color: #475569;
+        margin: 10px 0;
+      }
+      button:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #38bdf8;
+        outline-offset: 3px;
+      }
+      @media (max-width: 850px) {
+        .workspace {
+          grid-template-columns: 1fr;
+        }
+        main {
+          padding: 14px;
+        }
+        iframe {
+          height: 500px;
+        }
+      }
+    </style>
+    <link rel="stylesheet" href="css/all-ages.css?v=20261113-display" />
+    <link rel="stylesheet" href="css/web-workshop.css" />
+    <link rel="stylesheet" href="css/premium.css?v=20261109-1" />
+      <link rel="stylesheet" href="css/readable-colors.css?v=20261110" />
+    <link rel="stylesheet" href="css/display-settings.css?v=3" />
+  </head>
+  <body>
+    <header>
+      <div class="reading-settings-row builder-header-row">
+        <a
+          href="index.html?topic=webdev"
+          id="builder-back"
+          style="
+            display: inline-flex;
+            align-items: center;
+            min-height: 48px;
+            padding: 10px 18px;
+            border: 1px solid #94a3b8;
+            border-radius: 10px;
+            background: #fff;
+            color: #0f172a;
+            font-weight: 700;
+            text-decoration: none;
+          "
+          >← Back to Web Development</a
+        >
+        <a href="index.html" style="display: inline-block; padding: 10px 14px">Learning library</a>
+        <div class="reading-settings" id="reading-settings" hidden>
+          <button
+            type="button"
+            class="reading-settings-toggle"
+            id="reading-settings-toggle"
+            aria-label="Display settings"
+            title="Display settings"
+            aria-expanded="false"
+            aria-controls="reading-settings-panel"
+          >
+            <svg class="module-icon" aria-hidden="true" focusable="false">
+              <use href="assets/module-icons.svg?v=20261113-settings#settings"></use>
+            </svg>
+          </button>
+          <div
+            class="reading-settings-panel"
+            id="reading-settings-panel"
+            role="group"
+            aria-labelledby="reading-settings-label"
+            hidden
+          >
+            <p id="reading-settings-label">Display settings</p>
+            <label for="reading-settings-theme">Appearance</label>
+            <select id="reading-settings-theme">
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+              <option value="system">Use device setting</option>
+            </select>
+            <fieldset id="reading-settings-sizes"><legend>Text size</legend></fieldset>
+            <label class="reading-settings-check"><input type="checkbox" id="reading-settings-spacing" /> More reading space</label>
+            <label class="reading-settings-check"><input type="checkbox" id="reading-settings-motion" /> Reduce motion</label>
+            <button type="button" id="reading-settings-reset">Reset display settings</button>
+          </div>
+        </div>
+      </div>
+      <h1 id="title"><svg class="module-icon module-icon--md" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#smartphone"></use></svg> App Builder</h1>
+      <p>Start with an idea. Edit the code, run it, and make it yours.</p>
+      <nav aria-label="Builder">
+        <a href="?mode=app" id="app-link"><svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#smartphone"></use></svg> App Builder</a
+        ><a href="?mode=web" id="web-link"><svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#panel-top"></use></svg> Web Builder</a
+        ><a href="?mode=game" id="game-link"><svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#gamepad-2"></use></svg> Game Builder</a>
+      </nav>
+    </header>
+    <main>
+      <div class="toolbar">
+        <label for="template">Starter</label
+        ><select id="template"></select
+        ><button id="load">Load starter</button
+        ><button class="primary" id="run">▶ Run preview</button
+        ><button id="save">Save locally</button><button id="download">Download HTML</button
+        ><button id="size" aria-pressed="false">Phone preview</button
+        ><button id="game-ai" hidden type="button"><svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#bot"></use></svg> Ask Vilox about this game</button>
+      </div>
+      <p id="status" role="status" aria-live="polite">
+        Your work stays in this browser. Download a copy to keep it.
+      </p>
+      <div class="workspace">
+        <section class="panel">
+          <h2>Your code</h2>
+          <div class="editors">
+            <label for="html">HTML · content</label
+            ><textarea id="html" spellcheck="false"></textarea
+            ><label for="css">CSS · appearance</label
+            ><textarea id="css" spellcheck="false"></textarea
+            ><label for="js">JavaScript · interactions</label
+            ><textarea id="js" spellcheck="false"></textarea>
+          </div>
+        </section>
+        <section class="panel">
+          <h2>Live preview</h2>
+          <div class="preview-wrap" id="preview-wrap">
+            <iframe id="preview" title="Your project preview" sandbox="allow-scripts"></iframe>
+          </div>
+        </section>
+      </div>
+      <p id="builder-tip">
+        Tip: change a heading or a color, then choose Run preview. Downloaded projects open in a
+        browser.
+      </p>
+    </main>
+    <script src="js/content/branding/logos.js?v=20261112-icons-2"></script>
+    <script src="js/features/builders/templates.js?v=20261112-icons"></script>
+    <script src="js/features/accessibility/all-ages.js?v=20261113-display"></script>
+    <script src="js/features/builders/web-workshop.js"></script>
+    <script src="js/features/builders/navigation-back.js"></script>
+  </body>
+</html>

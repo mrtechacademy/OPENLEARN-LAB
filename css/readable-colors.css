@@ -1,0 +1,73 @@
+/* Clear text, calm surfaces, and strong controls across the learning site. */
+:root {
+  --reading-ink: #172a3d;
+  --reading-muted: #46576c;
+  --reading-border: #738399;
+  --reading-surface: #f3f6fa;
+  --reading-primary: #145a65;
+  --reading-primary-hover: #0e4650;
+  --premium-ink: var(--reading-ink);
+  --premium-muted: var(--reading-muted);
+}
+
+body:not(.bg-slate-950) {
+  background: var(--reading-surface) !important;
+  color: var(--reading-ink);
+}
+
+#topnav {
+  background: #fff !important;
+  border-bottom-color: #a0b2c5 !important;
+}
+
+#topnav::after { background: var(--reading-primary) !important; }
+#topnav #acct-btn,
+#navlinks .navlink-on {
+  background: var(--reading-primary) !important;
+  color: #fff !important;
+}
+#navlinks .navlink:not(.navlink-on) {
+  background: #edf3f8 !important;
+  color: var(--reading-ink) !important;
+  border-color: #a0b2c5;
+}
+
+:is(.bg-white, .bg-slate-50, .bg-slate-100, #lang-modal, #screen-library)
+  :is(.text-slate-300, .text-slate-400, .text-slate-500):not(:is(.bg-black, .bg-slate-800, .bg-slate-900, .bg-slate-950, [class*="from-slate-9"], [class*="from-indigo-9"]) *) {
+  color: var(--reading-muted) !important;
+}
+
+:is(.bg-white, .bg-slate-50, .bg-slate-100) :is(input, select, textarea):not([type="checkbox"], [type="radio"], [type="range"], [type="color"]):not(:is(.bg-black, .bg-slate-900, .bg-slate-950) *) {
+  border-color: var(--reading-border) !important;
+}
+
+:is(.bg-white, .bg-slate-50, .bg-slate-100) :is(input, textarea):not(:is(.bg-black, .bg-slate-900, .bg-slate-950) *)::placeholder {
+  color: var(--reading-muted) !important;
+  opacity: 1;
+}
+
+.pbtn {
+  background: var(--reading-primary) !important;
+  border-color: var(--reading-primary) !important;
+  color: #fff !important;
+}
+.pbtn:hover { background: var(--reading-primary-hover) !important; }
+.pbtn:disabled { background: #e2e8ef !important; border-color: #8a99ad !important; color: #46576c !important; }
+
+:focus-visible {
+  outline: 3px solid #703175 !important;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 2px #fff !important;
+}
+
+#lang-modal #lang-list .langbtn {
+  border-color: #8ea2b8 !important;
+  color: var(--reading-ink) !important;
+}
+#lang-modal .langbtn:focus-visible { outline-offset: -5px; }
+
+@media (max-width: 480px) {
+  #screen-topic :is(h1, h2, h3), #screen-lesson :is(h1, h2, h3), #lang-modal p { overflow-wrap: anywhere; }
+  #hub-bar { flex-wrap: wrap; }
+  #hub-bar button { white-space: normal; max-width: 100%; }
+}

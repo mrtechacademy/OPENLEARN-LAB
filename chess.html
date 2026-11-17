@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chess | OPENLEARN LAB</title>
+    <link rel="stylesheet" href="css/chess.css?v=elo-1" />
+    <link rel="stylesheet" href="css/module-icons.css?v=20261112-icons" />
+  </head>
+  <body>
+    <main>
+      <a class="back" href="index.html">← Back to OPENLEARN LAB</a>
+      <h1>
+        <svg class="module-icon module-icon--md" aria-hidden="true" focusable="false">
+          <use href="assets/module-icons.svg?v=20261112-icons-2#chess-knight"></use>
+        </svg>
+        Chess
+      </h1>
+      <p id="chess-intro">Play a friend online or take turns on one device. Play the bot offline or try a brain challenge.</p>
+      <div class="controls">
+        <button id="offline" aria-pressed="true">Offline · Play bot</button>
+        <button id="multiplayer" aria-pressed="false">Online · Play a friend</button>
+        <button id="same-device" aria-pressed="false">Same device · Two players</button>
+        <button id="challenge" aria-pressed="false">Brain challenges</button>
+        <button id="flip">Flip board</button>
+      </div>
+      <div class="game-layout">
+        <section aria-label="Play chess">
+          <p id="status" role="status">Loading the chessboard…</p>
+          <button id="retry-bot" class="chess-action" type="button" hidden>Retry bot move</button>
+          <section id="game-result" class="game-result" aria-labelledby="result-title" hidden>
+            <p class="result-label">Game over</p>
+            <h2 id="result-title" tabindex="-1"></h2>
+            <p id="result-detail"></p>
+            <button id="result-action" class="chess-action" type="button">Play again</button>
+          </section>
+          <div id="board" aria-label="Chessboard"></div>
+        </section>
+        <aside>
+          <h2 id="mode-title">Play the bot</h2>
+          <p id="instructions">
+            You play White. Tap a piece, then a marked square. The bot plays Black.
+          </p>
+          <div id="room-lobby" hidden>
+            <form id="room-form">
+              <label for="room-name">Your nickname</label>
+              <input
+                id="room-name"
+                maxlength="24"
+                autocomplete="off"
+                placeholder="Example: Chess Owl"
+              />
+              <label for="room-rules">Rules for a new room</label>
+              <select id="room-rules">
+                <option value="race">Reach the far side</option>
+                <option value="standard">Standard Chess</option>
+              </select>
+              <div class="controls">
+                <button id="create-room" type="button">Create room</button>
+              </div>
+              <label for="join-code">Friend’s room code</label>
+              <input
+                id="join-code"
+                maxlength="16"
+                autocomplete="off"
+                spellcheck="false"
+                autocapitalize="characters"
+                placeholder="Enter room code"
+              />
+              <div class="controls"><button id="join-room" type="submit">Join room</button></div>
+            </form>
+          </div>
+          <p id="rule-note"></p>
+          <div id="local-settings">
+            <label for="local-rules">Rules for this game</label>
+            <select id="local-rules">
+              <option value="race">Reach the far side</option>
+              <option value="standard">Standard Chess</option>
+            </select>
+          </div>
+          <fieldset id="device-players" hidden>
+            <legend>Player nicknames</legend>
+            <label for="white-name">White player</label
+            ><input id="white-name" maxlength="24" autocomplete="off" />
+            <label for="black-name">Black player</label
+            ><input id="black-name" maxlength="24" autocomplete="off" />
+          </fieldset>
+          <div id="room-active" hidden>
+            <p>Room code <strong id="room-code" class="room-code"></strong></p>
+            <p id="room-players"></p>
+            <div class="controls"><button id="leave-room" type="button">Leave room</button></div>
+          </div>
+          <div class="controls">
+            <button id="new-game">New game</button>
+            <button id="next" hidden>Next challenge</button>
+          </div>
+          <div id="bot-settings">
+            <label for="difficulty">Bot difficulty</label>
+            <select id="difficulty" aria-describedby="bot-strength-note">
+              <option value="easy">Easy · 800 Elo</option>
+              <option value="normal" selected>Normal · 1200 Elo</option>
+              <option value="hard">Hard · 1800 Elo</option>
+              <option value="impossible">Impossible · 2500 Elo</option>
+            </select>
+            <p id="bot-strength-note" class="bot-note">
+              Elo values are strength targets for Standard Chess.
+            </p>
+            <p id="bot-engine-note" class="bot-note" role="status" hidden></p>
+          </div>
+          <label for="promotion">When a pawn reaches the end</label>
+          <select id="promotion">
+            <option value="q">Make it a queen</option>
+            <option value="r">Make it a rook</option>
+            <option value="b">Make it a bishop</option>
+            <option value="n">Make it a knight</option>
+          </select>
+          <h2>Practice these skills</h2>
+          <ul>
+            <li><strong>Notice patterns.</strong> Look for pieces that can be captured.</li>
+            <li><strong>Plan ahead.</strong> Guess what your friend might do next.</li>
+            <li><strong>Check your choices.</strong> Ask whether your king will be safe.</li>
+          </ul>
+          <details>
+            <summary>Move history</summary>
+            <p id="history">No moves yet.</p>
+          </details>
+        </aside>
+      </div>
+      <section class="leaderboard" aria-labelledby="leaders-title">
+        <h2 id="leaders-title">
+          <svg class="module-icon" aria-hidden="true" focusable="false">
+            <use href="assets/module-icons.svg?v=20261112-icons-2#trophy"></use>
+          </svg>
+          Chess leaderboard
+        </h2>
+        <p>
+          Scores from the last 200 games played in this browser. A win earns 3 points and a draw
+          earns 1 point per player.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Player</th>
+              <th scope="col">Wins</th>
+              <th scope="col">Draws</th>
+              <th scope="col">Points</th>
+            </tr>
+          </thead>
+          <tbody id="leader-rows"></tbody>
+        </table>
+      </section>
+    </main>
+    <footer class="chess-credits">
+      Chess engine:
+      <a href="https://github.com/nmrugg/stockfish.js/tree/v19.0.1">Stockfish source</a> ·
+      <a href="js/vendor/stockfish-19.0.1/COPYING.txt">GPL license</a>
+    </footer>
+    <script type="module" src="js/features/games/chess-play.js?v=20261114-vercel"></script>
+  </body>
+</html>

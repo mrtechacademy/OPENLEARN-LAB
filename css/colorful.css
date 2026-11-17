@@ -1,0 +1,208 @@
+/* ==================== A more colourful OPENLEARN LAB ====================
+   Soft rainbow background, a rainbow bar under the top menu, a colour for each menu item,
+   rainbow headings and livelier buttons. Loaded after style.css; layout is unchanged. */
+
+:root {
+  --c-violet: #7c3aed;
+  --c-pink: #db2777;
+  --c-sky: #0284c7;
+  --c-emerald: #059669;
+  --c-amber: #d97706;
+  --c-rose: #e11d48;
+  --c-indigo: #4f46e5;
+  --c-teal: #0d9488;
+}
+
+/* soft rainbow page background (screens with their own background keep it) */
+body {
+  background:
+    radial-gradient(1200px 600px at 0% 0%, rgba(167, 139, 250, 0.22), transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, rgba(244, 114, 182, 0.18), transparent 60%),
+    radial-gradient(900px 700px at 100% 100%, rgba(56, 189, 248, 0.16), transparent 60%),
+    radial-gradient(900px 700px at 0% 100%, rgba(251, 191, 36, 0.16), transparent 60%), #f8fafc !important;
+  background-attachment: fixed !important;
+}
+
+/* rainbow bar under the top menu */
+#topnav {
+  border-bottom: 0 !important;
+  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.04);
+}
+#topnav::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #8b5cf6, #ec4899, #f59e0b, #10b981, #0ea5e9, #8b5cf6);
+  background-size: 200% 100%;
+  animation: rainbowSlide 12s linear infinite;
+}
+@keyframes rainbowSlide {
+  to {
+    background-position: 200% 0;
+  }
+}
+
+/* every menu item has its own colour */
+.navlink {
+  font-weight: 600;
+  position: relative;
+}
+.navlink:nth-of-type(8n + 1) {
+  --nc: var(--c-violet);
+}
+.navlink:nth-of-type(8n + 2) {
+  --nc: var(--c-sky);
+}
+.navlink:nth-of-type(8n + 3) {
+  --nc: var(--c-pink);
+}
+.navlink:nth-of-type(8n + 4) {
+  --nc: var(--c-emerald);
+}
+.navlink:nth-of-type(8n + 5) {
+  --nc: var(--c-amber);
+}
+.navlink:nth-of-type(8n + 6) {
+  --nc: var(--c-rose);
+}
+.navlink:nth-of-type(8n + 7) {
+  --nc: var(--c-teal);
+}
+.navlink:nth-of-type(8n + 8) {
+  --nc: var(--c-indigo);
+}
+.navlink:hover {
+  color: var(--nc) !important;
+  background: color-mix(in srgb, var(--nc) 10%, white) !important;
+}
+.navlink-on {
+  color: #fff !important;
+  background: var(--nc) !important;
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--nc) 35%, transparent);
+}
+
+/* rainbow headline on the home page */
+#screen-library > header h1 {
+  background: linear-gradient(90deg, #7c3aed, #db2777 35%, #f59e0b 65%, #059669);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+}
+#screen-library > header p:first-child {
+  color: var(--c-pink) !important;
+}
+
+/* livelier small buttons */
+.pbtn {
+  border-color: #ddd6fe;
+  color: #5b21b6;
+  background: linear-gradient(#fff, #faf5ff);
+  box-shadow: 0 1px 2px rgba(124, 58, 237, 0.08);
+}
+.pbtn:hover {
+  border-color: #a78bfa;
+  background: #f5f3ff;
+  color: #6d28d9;
+  box-shadow: 0 3px 10px rgba(124, 58, 237, 0.15);
+}
+.pbtn.sel {
+  border-color: #8b5cf6;
+  background: #ede9fe;
+  color: #5b21b6;
+}
+
+/* subject cards: colourful lift on hover */
+.topic-card:hover {
+  box-shadow: 0 14px 30px -10px rgba(124, 58, 237, 0.35) !important;
+  border-color: #c4b5fd !important;
+}
+
+/* top-bar round buttons get a hint of colour */
+#topnav button.h-9.rounded-lg.bg-white {
+  background: linear-gradient(135deg, #ffffff, #f5f3ff);
+}
+#acct-btn {
+  background: linear-gradient(135deg, #7c3aed, #db2777) !important;
+  color: #fff !important;
+  border-color: transparent !important;
+  box-shadow: 0 4px 12px rgba(219, 39, 119, 0.25);
+}
+
+/* account window: a colourful header stripe */
+#acct-modal > div {
+  border-top: 6px solid transparent;
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    linear-gradient(90deg, #8b5cf6, #ec4899, #f59e0b, #10b981, #0ea5e9) border-box;
+}
+
+/* footer: rainbow line on top */
+footer {
+  position: relative;
+}
+footer::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #8b5cf6, #ec4899, #f59e0b, #10b981, #0ea5e9);
+}
+
+/* colourful scrollbars (desktop) */
+* {
+  scrollbar-color: #c4b5fd transparent;
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(#a78bfa, #f472b6);
+  border-radius: 9px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* text selection */
+::selection {
+  background: #f0abfc;
+  color: #3b0764;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #topnav::after {
+    animation: none;
+  }
+}
+
+/* top menu: roomier items on their own row */
+#navlinks .navlink {
+  padding: 7px 14px;
+  border-radius: 10px;
+}
+@media (min-width: 1024px) {
+  #navlinks .navlink {
+    padding: 8px 15px;
+    font-size: 14px;
+  }
+}
+#navlinks {
+  padding-top: 2px;
+  scroll-padding-inline: 12px;
+}
+/* no screen may be wider than the window */
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+iframe,
+video,
+img {
+  max-width: 100%;
+}

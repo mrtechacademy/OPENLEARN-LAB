@@ -1,0 +1,32 @@
+.module-icon {
+  display: inline-block;
+  width: 1.125rem;
+  height: 1.125rem;
+  flex: none;
+  vertical-align: -0.16em;
+  pointer-events: none;
+}
+
+.module-icon--md {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.module-icon--lg {
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+.module-icon-group {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.5rem;
+  vertical-align: middle;
+}
+
+#navlinks .navlink .module-icon {
+  width: 1rem;
+  height: 1rem;
+  margin-inline-end: 0.2rem;
+}

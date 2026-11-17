@@ -1,0 +1,379 @@
+.k-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #fff;
+  font-weight: 800;
+  border-radius: 14px;
+  min-height: 72px;
+  font-size: 15px;
+  transition:
+    transform 0.12s ease,
+    filter 0.12s ease;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35);
+  padding: 10px 16px;
+  text-align: center;
+}
+.k-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+.k-btn:active {
+  transform: translateY(1px);
+}
+.k-btn.correct {
+  animation: kpop 0.5s ease;
+  outline: 4px solid #fff;
+  filter: brightness(1.15);
+}
+.k-btn.wrong {
+  opacity: 0.45;
+  animation: kshake 0.4s ease;
+}
+@keyframes kpop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.07);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes kshake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-8px);
+  }
+  75% {
+    transform: translateX(8px);
+  }
+}
+@keyframes timerpulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+.kpop {
+  animation: kpop 0.5s ease;
+}
+.timerbar {
+  transition: width 0.1s linear;
+}
+.fadein {
+  animation: fadein 0.3s ease;
+}
+@keyframes fadein {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes flyup {
+  from {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -60px);
+  }
+}
+.flyup {
+  animation: flyup 1s ease forwards;
+}
+@keyframes confettifall {
+  to {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+.confetti {
+  position: fixed;
+  top: -30px;
+  z-index: 99;
+  animation: confettifall linear forwards;
+  pointer-events: none;
+  font-size: 20px;
+}
+.qchip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 2px solid #e2e8f0;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  color: #334155;
+  transition: all 0.15s;
+}
+.qchip:hover {
+  border-color: #c7d2fe;
+}
+.qchip.sel {
+  border-color: #7c3aed;
+  background: #f5f3ff;
+  color: #6d28d9;
+  box-shadow: 0 0 0 3px #ede9fe;
+}
+.qcount {
+  padding: 10px 0;
+  border-radius: 12px;
+  border: 2px solid #e2e8f0;
+  background: #fff;
+  font-weight: 800;
+  color: #334155;
+  transition: all 0.15s;
+}
+.qcount.sel {
+  border-color: #7c3aed;
+  background: #f5f3ff;
+  color: #6d28d9;
+  box-shadow: 0 0 0 3px #ede9fe;
+}
+.pbtn {
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1.5px solid #e2e8f0;
+  background: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  color: #475569;
+  transition: all 0.15s;
+}
+.pbtn:hover {
+  border-color: #34d399;
+}
+.pbtn.sel {
+  border-color: #10b981;
+  background: #ecfdf5;
+  color: #047857;
+}
+#screen-lesson {
+  background: var(--lbg, #f8fafc);
+}
+#screen-lesson #lesson-title {
+  color: var(--lhead, #0f172a);
+}
+#screen-lesson #lesson-meta {
+  color: var(--lmeta, #94a3b8);
+}
+#screen-lesson #lesson-body {
+  color: var(--ltxt, #475569);
+}
+#screen-lesson #lesson-idea {
+  background: var(--lidea, #f0fdf4);
+  border-color: var(--lideab, #a7f3d0);
+}
+#screen-lesson #lesson-idea-label {
+  color: var(--lideatx, #065f46);
+}
+#screen-lesson #lesson-idea-text {
+  color: var(--lideatx, #334155);
+}
+body.lt-sepia {
+  --lbg: #f6ecd9;
+  --lhead: #43310f;
+  --ltxt: #5c4620;
+  --lidea: #efe3c3;
+  --lideab: #d4b976;
+  --lideatx: #4a3612;
+  --lmeta: #8a6d43;
+}
+body.lt-dark {
+  --lbg: #0f172a;
+  --lhead: #f1f5f9;
+  --ltxt: #cbd5e1;
+  --lidea: #1e293b;
+  --lideab: #334155;
+  --lideatx: #e2e8f0;
+  --lmeta: #94a3b8;
+}
+mark {
+  background: #a7f3d0;
+  color: #064e3b;
+  border-radius: 3px;
+  padding: 0 2px;
+}
+.kbkey {
+  min-width: 34px;
+  height: 44px;
+  padding: 0 8px;
+  background: #fff;
+  color: #0f172a;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 14px;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.3);
+  transition: transform 0.05s;
+  user-select: none;
+}
+.kbkey:active {
+  transform: translateY(1px);
+}
+.kbkey-wide {
+  padding: 0 14px;
+  background: #cbd5e1;
+}
+.kbkey-space {
+  flex: 1;
+  max-width: 260px;
+}
+.kbkey-on {
+  background: #f59e0b;
+  color: #fff;
+}
+.langbtn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 6px;
+  border-radius: 12px;
+  border: 2px solid #e2e8f0;
+  background: #fff;
+  transition: all 0.15s;
+}
+.langbtn:hover {
+  border-color: #38bdf8;
+  background: #f0f9ff;
+}
+.langsel {
+  border-color: #0ea5e9;
+  background: #e0f2fe;
+}
+
+/* Featured YouTube embed — scales 16:9 on every screen size */
+.video-container {
+  position: relative;
+  padding-bottom: 56.25%;
+  height: 0;
+  overflow: hidden;
+  border-radius: 8px;
+  margin-top: 16px;
+}
+.video-container iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* ===== Professional polish ===== */
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  font-feature-settings: 'cv11', 'ss01';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.navlink {
+  padding: 7px 11px;
+  border-radius: 9px;
+  color: #475569;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+.navlink:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+.navlink-on {
+  background: #eef2ff;
+  color: #4338ca;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+/* visible keyboard focus everywhere, invisible for mouse clicks */
+:focus {
+  outline: none;
+}
+:focus-visible {
+  outline: 3px solid #6366f1;
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+/* lesson body inline code */
+#lesson-body code {
+  background: #f1f5f9;
+  color: #be185d;
+  padding: 1px 5px;
+  border-radius: 5px;
+  font-size: 0.9em;
+}
+body.lt-dark #lesson-body code {
+  background: #1e293b;
+  color: #f9a8d4;
+}
+/* dark & sepia themes also tint the example box */
+body.lt-dark #lesson-example {
+  background: #0f2537;
+  border-color: #1e3a5f;
+}
+body.lt-dark #lesson-example-note {
+  color: #cbd5e1;
+}
+body.lt-sepia #lesson-example {
+  background: #efe3c3;
+  border-color: #d4b976;
+}
+/* cards lift slightly on hover for a more tactile feel */
+button.text-left.rounded-2xl {
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    border-color 0.15s ease;
+}
+button.text-left.rounded-2xl:hover {
+  transform: translateY(-2px);
+}
+/* right-to-left languages: mirror arrows that indicate direction */
+[dir='rtl'] .lucide-chevron-right,
+[dir='rtl'] .lucide-arrow-left,
+[dir='rtl'] [data-lucide='chevron-right'],
+[dir='rtl'] [data-lucide='arrow-left'] {
+  transform: scaleX(-1);
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+/* unit accordions on subject pages */
+details.unit > summary::-webkit-details-marker {
+  display: none;
+}
+details.unit[open] .unit-chev {
+  transform: rotate(180deg);
+}
+.unit-chev {
+  transition: transform 0.2s;
+}

@@ -1,0 +1,11 @@
+{
+  "name": "OPENLEARN LAB",
+  "short_name": "OpenLearn",
+  "description": "Free lessons, world knowledge, quizzes, books, games, coding and an AI tutor in 110+ languages.",
+  "start_url": "index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#4f46e5",
+  "icons": [{ "src": "assets/logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

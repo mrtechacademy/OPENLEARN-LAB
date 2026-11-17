@@ -1,0 +1,12 @@
+.git
+.vscode
+.env*
+server/
+public-site/
+*.bak
+*.log
+*.bat
+*.ps1
+admin.html
+voice-diagnostics.html
+mugdho2new.html
