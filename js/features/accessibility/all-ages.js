@@ -16,6 +16,7 @@
     ['largest', 'Extra large'],
   ];
   const themeKey = 'olab-display-theme';
+  const defaultTheme = 'sunset';
   const themes = {
     light: { label: 'Light', mode: 'light' },
     dark: { label: 'Dark', mode: 'dark' },
@@ -48,9 +49,9 @@
       localStorage.setItem(key, value);
     } catch {}
   }
-  let selectedTheme = preference(themeKey, 'light');
+  let selectedTheme = preference(themeKey, defaultTheme);
   function applyTheme(value = selectedTheme) {
-    selectedTheme = Object.hasOwn(themes, value) ? value : 'light';
+    selectedTheme = Object.hasOwn(themes, value) ? value : defaultTheme;
     root.dataset.colorTheme = selectedTheme;
     root.toggleAttribute('data-theme-palette', !['light', 'dark', 'system'].includes(selectedTheme));
     root.dataset.displayTheme = selectedTheme === 'system'
@@ -69,7 +70,7 @@
   applyTheme();
   colorScheme.addEventListener('change', () => applyTheme());
   window.addEventListener('storage', (event) => {
-    if (event.key === themeKey || event.key === null) applyTheme(preference(themeKey, 'light'));
+    if (event.key === themeKey || event.key === null) applyTheme(preference(themeKey, defaultTheme));
   });
   window.addEventListener('pageshow', () => applyTheme(preference(themeKey, selectedTheme)));
 
@@ -133,8 +134,8 @@
     document.getElementById('reading-settings-sizes').append(button);
   }
 
-  theme.value = preference(themeKey, 'light');
-  if (!theme.value) theme.value = 'light';
+  theme.value = preference(themeKey, defaultTheme);
+  if (!theme.value) theme.value = defaultTheme;
   spacing.checked = preference('olab-reading-spacing', 'false') === 'true';
   motion.checked = preference('olab-reduce-motion', 'false') === 'true';
   for (const [control, key] of [[theme, themeKey], [spacing, 'olab-reading-spacing'], [motion, 'olab-reduce-motion']]) {
@@ -144,10 +145,10 @@
     });
   }
   reset.addEventListener('click', () => {
-    theme.value = 'light';
+    theme.value = defaultTheme;
     spacing.checked = false;
     motion.checked = false;
-    savePreference(themeKey, 'light');
+    savePreference(themeKey, defaultTheme);
     savePreference('olab-reading-spacing', 'false');
     savePreference('olab-reduce-motion', 'false');
     choose('standard', true);
