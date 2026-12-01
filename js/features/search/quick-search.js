@@ -564,7 +564,7 @@ document.addEventListener('keydown', (e) => {
     b.className =
       'shrink-0 h-9 px-3 rounded-lg bg-white border border-slate-200 hover:border-violet-300 text-xs font-bold text-slate-600 transition whitespace-nowrap flex items-center gap-1.5';
     b.innerHTML =
-      '🔍 <span class="hidden md:inline">Search</span> <kbd class="hidden lg:inline text-[10px] text-slate-400 border border-slate-200 rounded px-1">Ctrl K</kbd>';
+      '<svg class="module-icon" aria-hidden="true"><use href="assets/module-icons.svg#search"></use></svg> <span class="hidden md:inline">Search</span> <kbd class="hidden lg:inline text-[10px] text-slate-400 border border-slate-200 rounded px-1">Ctrl K</kbd>';
     b.onclick = qsOpenModal;
     anchor.parentNode.insertBefore(
       b,

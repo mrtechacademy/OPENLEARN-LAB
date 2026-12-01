@@ -389,7 +389,7 @@ function renderBookGrid() {
     <button onclick="openBook('${b.id}')" class="text-left group">
       <div class="transition group-hover:-translate-y-1">${bookCoverHTML(b)}</div>
       <div class="mt-2 text-sm font-bold text-slate-800 leading-snug line-clamp-2">${escHtml(b.t)}</div>
-      <div class="text-[12px] text-slate-500 truncate">${escHtml(b.a)} · ${escHtml(b.y)}</div>
+      <div class="text-[12px] text-slate-500 truncate">${escHtml(b.a)}${b.y ? ` · ${escHtml(b.y)}` : ''}</div>
       <div class="text-xs text-slate-600 leading-snug">${escHtml(b.g)}${b.g === 'Horror & Ghost Stories' ? ` · ${BOOK_AUD[b.aud].label}` : ''}</div>
       <div class="mt-1 flex flex-wrap gap-1">
         ${b.pg ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700">Read free</span>' : '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-500">Summary</span>'}
@@ -426,8 +426,8 @@ function openBook(id) {
       <div class="flex-1 min-w-0">
         <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-600">${BOOK_AUD[b.aud].icon} ${BOOK_AUD[b.aud].label} · ${escHtml(b.g)}</p>
         <h2 class="text-2xl font-extrabold text-slate-900 leading-tight mt-1">${escHtml(b.t)}</h2>
-        <p class="text-sm text-slate-500 mt-1">${escHtml(b.a)} · ${escHtml(b.y)}</p>
-        <p class="text-[15px] text-slate-700 leading-relaxed mt-3">${escHtml(b.s)}</p>
+        <p class="text-sm text-slate-500 mt-1">${escHtml(b.a)}${b.y ? ` · ${escHtml(b.y)}` : ''}</p>
+        ${b.s ? `<p class="text-[15px] text-slate-700 leading-relaxed mt-3">${escHtml(b.s)}</p>` : ''}
         <div class="flex flex-wrap gap-2 mt-4">
           ${
             bookIsBundled(b)

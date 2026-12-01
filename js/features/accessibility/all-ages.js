@@ -16,11 +16,25 @@
     ['largest', 'Extra large'],
   ];
   const themeKey = 'olab-display-theme';
+  const themes = {
+    light: { label: 'Light', mode: 'light' },
+    dark: { label: 'Dark', mode: 'dark' },
+    ocean: { label: 'Ocean', mode: 'light' },
+    forest: { label: 'Forest', mode: 'light' },
+    lavender: { label: 'Lavender', mode: 'light' },
+    sunset: { label: 'Sunset', mode: 'light' },
+    midnight: { label: 'Midnight', mode: 'dark' },
+    sepia: { label: 'Sepia', mode: 'light' },
+    system: { label: 'Use device setting', mode: 'system' },
+  };
   const colorScheme = matchMedia('(prefers-color-scheme: dark)');
   const theme = document.getElementById('reading-settings-theme');
   const spacing = document.getElementById('reading-settings-spacing');
   const motion = document.getElementById('reading-settings-motion');
   const reset = document.getElementById('reading-settings-reset');
+  const themePicker = document.getElementById('site-theme-picker');
+  const themeTrigger = document.getElementById('site-theme-toggle');
+  const themePanel = document.getElementById('site-theme-panel');
 
   function preference(key, fallback) {
     try {
@@ -34,9 +48,70 @@
       localStorage.setItem(key, value);
     } catch {}
   }
+  let selectedTheme = preference(themeKey, 'light');
+  function applyTheme(value = selectedTheme) {
+    selectedTheme = Object.hasOwn(themes, value) ? value : 'light';
+    root.dataset.colorTheme = selectedTheme;
+    root.toggleAttribute('data-theme-palette', !['light', 'dark', 'system'].includes(selectedTheme));
+    root.dataset.displayTheme = selectedTheme === 'system'
+      ? (colorScheme.matches ? 'dark' : 'light')
+      : themes[selectedTheme].mode;
+    root.style.colorScheme = root.dataset.displayTheme;
+    if (theme) theme.value = selectedTheme;
+    if (themePicker) {
+      for (const button of themePicker.querySelectorAll('[data-site-theme]')) {
+        button.setAttribute('aria-pressed', String(button.dataset.siteTheme === selectedTheme));
+      }
+      const label = themes[selectedTheme].label;
+      themeTrigger.title = `Change theme. Current choice: ${label}`;
+    }
+  }
+  applyTheme();
+  colorScheme.addEventListener('change', () => applyTheme());
+  window.addEventListener('storage', (event) => {
+    if (event.key === themeKey || event.key === null) applyTheme(preference(themeKey, 'light'));
+  });
+  window.addEventListener('pageshow', () => applyTheme(preference(themeKey, selectedTheme)));
+
+  if (themePicker) {
+    function openThemePicker(open) {
+      themePanel.hidden = !open;
+      themeTrigger.setAttribute('aria-expanded', String(open));
+      if (open && panel && trigger) {
+        panel.hidden = true;
+        trigger.setAttribute('aria-expanded', 'false');
+      }
+    }
+    themeTrigger.addEventListener('click', () => openThemePicker(themePanel.hidden));
+    for (const button of themePicker.querySelectorAll('[data-site-theme]')) {
+      button.addEventListener('click', () => {
+        savePreference(themeKey, button.dataset.siteTheme);
+        applyTheme(button.dataset.siteTheme);
+        openThemePicker(false);
+        themeTrigger.focus();
+      });
+    }
+    document.addEventListener('click', (event) => {
+      if (!themePicker.contains(event.target)) openThemePicker(false);
+    });
+    themePicker.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !themePanel.hidden) {
+        event.preventDefault();
+        openThemePicker(false);
+        themeTrigger.focus();
+      }
+    });
+    themePicker.addEventListener('focusout', (event) => {
+      if (event.relatedTarget && !themePicker.contains(event.relatedTarget)) openThemePicker(false);
+    });
+    themePicker.hidden = false;
+  }
+
+  // Standalone pages share the theme without needing the main Settings panel.
+  if (!settings) return;
+
   function applyDisplay() {
-    root.dataset.displayTheme =
-      theme.value === 'system' ? (colorScheme.matches ? 'dark' : 'light') : theme.value;
+    applyTheme(theme.value);
     root.toggleAttribute('data-reading-spacing', spacing.checked);
     root.toggleAttribute('data-reduce-motion', motion.checked);
   }
@@ -68,7 +143,6 @@
       applyDisplay();
     });
   }
-  colorScheme.addEventListener('change', applyDisplay);
   reset.addEventListener('click', () => {
     theme.value = 'light';
     spacing.checked = false;

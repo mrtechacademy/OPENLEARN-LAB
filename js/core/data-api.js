@@ -46,8 +46,17 @@ async function api(path, opts) {
 
 async function backendInit() {
   if (OLAB.staticSite) {
+    OLAB.user = null;
+    OLAB.token = null;
     acctButton();
     aiModeLabel();
+    try {
+      const response = await fetch('/api/session', { signal: AbortSignal.timeout(5000) });
+      if (!response.ok) return;
+      const { user } = await response.json();
+      if (!OLAB.user) OLAB.user = user;
+      acctButton();
+    } catch {}
     return;
   }
   try {
@@ -173,17 +182,15 @@ function acctSetUser(r) {
 function acctButton() {
   const b = document.getElementById('acct-btn');
   if (!b) return;
-  if (OLAB.staticSite) {
-    b.classList.add('hidden');
-    return;
-  }
   b.classList.remove('hidden');
   b.textContent = OLAB.user
     ? (OLAB.user.avatar || '👤') + ' ' + OLAB.user.name.split(' ')[0]
-    : '👤 Sign in';
-  b.title = OLAB.user
-    ? 'Your account — progress is synced'
-    : 'Sign in to save your progress on any device';
+    : 'Sign in';
+  b.title = OLAB.staticSite
+    ? 'Sign in or view your account'
+    : OLAB.user
+      ? 'Your account — progress is synced'
+      : 'Sign in to save your progress on any device';
 }
 function acctForget() {
   OLAB.token = null;
@@ -289,7 +296,7 @@ function acctDownload(name, text) {
 function renderAccount() {
   const body = document.getElementById('acct-body');
   if (OLAB.staticSite) {
-    body.innerHTML = '<h2 class="text-xl font-extrabold text-slate-900">Progress on this device</h2><p class="text-sm text-slate-600 mt-2">Online accounts are unavailable in this edition. Your reading and lesson progress are saved in this browser. Open My Work to download a backup.</p>';
+    renderPublicAccount(body);
     return;
   }
   if (!OLAB.on) {
@@ -357,6 +364,87 @@ function renderAccount() {
     const n = document.getElementById('acct-name');
     if (n) n.focus();
   }, 50);
+}
+
+async function renderPublicAccount(body) {
+  const localProgress =
+    '<p class="text-sm text-slate-600 mt-3">Your progress is saved on this device. Open My Learning, then Save &amp; sync to enable private cloud saving or download a backup.</p>';
+  if (OLAB.user) {
+    body.innerHTML = `<h2 class="text-xl font-extrabold text-slate-900">Signed in as ${escHtml(OLAB.user.name)}</h2>${localProgress}
+      <button type="button" onclick="publicAccountLogout()" class="pbtn mt-4">Sign out</button><p id="public-account-status" role="status"></p>`;
+    return;
+  }
+  body.innerHTML = `<h2 class="text-xl font-extrabold text-slate-900">Sign in to OpenLearn Lab</h2>${localProgress}
+    <div id="public-google" class="my-4 min-h-[44px] flex justify-center"></div>
+    <p id="public-account-status" role="status" class="text-sm text-slate-600">Loading Google sign-in…</p>`;
+  const button = body.querySelector('#public-google');
+  const status = body.querySelector('#public-account-status');
+  try {
+    const response = await fetch('/api/session?start=1', { signal: AbortSignal.timeout(8000) });
+    if (!response.ok)
+      throw new Error('Sign-in is temporarily unavailable. Close this window and try again.');
+    const data = await response.json();
+    if (!button.isConnected) return;
+    if (data.user) {
+      OLAB.user = data.user;
+      acctButton();
+      renderPublicAccount(body);
+      return;
+    }
+    await acctGoogleLoad();
+    if (!button.isConnected) return;
+    window.google.accounts.id.initialize({
+      client_id: data.clientId,
+      nonce: data.nonce,
+      callback: async ({ credential }) => {
+        if (!button.isConnected || !credential) return;
+        status.textContent = 'Checking your Google account…';
+        try {
+          const user = await publicAccountPost({ credential });
+          OLAB.user = user;
+          window.dispatchEvent(new Event('openlearn:session'));
+          acctButton();
+          if (button.isConnected) renderPublicAccount(body);
+        } catch (error) {
+          if (button.isConnected) status.textContent = error.message;
+        }
+      },
+    });
+    window.google.accounts.id.renderButton(button, {
+      theme: 'outline',
+      size: 'large',
+      text: 'signin_with',
+      locale: 'en',
+    });
+    status.textContent = '';
+  } catch (error) {
+    if (button.isConnected) status.textContent = error.message || 'Google sign-in could not load.';
+  }
+}
+
+async function publicAccountPost(body) {
+  const response = await fetch('/api/session', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(10000),
+  });
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error || 'Sign-in failed. Try again.');
+  return data.user;
+}
+
+async function publicAccountLogout() {
+  const status = document.getElementById('public-account-status');
+  try {
+    OLAB.user = await publicAccountPost({ action: 'logout' });
+    window.dispatchEvent(new Event('openlearn:session'));
+    window.google?.accounts.id.disableAutoSelect();
+    acctButton();
+    renderAccount();
+  } catch (error) {
+    if (status) status.textContent = error.message;
+  }
 }
 async function acctSubmit() {
   const name = document.getElementById('acct-name').value.trim(),
@@ -591,7 +679,7 @@ function acctGoogleLoad() {
   return (acctGoogleReady = new Promise((resolve, reject) => {
     if (window.google && google.accounts && google.accounts.id) return resolve();
     const s = document.createElement('script');
-    s.src = 'https://accounts.google.com/gsi/client';
+    s.src = 'https://accounts.google.com/gsi/client?hl=en';
     s.async = true;
     s.onload = () => resolve();
     s.onerror = () => {

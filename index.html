@@ -6,17 +6,20 @@
     <title>OPENLEARN LAB — Learn Anything, Free</title>
     <meta
       name="description"
-      content="OPENLEARN LAB is a free learning platform: 5,237 short lessons across 18 subjects, including Web Browsers, plus quizzes, a book library, translation tools, a game lab, a coding academy and an AI tutor."
+      content="OPENLEARN LAB is a free learning platform: 5,437 short lessons across 18 subjects, including Web Browsers, plus quizzes, a book library, translation tools, a game lab, a coding academy and an AI tutor."
     />
-    <meta name="theme-color" content="#4f46e5" />
+    <meta name="theme-color" content="#176452" />
     <meta property="og:title" content="OPENLEARN LAB — Learn Anything, Free" />
     <meta
       property="og:description"
       content="Lessons, world knowledge, quizzes, games, coding and an AI tutor — in 110+ languages."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="assets/logo.svg" />
-    <meta name="twitter:card" content="summary" />
+    <meta
+      property="og:image"
+      content="https://openlearnlab.vercel.app/assets/learning-workspace.webp"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="manifest" href="manifest.webmanifest" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
@@ -52,17 +55,22 @@
     <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/colorful.css" />
-    <link rel="stylesheet" href="css/all-ages.css?v=20261113-display" />
+    <link rel="stylesheet" href="css/all-ages.css?v=20261119-theme-switch" />
     <link rel="stylesheet" href="css/premium.css?v=20261113-scroll" />
     <link rel="stylesheet" href="css/circuit-boards.css?v=1" />
-      <link rel="stylesheet" href="css/language-layout.css?v=20261110-dialog" />
-      <link rel="stylesheet" href="css/electronics-builder.css?v=20261110" />
-      <link rel="stylesheet" href="css/readable-colors.css?v=20261110" />
+    <link rel="stylesheet" href="css/language-layout.css?v=20261110-dialog" />
+    <link rel="stylesheet" href="css/electronics-builder.css?v=20261110" />
+    <link rel="stylesheet" href="css/readable-colors.css?v=20261110" />
     <link rel="stylesheet" href="css/display-settings.css?v=20261113-chat" />
-    <link rel="stylesheet" href="css/vilox-call.css?v=20261113-mic3" />
+    <link rel="stylesheet" href="css/vilox-call.css?v=20261124-simple1" />
     <link rel="stylesheet" href="css/module-icons.css?v=20261112-icons" />
+    <link rel="stylesheet" href="css/arduino-course.css?v=20261119-course-nav" />
+    <link rel="stylesheet" href="css/landing.css?v=20261119-course-nav" />
+    <link rel="stylesheet" href="css/photo-scene.css?v=20261124-scene1" />
+    <link rel="stylesheet" href="css/theme-palettes.css?v=20261119-palettes" />
+    <link rel="stylesheet" href="css/learning-journey.css?v=20261121-learning2" />
   </head>
-  <body class="bg-slate-50 text-slate-800 min-h-screen font-sans">
+  <body class="landing-shell bg-slate-50 text-slate-800 min-h-screen font-sans">
     <a href="#welcome-paths" class="skip-content">Skip to learning choices</a>
     <!-- class safelist for dynamically-added Tailwind classes -->
     <div
@@ -74,7 +82,9 @@
       id="topnav"
       class="relative z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80"
     >
-      <div class="reading-settings-row max-w-[1760px] mx-auto px-3 sm:px-5 h-14 flex items-center gap-2 sm:gap-3">
+      <div
+        class="reading-settings-row max-w-[1760px] mx-auto px-3 sm:px-5 h-14 flex items-center gap-2 sm:gap-3"
+      >
         <button
           onclick="showScreen('library')"
           class="flex items-center gap-2 shrink-0"
@@ -93,7 +103,7 @@
           id="acct-btn"
           class="shrink-0 h-9 px-3 rounded-lg bg-white border border-slate-200 hover:border-violet-300 text-xs font-bold text-slate-700 transition whitespace-nowrap"
         >
-          👤 Sign in
+          Sign in
         </button>
         <button
           onclick="wnOpen()"
@@ -101,7 +111,9 @@
           title="Meaning of any word — explained and spoken in your language"
           aria-label="Word meaning"
         >
-          <svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#book-open-text"></use></svg>
+          <svg class="module-icon" aria-hidden="true" focusable="false">
+            <use href="assets/module-icons.svg?v=20261112-icons-2#book-open-text"></use>
+          </svg>
         </button>
         <button
           onclick="openHelp()"
@@ -111,6 +123,54 @@
         >
           ?
         </button>
+        <div class="site-theme-picker" id="site-theme-picker" hidden>
+          <button
+            type="button"
+            id="site-theme-toggle"
+            class="site-theme-toggle"
+            aria-label="Change theme"
+            title="Change theme"
+            aria-expanded="false"
+            aria-controls="site-theme-panel"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"
+              />
+            </svg>
+            <span>Theme</span>
+          </button>
+          <div
+            id="site-theme-panel"
+            class="site-theme-panel"
+            role="group"
+            aria-labelledby="site-theme-heading"
+            hidden
+          >
+            <p id="site-theme-heading">Website theme</p>
+            <button type="button" data-site-theme="light" aria-pressed="false">Light</button>
+            <button type="button" data-site-theme="dark" aria-pressed="false">Dark</button>
+            <button type="button" data-site-theme="ocean" aria-pressed="false">Ocean</button>
+            <button type="button" data-site-theme="forest" aria-pressed="false">Forest</button>
+            <button type="button" data-site-theme="lavender" aria-pressed="false">Lavender</button>
+            <button type="button" data-site-theme="sunset" aria-pressed="false">Sunset</button>
+            <button type="button" data-site-theme="midnight" aria-pressed="false">Midnight</button>
+            <button type="button" data-site-theme="sepia" aria-pressed="false">Sepia</button>
+            <button type="button" data-site-theme="system" aria-pressed="false">
+              Use device setting
+            </button>
+          </div>
+        </div>
         <div class="reading-settings" id="reading-settings" hidden>
           <button
             type="button"
@@ -133,14 +193,26 @@
             hidden
           >
             <p id="reading-settings-label">Settings</p>
-            <div class="reading-settings-section" role="group" aria-labelledby="settings-device-help">
+            <div
+              class="reading-settings-section"
+              role="group"
+              aria-labelledby="settings-device-help"
+            >
               <h2 id="settings-device-help">Device and help</h2>
               <button type="button" class="reading-settings-action" onclick="openDeviceChooser()">
-                <svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#monitor"></use></svg>
+                <svg class="module-icon" aria-hidden="true" focusable="false">
+                  <use href="assets/module-icons.svg?v=20261112-icons-2#monitor"></use>
+                </svg>
                 <span>Which device are you using?<small id="settings-current-device"></small></span>
               </button>
-              <button type="button" class="reading-settings-action" onclick="openFeedback({ kind: 'bug' })">
-                <svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#bug"></use></svg>
+              <button
+                type="button"
+                class="reading-settings-action"
+                onclick="openFeedback({ kind: 'bug' })"
+              >
+                <svg class="module-icon" aria-hidden="true" focusable="false">
+                  <use href="assets/module-icons.svg?v=20261112-icons-2#bug"></use>
+                </svg>
                 <span>Report a bug</span>
               </button>
             </div>
@@ -149,82 +221,136 @@
             <select id="reading-settings-theme">
               <option value="light">Light</option>
               <option value="dark">Dark</option>
+              <option value="ocean">Ocean</option>
+              <option value="forest">Forest</option>
+              <option value="lavender">Lavender</option>
+              <option value="sunset">Sunset</option>
+              <option value="midnight">Midnight</option>
+              <option value="sepia">Sepia</option>
               <option value="system">Use device setting</option>
             </select>
-            <fieldset id="reading-settings-sizes"><legend>Text size</legend></fieldset>
-            <label class="reading-settings-check"><input type="checkbox" id="reading-settings-spacing" /> More reading space</label>
-            <label class="reading-settings-check"><input type="checkbox" id="reading-settings-motion" /> Reduce motion</label>
+            <fieldset id="reading-settings-sizes">
+              <legend>Text size</legend>
+            </fieldset>
+            <label class="reading-settings-check"
+              ><input type="checkbox" id="reading-settings-spacing" /> More reading space</label
+            >
+            <label class="reading-settings-check"
+              ><input type="checkbox" id="reading-settings-motion" /> Reduce motion</label
+            >
             <button type="button" id="reading-settings-reset">Reset display settings</button>
           </div>
         </div>
       </div>
       <nav class="max-w-[1760px] mx-auto px-2 sm:px-5 pb-2" aria-label="Main">
+        <button
+          id="nav-menu-toggle"
+          type="button"
+          class="landing-nav-toggle"
+          aria-controls="navlinks"
+          aria-expanded="false"
+        >
+          Browse tools <i data-lucide="chevron-down" aria-hidden="true"></i>
+        </button>
         <div
           id="navlinks"
           class="flex items-center gap-1.5 text-[13px] font-semibold whitespace-nowrap overflow-x-auto no-scrollbar lg:flex-wrap lg:justify-center lg:overflow-visible lg:gap-y-1.5"
         >
           <button data-nav="library" onclick="showScreen('library')" class="navlink">
-            <svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#library-big"></use></svg>
+            <svg class="module-icon" aria-hidden="true" focusable="false">
+              <use href="assets/module-icons.svg?v=20261112-icons-2#library-big"></use>
+            </svg>
             Library
           </button>
           <a href="chess.html" class="navlink">
-            <svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#chess-knight"></use></svg>
+            <svg class="module-icon" aria-hidden="true" focusable="false">
+              <use href="assets/module-icons.svg?v=20261112-icons-2#chess-knight"></use>
+            </svg>
             Chess
           </a>
           <button data-nav="explore" onclick="openExplore()" class="navlink">
-            <svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#telescope"></use></svg>
+            <svg class="module-icon" aria-hidden="true" focusable="false">
+              <use href="assets/module-icons.svg?v=20261112-icons-2#telescope"></use>
+            </svg>
             Explore
           </button>
           <button data-nav="quiz" onclick="openQuizHome()" class="navlink">
-            <svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#clipboard-check"></use></svg>
+            <svg class="module-icon" aria-hidden="true" focusable="false">
+              <use href="assets/module-icons.svg?v=20261112-icons-2#clipboard-check"></use>
+            </svg>
             Quiz
           </button>
           <button data-nav="gamelab" onclick="showScreen('gamelab')" class="navlink">
-            <svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#gamepad-2"></use></svg>
+            <svg class="module-icon" aria-hidden="true" focusable="false">
+              <use href="assets/module-icons.svg?v=20261112-icons-2#gamepad-2"></use>
+            </svg>
             Game Lab
           </button>
           <button data-nav="circuit" onclick="showScreen('circuit')" class="navlink">
-            <svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#plug"></use></svg>
+            <svg class="module-icon" aria-hidden="true" focusable="false">
+              <use href="assets/module-icons.svg?v=20261112-icons-2#plug"></use>
+            </svg>
             Circuit Lab
           </button>
           <button onclick="openAcademy()" class="navlink">
-            <svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#code-xml"></use></svg>
+            <svg class="module-icon" aria-hidden="true" focusable="false">
+              <use href="assets/module-icons.svg?v=20261112-icons-2#code-xml"></use>
+            </svg>
             Coding Academy
           </button>
+          <a class="navlink" href="mugdhos-tutorial.html">Mugdho's Tutorial</a>
           <button data-nav="videos" onclick="showScreen('videos')" class="navlink">
-            <svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#clapperboard"></use></svg>
+            <svg class="module-icon" aria-hidden="true" focusable="false">
+              <use href="assets/module-icons.svg?v=20261112-icons-2#clapperboard"></use>
+            </svg>
             Videos
           </button>
           <button data-nav="translate" onclick="openTranslator()" class="navlink">
-            <svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#languages"></use></svg>
+            <svg class="module-icon" aria-hidden="true" focusable="false">
+              <use href="assets/module-icons.svg?v=20261112-icons-2#languages"></use>
+            </svg>
             Translator
           </button>
           <button data-nav="books" onclick="openBooks()" class="navlink">
-            <svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#book-open"></use></svg>
+            <svg class="module-icon" aria-hidden="true" focusable="false">
+              <use href="assets/module-icons.svg?v=20261112-icons-2#book-open"></use>
+            </svg>
             Books
           </button>
           <button data-nav="reading" onclick="openReadingLounge()" class="navlink">
-            <svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#book-open-text"></use></svg>
+            <svg class="module-icon" aria-hidden="true" focusable="false">
+              <use href="assets/module-icons.svg?v=20261112-icons-2#book-open-text"></use>
+            </svg>
             Reading
           </button>
           <button data-nav="settings" onclick="showScreen('settings')" class="navlink">
-            <svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#folder-open"></use></svg>
+            <svg class="module-icon" aria-hidden="true" focusable="false">
+              <use href="assets/module-icons.svg?v=20261112-icons-2#folder-open"></use>
+            </svg>
             My Work
           </button>
           <button data-nav="aistudio" onclick="openAIStudio()" class="navlink">
-            <svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#bot"></use></svg>
+            <svg class="module-icon" aria-hidden="true" focusable="false">
+              <use href="assets/module-icons.svg?v=20261112-icons-2#bot"></use>
+            </svg>
             AI
           </button>
           <button data-nav="hub" onclick="openHub('all')" class="navlink">
-            <svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#graduation-cap"></use></svg>
+            <svg class="module-icon" aria-hidden="true" focusable="false">
+              <use href="assets/module-icons.svg?v=20261112-icons-2#graduation-cap"></use>
+            </svg>
             Exams
           </button>
           <button data-nav="study" onclick="showScreen('study')" class="navlink">
-            <svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#notebook-pen"></use></svg>
+            <svg class="module-icon" aria-hidden="true" focusable="false">
+              <use href="assets/module-icons.svg?v=20261112-icons-2#notebook-pen"></use>
+            </svg>
             Study Hub
           </button>
           <button data-nav="guide" onclick="showScreen('guide')" class="navlink">
-            <svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#circle-help"></use></svg>
+            <svg class="module-icon" aria-hidden="true" focusable="false">
+              <use href="assets/module-icons.svg?v=20261112-icons-2#circle-help"></use>
+            </svg>
             Guide
           </button>
         </div>
@@ -232,362 +358,484 @@
     </header>
 
     <!-- ============ SCREEN 1: LIBRARY HOME ============ -->
-    <div id="screen-library" class="min-h-screen flex flex-col">
-      <header class="max-w-5xl mx-auto w-full px-4 pt-10 pb-6 text-center">
-        <p class="text-xs font-bold tracking-[0.25em] uppercase text-emerald-600 mb-3">
-          OPENLEARN LAB · Your Learning Library
-        </p>
-        <h1 class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-3">
-          A little curiosity. A world to discover.
-        </h1>
-        <p class="text-slate-500 text-sm md:text-base">
-          For kids, teens, adults and lifelong learners. Start at your own pace — everyone is
-          welcome.
-        </p>
-      </header>
+    <div id="screen-library" class="landing min-h-screen flex flex-col">
+      <section class="landing-hero landing-container" aria-labelledby="landing-title">
+        <div class="landing-hero-copy">
+          <p class="landing-eyebrow">Free learning. For every age.</p>
+          <h1 id="landing-title">A little curiosity.<br /><span>A world to discover.</span></h1>
+          <p class="landing-intro">
+            Explore a new subject, get lost in a good book, or bring an idea to life. Your next
+            discovery starts wherever you are.
+          </p>
+          <div class="landing-hero-actions">
+            <a href="#subjects" class="landing-button landing-button-primary"
+              >Explore the library</a
+            >
+            <button
+              type="button"
+              onclick="openAcademy()"
+              class="landing-button landing-button-secondary"
+            >
+              Start creating
+            </button>
+          </div>
+          <dl class="landing-stats" aria-label="Inside OpenLearn Lab">
+            <div>
+              <dt>Short lessons</dt>
+              <dd data-home-count="lessons">5,437</dd>
+            </div>
+            <div>
+              <dt>Subjects to explore</dt>
+              <dd data-home-count="subjects">18</dd>
+            </div>
+            <div>
+              <dt>Books to discover</dt>
+              <dd data-home-count="books">390</dd>
+            </div>
+          </dl>
+        </div>
+        <div class="landing-hero-image">
+          <div class="landing-photo-scene" data-scene-motion="paused">
+            <img
+              src="assets/learning-workspace.webp"
+              alt="An open book, chess set, and electronics on a sunlit learning desk"
+              width="1448"
+              height="1088"
+              fetchpriority="high"
+              decoding="async"
+            />
+            <svg
+              class="photo-effects"
+              viewBox="0 0 1448 1088"
+              preserveAspectRatio="xMidYMid slice"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <defs>
+                <filter id="photo-leaf-edge" x="-15%" y="-15%" width="130%" height="130%">
+                  <feGaussianBlur stdDeviation="5" />
+                </filter>
+                <mask
+                  id="photo-leaf-area"
+                  maskUnits="userSpaceOnUse"
+                  x="280"
+                  y="0"
+                  width="470"
+                  height="330"
+                >
+                  <g fill="white" filter="url(#photo-leaf-edge)">
+                    <ellipse cx="461" cy="224" rx="57" ry="88" transform="rotate(-24 461 224)" />
+                    <ellipse cx="626" cy="151" rx="80" ry="52" transform="rotate(-19 626 151)" />
+                    <ellipse cx="398" cy="46" rx="88" ry="73" />
+                    <ellipse cx="612" cy="38" rx="92" ry="60" />
+                  </g>
+                </mask>
+                <filter
+                  id="photo-leaf-wind"
+                  filterUnits="userSpaceOnUse"
+                  x="275"
+                  y="-20"
+                  width="490"
+                  height="370"
+                >
+                  <feTurbulence
+                    type="fractalNoise"
+                    baseFrequency="0.012 0.018"
+                    numOctaves="1"
+                    seed="12"
+                    result="breeze"
+                  />
+                  <feDisplacementMap
+                    in="SourceGraphic"
+                    in2="breeze"
+                    scale="2"
+                    xChannelSelector="R"
+                    yChannelSelector="G"
+                  >
+                    <animate
+                      attributeName="scale"
+                      values="2;8;3;6;2"
+                      dur="9s"
+                      repeatCount="indefinite"
+                    />
+                  </feDisplacementMap>
+                </filter>
+                <filter id="photo-steam-softness" x="-50%" y="-30%" width="200%" height="160%">
+                  <feGaussianBlur stdDeviation="4.2" />
+                </filter>
+                <filter id="photo-led-glow" x="-200%" y="-200%" width="500%" height="500%">
+                  <feGaussianBlur stdDeviation="12" />
+                </filter>
+              </defs>
+              <g mask="url(#photo-leaf-area)">
+                <g class="photo-breeze" filter="url(#photo-leaf-wind)">
+                  <image href="assets/learning-workspace.webp" width="1448" height="1088" />
+                </g>
+              </g>
+              <g>
+                <path class="photo-steam" d="M221 163 C195 142 259 121 228 91 S208 45 244 4" />
+                <path class="photo-steam" d="M265 162 C299 129 241 109 266 78 S296 38 270 -5" />
+                <path class="photo-steam" d="M242 168 C268 141 217 116 247 89 S267 42 245 3" />
+              </g>
+              <g class="photo-led photo-led-red" fill="#ff392c">
+                <ellipse cx="1213" cy="618" rx="21" ry="19" filter="url(#photo-led-glow)" />
+                <ellipse
+                  cx="1212"
+                  cy="615"
+                  rx="8"
+                  ry="12"
+                  transform="rotate(-37 1212 615)"
+                  fill="#ff6c52"
+                />
+                <ellipse cx="1209" cy="610" rx="3" ry="4" fill="#fff0ba" />
+              </g>
+              <g class="photo-led photo-led-green" fill="#48ff9c">
+                <ellipse cx="1260" cy="627" rx="22" ry="20" filter="url(#photo-led-glow)" />
+                <ellipse
+                  cx="1260"
+                  cy="626"
+                  rx="7"
+                  ry="12"
+                  transform="rotate(-38 1260 626)"
+                  fill="#9dffc6"
+                />
+              </g>
+              <g class="photo-led photo-led-yellow" fill="#ffdb45">
+                <ellipse cx="1285" cy="644" rx="23" ry="20" filter="url(#photo-led-glow)" />
+                <ellipse
+                  cx="1284"
+                  cy="642"
+                  rx="8"
+                  ry="12"
+                  transform="rotate(-40 1284 642)"
+                  fill="#fff0a0"
+                />
+              </g>
+              <g class="photo-led photo-led-board" fill="#56ffc4">
+                <circle cx="1148" cy="466" r="10" filter="url(#photo-led-glow)" />
+                <circle cx="1148" cy="466" r="2.6" fill="#d3ffe3" />
+              </g>
+              <path
+                class="photo-handwriting"
+                pathLength="1"
+                d="M648 967 C656 965 674 935 670 930 C665 923 652 954 655 962 C660 973 675 951 679 950 C686 948 676 964 671 962 C666 958 684 945 686 949 C687 954 682 958 687 955 L698 944 C688 948 687 961 695 955 C698 952 701 946 700 946 C698 953 700 955 705 950 L714 937 C708 944 707 949 710 948 C713 946 721 928 724 932 C728 937 716 942 718 944 C722 947 735 925 737 927 C740 930 733 935 735 936 C739 938 749 919 752 921 C757 924 749 930 750 931 L759 916"
+              />
+            </svg>
+            <button
+              type="button"
+              class="photo-motion-toggle"
+              aria-label="Pause image animation"
+              aria-pressed="false"
+              title="Pause image animation"
+            >
+              <svg class="photo-pause-icon" viewBox="0 0 16 16" aria-hidden="true">
+                <rect x="4" y="3" width="3" height="10" rx="1" />
+                <rect x="9" y="3" width="3" height="10" rx="1" />
+              </svg>
+              <svg class="photo-play-icon" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M5 3v10l8-5z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
 
       <section
         id="welcome-paths"
-        class="welcome-paths"
+        class="landing-paths landing-container"
         tabindex="-1"
-        aria-labelledby="welcome-title"
+        aria-label="Choose how to start"
       >
-        <h2 id="welcome-title">Start with something you enjoy</h2>
-        <p>No experience needed. Choose a path, and learn at your own pace.</p>
-        <div class="path-grid">
-          <button
-            onclick="document.getElementById('topics-grid').scrollIntoView({ behavior: 'smooth' })"
+        <a href="#subjects" class="landing-path">
+          <span class="landing-path-icon"
+            ><svg class="module-icon" aria-hidden="true">
+              <use href="assets/module-icons.svg#library-big"></use></svg
+          ></span>
+          <span><strong>Learn something new</strong><span>One small lesson at a time.</span></span>
+        </a>
+        <button type="button" onclick="openBooks()" class="landing-path">
+          <span class="landing-path-icon"
+            ><svg class="module-icon" aria-hidden="true">
+              <use href="assets/module-icons.svg#book-open"></use></svg
+          ></span>
+          <span
+            ><strong>Find your next book</strong
+            ><span>Stories for every kind of reader.</span></span
           >
-            <strong><svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#library-big"></use></svg> Learn something new</strong
-            ><span>Short lessons in science, history, languages and more.</span
-            ><b>Browse subjects →</b>
+        </button>
+        <a href="builder.html?mode=web" class="landing-path">
+          <span class="landing-path-icon"
+            ><svg class="module-icon" aria-hidden="true">
+              <use href="assets/module-icons.svg#code-xml"></use></svg
+          ></span>
+          <span
+            ><strong>Make something yours</strong><span>Build a website from an idea.</span></span
+          >
+        </a>
+        <a href="chess.html" class="landing-path">
+          <span class="landing-path-icon"
+            ><svg class="module-icon" aria-hidden="true">
+              <use href="assets/module-icons.svg#chess-knight"></use></svg
+          ></span>
+          <span
+            ><strong>Think a move ahead</strong
+            ><span>Take a break with a game of chess.</span></span
+          >
+        </a>
+      </section>
+
+      <section
+        id="subjects"
+        class="landing-subjects landing-container"
+        aria-labelledby="subjects-title"
+      >
+        <div class="landing-section-heading">
+          <div>
+            <h2 id="subjects-title">What would you like to learn?</h2>
+            <p>Pick a subject. Take it one lesson at a time.</p>
+          </div>
+        </div>
+        <div class="landing-library-filters" role="search" aria-label="Search the lesson library">
+          <div class="landing-search-field">
+            <label for="lib-search" class="landing-visually-hidden">Search lessons</label>
+            <svg class="module-icon" aria-hidden="true">
+              <use href="assets/module-icons.svg#search"></use>
+            </svg>
+            <input
+              id="lib-search"
+              oninput="renderHome()"
+              type="search"
+              placeholder="Find a lesson, a topic, a new interest…"
+            />
+          </div>
+          <div class="landing-subject-filter">
+            <label for="lib-category" class="landing-visually-hidden">Filter by subject</label>
+            <select id="lib-category" onchange="renderHome()">
+              <option value="all">All subjects</option>
+              <option value="history">History</option>
+              <option value="science">Science</option>
+              <option value="inventions">Inventions</option>
+              <option value="computers">Computers</option>
+              <option value="languages">Languages</option>
+              <option value="general">General Knowledge</option>
+              <option value="arduino">Arduino</option>
+              <option value="esp32">ESP32</option>
+              <option value="blender">Blender</option>
+              <option value="uoi">UOI · Unit of Inquiry</option>
+              <option value="chemistry">Chemistry</option>
+              <option value="physics">Physics</option>
+              <option value="socialstudies">Social Studies</option>
+              <option value="webdev">Web Development</option>
+              <option value="browsers">Web Browsers</option>
+              <option value="gamedev">Game Development</option>
+              <option value="roblox">Roblox Studio</option>
+              <option value="math">Mathematics</option>
+            </select>
+          </div>
+        </div>
+        <div id="search-lessons" class="landing-search-results hidden">
+          <h3>Matching lessons</h3>
+          <div id="search-lessons-list" class="space-y-2"></div>
+        </div>
+        <div id="topics-grid" class="landing-topics"></div>
+      </section>
+
+      <section class="landing-tools landing-container" aria-labelledby="tools-title">
+        <div class="landing-section-heading">
+          <div>
+            <h2 id="tools-title">More ways to feed your curiosity.</h2>
+            <p>Read, watch, practise, and create with tools that make learning your own.</p>
+          </div>
+        </div>
+        <div class="landing-tool-grid">
+          <button type="button" onclick="openAcademy()" class="landing-tool">
+            <span class="landing-tool-icon"
+              ><svg class="module-icon" aria-hidden="true">
+                <use href="assets/module-icons.svg#code-xml"></use></svg
+            ></span>
+            <span
+              ><strong>Coding Academy</strong><span>Write your first code and see it work.</span
+              ><small>Beginner to intermediate</small></span
+            >
           </button>
-          <button onclick="openBooks()">
-            <strong><svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#book-open"></use></svg> Read and discover</strong
-            ><span>Find books for children, teens and adults.</span><b>Find a book →</b>
+          <button type="button" onclick="showScreen('gamelab')" class="landing-tool">
+            <span class="landing-tool-icon"
+              ><svg class="module-icon" aria-hidden="true">
+                <use href="assets/module-icons.svg#gamepad-2"></use></svg
+            ></span>
+            <span><strong>Game Lab</strong><span>Play, experiment, and make a game.</span></span>
           </button>
-          <button onclick="openTopic('webdev')">
-            <strong><svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#palette"></use></svg> Play and create</strong
-            ><span>Try games, build an app or make your first website.</span><b>Try creating →</b>
+          <button type="button" onclick="showScreen('videos')" class="landing-tool">
+            <span class="landing-tool-icon"
+              ><svg class="module-icon" aria-hidden="true">
+                <use href="assets/module-icons.svg#clapperboard"></use></svg
+            ></span>
+            <span
+              ><strong>Video Zone</strong><span>Meet ideas through educational videos.</span
+              ><small>Science, stories, and how things work</small></span
+            >
+          </button>
+          <button type="button" onclick="openQuizHome()" class="landing-tool">
+            <span class="landing-tool-icon"
+              ><svg class="module-icon" aria-hidden="true">
+                <use href="assets/module-icons.svg#clipboard-check"></use></svg
+            ></span>
+            <span
+              ><strong>Quiz Arena</strong><span>Put what you know to the test.</span
+              ><small id="quiz-best-badge">Take your first quiz</small></span
+            >
+          </button>
+          <button type="button" onclick="showScreen('study')" class="landing-tool">
+            <span class="landing-tool-icon"
+              ><svg class="module-icon" aria-hidden="true">
+                <use href="assets/module-icons.svg#notebook-pen"></use></svg
+            ></span>
+            <span
+              ><strong>Study Hub</strong
+              ><span>Keep your notes and practise with flashcards.</span></span
+            >
+          </button>
+          <button type="button" onclick="openReadingLounge()" class="landing-tool">
+            <span class="landing-tool-icon"
+              ><svg class="module-icon" aria-hidden="true">
+                <use href="assets/module-icons.svg#book-open-text"></use></svg
+            ></span>
+            <span
+              ><strong>Reading Lounge</strong><span>Listen, read, and find your own rhythm.</span
+              ><small id="reading-stats-badge">Start a reading habit</small></span
+            >
+          </button>
+          <button type="button" onclick="openTranslator()" class="landing-tool">
+            <span class="landing-tool-icon"
+              ><svg class="module-icon" aria-hidden="true">
+                <use href="assets/module-icons.svg#languages"></use></svg
+            ></span>
+            <span
+              ><strong>Translator</strong><span>Explore words across languages.</span
+              ><small>Translate text and listen aloud</small></span
+            >
+          </button>
+          <button type="button" onclick="toggleChat()" class="landing-tool">
+            <span class="landing-tool-icon"
+              ><svg class="module-icon" aria-hidden="true">
+                <use href="assets/module-icons.svg#bot"></use></svg
+            ></span>
+            <span
+              ><strong>Ask Vilox</strong><span>Get a helping hand with your lessons.</span></span
+            >
+          </button>
+          <button type="button" onclick="showScreen('settings')" class="landing-tool">
+            <span class="landing-tool-icon"
+              ><svg class="module-icon" aria-hidden="true">
+                <use href="assets/module-icons.svg#folder-open"></use></svg
+            ></span>
+            <span
+              ><strong>My Work</strong><span>Pick up where you left off.</span
+              ><small id="work-stats-badge">Keep track of your learning</small></span
+            >
           </button>
         </div>
       </section>
-      <!-- Learn anything: search all of the world's knowledge -->
-      <div class="max-w-5xl mx-auto w-full px-4 mb-6">
+
+      <section class="landing-explore landing-container" aria-labelledby="explore-title">
+        <div class="landing-explore-copy">
+          <svg class="module-icon module-icon--lg" aria-hidden="true">
+            <use href="assets/module-icons.svg#telescope"></use>
+          </svg>
+          <h2 id="explore-title">One question can open a whole new world.</h2>
+          <p>
+            Follow a thought beyond the library. Explore articles, read an explanation, and test
+            what you learn.
+          </p>
+          <span id="explore-badge" class="landing-explore-note">Search any topic</span>
+        </div>
         <form
           onsubmit="
             event.preventDefault();
             openExplore(document.getElementById('home-explore-q').value);
           "
-          class="bg-gradient-to-r from-indigo-600 to-violet-600 rounded-2xl p-4 sm:p-5 shadow-lg"
+          class="landing-explore-form"
         >
-          <p class="text-white font-extrabold text-base sm:text-lg mb-1">
-            <svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#telescope"></use></svg> Learn anything — search the world's knowledge
-          </p>
-          <p class="text-white/80 text-xs mb-3">
-            Millions of articles on every topic, plus a quiz on each one. There's no end to what you
-            can learn.
-          </p>
-          <div class="flex gap-2">
-            <input
-              id="home-explore-q"
-              aria-label="What would you like to learn about?"
-              type="text"
-              placeholder="e.g. black holes, Roman Empire, how vaccines work…"
-              class="flex-1 min-w-0 rounded-xl px-4 py-3 text-sm outline-none focus:ring-4 focus:ring-white/30"
-            />
-            <button
-              class="bg-white text-indigo-700 font-extrabold text-sm px-5 rounded-xl hover:bg-indigo-50 transition shrink-0"
-            >
-              Explore
-            </button>
-          </div>
-        </form>
-      </div>
-
-      <!-- Book Library banner -->
-      <div class="max-w-5xl mx-auto w-full px-4 mb-3">
-        <button
-          onclick="openBooks()"
-          class="w-full text-left bg-gradient-to-r from-amber-700 via-rose-700 to-purple-800 text-white rounded-2xl p-4 sm:p-5 shadow hover:shadow-lg hover:opacity-95 transition flex items-center gap-4"
-        >
-          <div class="text-4xl shrink-0"><svg class="module-icon module-icon--lg" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#book-open"></use></svg></div>
-          <div class="flex-1 min-w-0">
-            <div class="font-extrabold text-base sm:text-lg leading-tight">
-              Book Library
-            </div>
-            <div class="text-xs text-white/85 mt-0.5">
-              Browse fiction, nonfiction and horror, or search for a book to read.
-            </div>
-          </div>
-          <div class="hidden sm:flex gap-2 shrink-0 text-xs font-bold">
-            <span
-              onclick="
-                event.stopPropagation();
-                openBooks('kids');
-              "
-              class="bg-white/15 hover:bg-white/25 rounded-lg px-3 py-2"
-              >🧒 Kids</span
-            >
-            <span
-              onclick="
-                event.stopPropagation();
-                openBooks('teens');
-              "
-              class="bg-white/15 hover:bg-white/25 rounded-lg px-3 py-2"
-              >🧑‍🎓 Teens</span
-            >
-            <span
-              onclick="
-                event.stopPropagation();
-                openBooks('adults');
-              "
-              class="bg-white/15 hover:bg-white/25 rounded-lg px-3 py-2"
-              >📖 Adults</span
-            >
-          </div>
-        </button>
-      </div>
-
-      <div class="max-w-5xl mx-auto w-full px-4 grid grid-cols-2 md:grid-cols-3 gap-3 mb-6">
-        <button
-          onclick="showScreen('study')"
-          class="text-left bg-gradient-to-br from-amber-400 to-orange-600 text-white rounded-2xl p-4 sm:p-5 shadow hover:shadow-lg hover:opacity-95 transition"
-        >
-          <div class="text-3xl mb-1"><svg class="module-icon module-icon--md" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#notebook-pen"></use></svg></div>
-          <div class="font-extrabold text-base sm:text-lg leading-tight">Study Hub</div>
-          <div class="text-xs text-white/80 mt-0.5">Lesson of the day & flashcards</div>
-          <div class="text-[11px] mt-2 text-white/90">Notes · progress · review</div>
-        </button>
-        <button
-          onclick="openExplore()"
-          class="text-left bg-gradient-to-br from-indigo-500 to-violet-700 text-white rounded-2xl p-4 sm:p-5 shadow hover:shadow-lg hover:opacity-95 transition"
-        >
-          <div class="text-3xl mb-1"><svg class="module-icon module-icon--md" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#telescope"></use></svg></div>
-          <div class="font-extrabold text-base sm:text-lg leading-tight">Explore Anything</div>
-          <div class="text-xs text-white/80 mt-0.5">Endless world knowledge</div>
-          <div id="explore-badge" class="text-[11px] mt-2 text-white/90"></div>
-        </button>
-        <button
-          onclick="openTranslator()"
-          class="text-left bg-gradient-to-br from-sky-500 to-cyan-700 text-white rounded-2xl p-4 sm:p-5 shadow hover:shadow-lg hover:opacity-95 transition"
-        >
-          <div class="text-3xl mb-1"><svg class="module-icon module-icon--md" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#languages"></use></svg></div>
-          <div class="font-extrabold text-base sm:text-lg leading-tight">Translator</div>
-          <div class="text-xs text-white/80 mt-0.5">110+ languages + read aloud</div>
-          <div class="text-[11px] mt-2 text-white/90">Translate any text</div>
-        </button>
-        <button
-          onclick="showScreen('gamelab')"
-          class="text-left bg-gradient-to-br from-fuchsia-500 to-rose-600 text-white rounded-2xl p-4 sm:p-5 shadow hover:shadow-lg hover:opacity-95 transition"
-        >
-          <div class="text-3xl mb-1"><svg class="module-icon module-icon--md" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#gamepad-2"></use></svg></div>
-          <div class="font-extrabold text-base sm:text-lg leading-tight">Game Lab</div>
-          <div class="text-xs text-white/80 mt-0.5">Play, edit & test games</div>
-          <div class="text-[11px] mt-2 text-white/90">273 games · 134 in 3D · 🔥 Hits</div>
-        </button>
-        <button
-          onclick="openQuizHome()"
-          class="text-left bg-gradient-to-br from-violet-600 to-fuchsia-600 text-white rounded-2xl p-4 sm:p-5 shadow hover:shadow-lg hover:opacity-95 transition"
-        >
-          <div class="text-3xl mb-1"><svg class="module-icon module-icon--md" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#clipboard-check"></use></svg></div>
-          <div class="font-extrabold text-base sm:text-lg leading-tight">Quiz Arena</div>
-          <div class="text-xs text-white/80 mt-0.5">Kahoot-style rapid quiz</div>
-          <div id="quiz-best-badge" class="text-[11px] mt-2 text-white/90"></div>
-        </button>
-        <button
-          onclick="openReadingLounge()"
-          class="text-left bg-gradient-to-br from-emerald-600 to-teal-600 text-white rounded-2xl p-4 sm:p-5 shadow hover:shadow-lg hover:opacity-95 transition"
-        >
-          <div class="text-3xl mb-1"><svg class="module-icon module-icon--md" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#book-open-text"></use></svg></div>
-          <div class="font-extrabold text-base sm:text-lg leading-tight">Reading Lounge</div>
-          <div class="text-xs text-white/80 mt-0.5">Read aloud, themes & stats</div>
-          <div id="reading-stats-badge" class="text-[11px] mt-2 text-white/90"></div>
-        </button>
-        <button
-          onclick="showScreen('videos')"
-          class="text-left bg-gradient-to-br from-rose-500 to-orange-500 text-white rounded-2xl p-4 sm:p-5 shadow hover:shadow-lg hover:opacity-95 transition"
-        >
-          <div class="text-3xl mb-1"><svg class="module-icon module-icon--md" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#clapperboard"></use></svg></div>
-          <div class="font-extrabold text-base sm:text-lg leading-tight">Video Zone</div>
-          <div class="text-xs text-white/80 mt-0.5">Featured video, Dr. Binocs & more</div>
-          <div class="text-[11px] mt-2 text-white/90">100+ educational channels</div>
-        </button>
-        <button
-          onclick="openAcademy()"
-          class="text-left bg-gradient-to-br from-slate-800 to-emerald-700 text-white rounded-2xl p-4 sm:p-5 shadow hover:shadow-lg hover:opacity-95 transition"
-        >
-          <div class="text-3xl mb-1"><svg class="module-icon module-icon--md" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#code-xml"></use></svg></div>
-          <div class="font-extrabold text-base sm:text-lg leading-tight">Coding Academy</div>
-          <div class="text-xs text-white/80 mt-0.5">Processing & HTML, live canvas</div>
-          <div class="text-[11px] mt-2 text-white/90">32 lessons · Beginner to intermediate</div>
-        </button>
-        <button
-          onclick="showScreen('settings')"
-          class="text-left bg-gradient-to-br from-slate-700 to-slate-900 text-white rounded-2xl p-4 sm:p-5 shadow hover:shadow-lg hover:opacity-95 transition"
-        >
-          <div class="text-3xl mb-1"><svg class="module-icon module-icon--md" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#folder-open"></use></svg></div>
-          <div class="font-extrabold text-base sm:text-lg leading-tight">My Work</div>
-          <div class="text-xs text-white/80 mt-0.5">Save, restore & reset progress</div>
-          <div id="work-stats-badge" class="text-[11px] mt-2 text-white/90"></div>
-        </button>
-      </div>
-
-      <div class="max-w-5xl mx-auto w-full px-4 flex flex-col sm:flex-row gap-3 mb-8">
-        <div class="flex-1 relative">
-          <i
-            data-lucide="search"
-            class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"
-          ></i>
+          <label for="home-explore-q">What are you curious about?</label>
           <input
-            id="lib-search"
-            oninput="renderHome()"
-            type="text"
-            placeholder="Search any lesson...  (press / to focus)"
-            class="w-full bg-white border border-slate-200 rounded-xl pl-10 pr-4 py-3 text-sm outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100 transition shadow-sm"
+            id="home-explore-q"
+            type="search"
+            placeholder="Black holes, ancient cities, how plants grow…"
+            required
           />
-        </div>
-        <div class="relative">
-          <select
-            id="lib-category"
-            onchange="renderHome()"
-            class="appearance-none bg-white border border-slate-200 rounded-xl pl-4 pr-10 py-3 text-sm outline-none cursor-pointer focus:border-emerald-400 shadow-sm min-w-[150px] w-full"
-          >
-            <option value="all">ALL</option>
-            <option value="history">History</option>
-            <option value="science">Science</option>
-            <option value="inventions">Inventions</option>
-            <option value="computers">Computers</option>
-            <option value="languages">Languages</option>
-            <option value="general">General Knowledge</option>
-            <option value="arduino">Arduino</option>
-            <option value="esp32">ESP32</option>
-            <option value="blender">Blender</option>
-            <option value="uoi">UOI · Unit of Inquiry</option>
-            <option value="chemistry">Chemistry</option>
-            <option value="physics">Physics</option>
-            <option value="socialstudies">Social Studies</option>
-            <option value="webdev">Web Development</option>
-            <option value="browsers">Web Browsers</option>
-            <option value="gamedev">Game Development</option>
-            <option value="roblox">Roblox Studio</option>
-            <option value="math">Mathematics</option>
-          </select>
-          <i
-            data-lucide="chevron-down"
-            class="w-4 h-4 absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
-          ></i>
-        </div>
-      </div>
+          <button type="submit" class="landing-button">Explore this topic</button>
+        </form>
+      </section>
 
-      <div
-        id="topics-grid"
-        class="max-w-5xl mx-auto w-full px-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 content-start"
-      ></div>
-
-      <div id="search-lessons" class="max-w-5xl mx-auto w-full px-4 mt-8 hidden">
-        <h3
-          class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3 flex items-center gap-1.5"
-        >
-          <i data-lucide="bookmark" class="w-3.5 h-3.5"></i> Matching Lessons
-        </h3>
-        <div id="search-lessons-list" class="space-y-2"></div>
-      </div>
-
-      <footer class="mt-16 bg-slate-900 text-slate-400">
-        <div
-          class="max-w-6xl mx-auto px-4 pt-10 pb-6 grid grid-cols-2 md:grid-cols-5 gap-8 text-sm"
-        >
-          <div class="col-span-2">
-            <div class="flex items-center gap-2 mb-3">
-              <img src="assets/logo.svg" alt="" class="w-8 h-8" width="32" height="32" />
-              <span class="font-extrabold tracking-tight text-white" data-notr
-                >OPENLEARN<span class="text-emerald-400"> LAB</span></span
+      <footer class="landing-footer">
+        <div class="landing-footer-main landing-container">
+          <div class="landing-footer-brand">
+            <div class="landing-wordmark" data-notr>
+              <img src="assets/logo.svg" alt="" width="38" height="38" /><span
+                >OPENLEARN <b>LAB</b></span
               >
             </div>
-            <p class="leading-relaxed text-[13px] max-w-sm">
-              Free learning for everyone: short lessons, world knowledge, quizzes, games and coding
-              — in 110+ languages, on any device.
+            <p>
+              A place for every curious mind. Explore lessons, discover books, and make something
+              new.
             </p>
-            <p id="total-progress" class="mt-3 text-emerald-400 font-semibold text-[13px]"></p>
+            <p id="total-progress" class="landing-footer-progress"></p>
           </div>
           <div>
-            <p class="text-white font-bold text-xs uppercase tracking-wider mb-3">Learn</p>
-            <ul class="space-y-2 text-[13px]">
+            <h2>Explore</h2>
+            <ul>
+              <li><a href="#subjects">Lesson library</a></li>
               <li>
-                <button
-                  onclick="
-                    document.getElementById('topics-grid').scrollIntoView({ behavior: 'smooth' })
-                  "
-                  class="hover:text-white"
-                >
-                  Lessons
-                </button>
+                <button type="button" onclick="openBooks()">Book Library</button>
               </li>
               <li>
-                <button onclick="openExplore()" class="hover:text-white">Explore Anything</button>
-              </li>
-              <li><button onclick="openQuizHome()" class="hover:text-white">Quiz Arena</button></li>
-              <li>
-                <button onclick="openReadingLounge()" class="hover:text-white">
-                  Reading Lounge
-                </button>
+                <button type="button" onclick="showScreen('videos')">Video Zone</button>
               </li>
               <li>
-                <button onclick="showScreen('videos')" class="hover:text-white">Video Zone</button>
+                <button type="button" onclick="openQuizHome()">Quiz Arena</button>
               </li>
             </ul>
           </div>
           <div>
-            <p class="text-white font-bold text-xs uppercase tracking-wider mb-3">Create</p>
-            <ul class="space-y-2 text-[13px]">
+            <h2>Create</h2>
+            <ul>
               <li>
-                <button onclick="showScreen('gamelab')" class="hover:text-white">Game Lab</button>
+                <button type="button" onclick="openAcademy()">Coding Academy</button>
+              </li>
+              <li><a href="builder.html?mode=web">Web Builder</a></li>
+              <li>
+                <button type="button" onclick="showScreen('gamelab')">Game Lab</button>
               </li>
               <li>
-                <button onclick="openAcademy()" class="hover:text-white">Coding Academy</button>
-              </li>
-              <li>
-                <button onclick="openTranslator()" class="hover:text-white">Translator</button>
-              </li>
-              <li>
-                <button onclick="toggleChat()" class="hover:text-white">Vilox AI tutor</button>
+                <button type="button" onclick="showScreen('circuit')">Circuit Lab</button>
               </li>
             </ul>
           </div>
           <div>
-            <p class="text-white font-bold text-xs uppercase tracking-wider mb-3">Help</p>
-            <ul class="space-y-2 text-[13px]">
-              <li><button onclick="showScreen('guide')" class="hover:text-white">Guide</button></li>
+            <h2>Your space</h2>
+            <ul>
               <li>
-                <button onclick="openLangModal()" class="hover:text-white">Change language</button>
+                <button type="button" onclick="showScreen('settings')">My Work</button>
               </li>
               <li>
-                <button onclick="downloadBackup()" class="hover:text-white">Save a backup</button>
+                <button type="button" onclick="showScreen('guide')">Help and guide</button>
               </li>
               <li>
-                <button onclick="showScreen('settings')" class="hover:text-white">My Work</button>
+                <button type="button" onclick="wnOpen()">Word meaning</button>
               </li>
               <li>
-                <button onclick="resetAll()" class="hover:text-rose-400">Reset progress</button>
+                <button type="button" onclick="openAccount()">Your account</button>
               </li>
             </ul>
           </div>
         </div>
-        <div class="border-t border-slate-800">
-          <div
-            class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap justify-between items-center gap-3 text-xs"
-          >
-            <span
-              >© <span id="year">2026</span> OPENLEARN LAB · Knowledge from Wikipedia (CC BY-SA) ·
-              Brand logos belong to their owners</span
-            >
-            <span class="flex flex-wrap gap-x-4 gap-y-1"
-              ><a href="privacy.html" class="hover:text-white">Privacy</a
-              ><a href="terms.html" class="hover:text-white">Terms</a
-              ><button onclick="openFeedback()" class="hover:text-white">Report a problem</button
-              ><button onclick="openAccount()" class="hover:text-white">Account</button>
-            </span>
+        <div class="landing-footer-bottom landing-container">
+          <span>© <span id="year">2026</span> OpenLearn Lab</span>
+          <span>Knowledge from Wikipedia · CC BY-SA</span>
+          <div>
+            <a href="privacy.html">Privacy</a><a href="terms.html">Terms</a
+            ><button type="button" onclick="openFeedback()">Report a problem</button
+            ><button type="button" onclick="openDeviceChooser()" id="dev-foot">Your device</button>
           </div>
         </div>
       </footer>
@@ -665,14 +913,20 @@
           href="builder.html?mode=app"
           class="hidden mb-5 items-center justify-center gap-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white px-6 py-4 font-extrabold text-lg shadow"
           style="min-height: 52px"
-          ><svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#smartphone"></use></svg> Open App Builder →</a
+          ><svg class="module-icon" aria-hidden="true" focusable="false">
+            <use href="assets/module-icons.svg?v=20261112-icons-2#smartphone"></use>
+          </svg>
+          Open App Builder →</a
         >
         <a
           id="web-builder-launch"
           href="builder.html?mode=web"
           class="hidden mb-5 items-center justify-center gap-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white px-6 py-4 font-extrabold text-lg shadow"
           style="min-height: 52px"
-          ><svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#panel-top"></use></svg> Open Web Builder →</a
+          ><svg class="module-icon" aria-hidden="true" focusable="false">
+            <use href="assets/module-icons.svg?v=20261112-icons-2#panel-top"></use>
+          </svg>
+          Open Web Builder →</a
         >
         <section
           id="topic-builders"
@@ -682,7 +936,11 @@
           <a
             href="builder.html?mode=app"
             class="block bg-slate-900 text-white rounded-2xl p-6 hover:shadow-xl transition"
-            ><div class="text-3xl"><svg class="module-icon module-icon--md" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#smartphone"></use></svg></div>
+            ><div class="text-3xl">
+              <svg class="module-icon module-icon--md" aria-hidden="true" focusable="false">
+                <use href="assets/module-icons.svg?v=20261112-icons-2#smartphone"></use>
+              </svg>
+            </div>
             <h2 class="text-xl font-extrabold mt-2">App Builder</h2>
             <p class="text-sm text-slate-300 mt-2">
               Create a browser app or game. Edit code, try it live, and download your creation.
@@ -692,7 +950,11 @@
           <a
             href="builder.html?mode=web"
             class="block bg-emerald-700 text-white rounded-2xl p-6 hover:shadow-xl transition"
-            ><div class="text-3xl"><svg class="module-icon module-icon--md" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#panel-top"></use></svg></div>
+            ><div class="text-3xl">
+              <svg class="module-icon module-icon--md" aria-hidden="true" focusable="false">
+                <use href="assets/module-icons.svg?v=20261112-icons-2#panel-top"></use>
+              </svg>
+            </div>
             <h2 class="text-xl font-extrabold mt-2">Web Builder</h2>
             <p class="text-sm text-emerald-100 mt-2">
               Choose website templates, use builder tools and get help from the AI coding assistant.
@@ -700,13 +962,26 @@
             <span class="inline-block mt-4 font-bold">Build a website →</span></a
           >
         </section>
-        <section id="topic-resources" aria-label="Official browser guides" class="hidden mb-4 rounded-2xl border border-slate-200 bg-white p-4"></section>
+        <section
+          id="topic-course"
+          class="maker-course hidden"
+          aria-labelledby="maker-course-title"
+        ></section>
+        <section
+          id="topic-resources"
+          aria-label="Official reference guides"
+          class="hidden mb-4 rounded-2xl border border-slate-200 bg-white p-4"
+        ></section>
         <div id="topic-lessons" class="space-y-2.5"></div>
         <div
           id="topic-academy-cta"
           class="hidden mt-8 rounded-2xl bg-slate-900 text-white p-6 text-center"
         >
-          <div class="text-3xl mb-2"><svg class="module-icon module-icon--md" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#code-xml"></use></svg></div>
+          <div class="text-3xl mb-2">
+            <svg class="module-icon module-icon--md" aria-hidden="true" focusable="false">
+              <use href="assets/module-icons.svg?v=20261112-icons-2#code-xml"></use>
+            </svg>
+          </div>
           <h3 class="font-bold text-lg">Ready to write real code?</h3>
           <p class="text-xs text-slate-400 mt-1 mb-4">
             Open the InclusiveCode Academy — Processing lessons, a live canvas and an AI voice
@@ -716,14 +991,21 @@
             onclick="openAcademy()"
             class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm px-6 py-2.5 rounded-xl transition"
           >
-            <svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#code-xml"></use></svg> Launch Coding Academy
+            <svg class="module-icon" aria-hidden="true" focusable="false">
+              <use href="assets/module-icons.svg?v=20261112-icons-2#code-xml"></use>
+            </svg>
+            Launch Coding Academy
           </button>
         </div>
         <div
           id="topic-gamelab-cta"
           class="hidden mt-4 rounded-2xl bg-gradient-to-br from-fuchsia-600 to-rose-600 text-white p-6 text-center"
         >
-          <div class="text-3xl mb-2"><svg class="module-icon module-icon--md" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#gamepad-2"></use></svg></div>
+          <div class="text-3xl mb-2">
+            <svg class="module-icon module-icon--md" aria-hidden="true" focusable="false">
+              <use href="assets/module-icons.svg?v=20261112-icons-2#gamepad-2"></use>
+            </svg>
+          </div>
           <h3 class="font-bold text-lg">Test a real game</h3>
           <p class="text-xs text-white/80 mt-1 mb-4">
             Play 273 real games — 134 of them in 3D, plus a 🔥 Hits pack: racing, flying, sports,
@@ -775,16 +1057,17 @@
         class="bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between max-w-2xl mx-auto w-full"
       >
         <button
-          onclick="showScreen('topic')"
+          onclick="
+            renderTopic();
+            showScreen('topic');
+          "
           class="text-xs font-medium text-slate-500 hover:text-slate-900 flex items-center gap-1.5"
         >
           <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> All Lessons
         </button>
         <span id="lesson-topic-badge" class="text-xs font-bold px-2.5 py-1 rounded-full"></span>
       </div>
-      <div
-        class="sticky top-0 z-20 bg-white/95 backdrop-blur border-b border-slate-200"
-      >
+      <div class="sticky top-0 z-20 bg-white/95 backdrop-blur border-b border-slate-200">
         <div class="max-w-2xl mx-auto w-full px-4 py-2 flex items-center justify-between gap-2">
           <div class="flex items-center gap-1.5">
             <button
@@ -973,7 +1256,11 @@
       </div>
       <div class="max-w-2xl mx-auto w-full px-4 py-10 flex-1">
         <div class="text-center mb-8">
-          <div class="text-5xl mb-2"><svg class="module-icon module-icon--lg" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#clipboard-check"></use></svg></div>
+          <div class="text-5xl mb-2">
+            <svg class="module-icon module-icon--lg" aria-hidden="true" focusable="false">
+              <use href="assets/module-icons.svg?v=20261112-icons-2#clipboard-check"></use>
+            </svg>
+          </div>
           <h1 class="text-3xl font-extrabold text-slate-900">Quiz Arena</h1>
           <p class="text-slate-500 text-sm mt-2">
             Kahoot-style blitz: beat the 20-second clock, build your streak, outscore the bots.
@@ -1114,7 +1401,11 @@
       </div>
       <div class="max-w-3xl mx-auto w-full px-4 py-8 flex-1">
         <div class="text-center mb-8">
-          <div class="text-5xl mb-2"><svg class="module-icon module-icon--lg" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#book-open-text"></use></svg></div>
+          <div class="text-5xl mb-2">
+            <svg class="module-icon module-icon--lg" aria-hidden="true" focusable="false">
+              <use href="assets/module-icons.svg?v=20261112-icons-2#book-open-text"></use>
+            </svg>
+          </div>
           <h1 class="text-3xl font-extrabold text-slate-900">Reading Lounge</h1>
           <p class="text-slate-500 text-sm mt-2">
             Track your reading, continue where you left off, and tune your comfort settings.
@@ -1124,7 +1415,10 @@
           onclick="openBooks()"
           class="w-full text-left bg-white border border-slate-200 rounded-2xl p-4 mb-6 shadow-sm hover:border-emerald-300 flex items-center gap-3"
         >
-          <span class="text-3xl"><svg class="module-icon module-icon--md" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#book-open"></use></svg></span>
+          <span class="text-3xl"
+            ><svg class="module-icon module-icon--md" aria-hidden="true" focusable="false">
+              <use href="assets/module-icons.svg?v=20261112-icons-2#book-open"></use></svg
+          ></span>
           <span class="flex-1"
             ><span class="block font-extrabold text-slate-900">Book Library</span
             ><span class="block text-xs text-slate-500"
@@ -1143,24 +1437,90 @@
           Jump to a topic
         </h3>
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-8">
-          <button onclick="openTopic('history')" class="pbtn"><svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#landmark"></use></svg> History</button>
-          <button onclick="openTopic('science')" class="pbtn"><svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#microscope"></use></svg> Science</button>
-          <button onclick="openTopic('inventions')" class="pbtn"><svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#lightbulb"></use></svg> Inventions</button>
-          <button onclick="openTopic('computers')" class="pbtn"><svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#monitor"></use></svg> Computers</button>
-          <button onclick="openTopic('languages')" class="pbtn"><svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#languages"></use></svg> Languages</button>
-          <button onclick="openTopic('general')" class="pbtn"><svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#globe"></use></svg> General</button>
-          <button onclick="openTopic('arduino')" class="pbtn"><svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#brand-arduino"></use></svg> Arduino</button>
+          <button onclick="openTopic('history')" class="pbtn">
+            <svg class="module-icon" aria-hidden="true" focusable="false">
+              <use href="assets/module-icons.svg?v=20261112-icons-2#landmark"></use>
+            </svg>
+            History
+          </button>
+          <button onclick="openTopic('science')" class="pbtn">
+            <svg class="module-icon" aria-hidden="true" focusable="false">
+              <use href="assets/module-icons.svg?v=20261112-icons-2#microscope"></use>
+            </svg>
+            Science
+          </button>
+          <button onclick="openTopic('inventions')" class="pbtn">
+            <svg class="module-icon" aria-hidden="true" focusable="false">
+              <use href="assets/module-icons.svg?v=20261112-icons-2#lightbulb"></use>
+            </svg>
+            Inventions
+          </button>
+          <button onclick="openTopic('computers')" class="pbtn">
+            <svg class="module-icon" aria-hidden="true" focusable="false">
+              <use href="assets/module-icons.svg?v=20261112-icons-2#monitor"></use>
+            </svg>
+            Computers
+          </button>
+          <button onclick="openTopic('languages')" class="pbtn">
+            <svg class="module-icon" aria-hidden="true" focusable="false">
+              <use href="assets/module-icons.svg?v=20261112-icons-2#languages"></use>
+            </svg>
+            Languages
+          </button>
+          <button onclick="openTopic('general')" class="pbtn">
+            <svg class="module-icon" aria-hidden="true" focusable="false">
+              <use href="assets/module-icons.svg?v=20261112-icons-2#globe"></use>
+            </svg>
+            General
+          </button>
+          <button onclick="openTopic('arduino')" class="pbtn">
+            <svg class="module-icon" aria-hidden="true" focusable="false">
+              <use href="assets/module-icons.svg?v=20261112-icons-2#brand-arduino"></use>
+            </svg>
+            Arduino
+          </button>
           <button onclick="openTopic('esp32')" class="pbtn">📡 ESP32</button>
-          <button onclick="openTopic('blender')" class="pbtn"><svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#brand-blender"></use></svg> Blender</button>
-          <button onclick="openTopic('webdev')" class="pbtn"><svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#brand-html5"></use></svg> Web Dev</button>
-          <button onclick="openTopic('gamedev')" class="pbtn"><svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#brand-godotengine"></use></svg> Game Dev</button>
-          <button onclick="openTopic('roblox')" class="pbtn"><svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#brand-robloxstudio"></use></svg> Roblox Studio</button>
-          <button onclick="openTopic('math')" class="pbtn"><svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#calculator"></use></svg> Mathematics</button>
-          <button onclick="openAcademy()" class="pbtn"><svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#code-xml"></use></svg> Coding Academy</button>
+          <button onclick="openTopic('blender')" class="pbtn">
+            <svg class="module-icon" aria-hidden="true" focusable="false">
+              <use href="assets/module-icons.svg?v=20261112-icons-2#brand-blender"></use>
+            </svg>
+            Blender
+          </button>
+          <button onclick="openTopic('webdev')" class="pbtn">
+            <svg class="module-icon" aria-hidden="true" focusable="false">
+              <use href="assets/module-icons.svg?v=20261112-icons-2#brand-html5"></use>
+            </svg>
+            Web Dev
+          </button>
+          <button onclick="openTopic('gamedev')" class="pbtn">
+            <svg class="module-icon" aria-hidden="true" focusable="false">
+              <use href="assets/module-icons.svg?v=20261112-icons-2#brand-godotengine"></use>
+            </svg>
+            Game Dev
+          </button>
+          <button onclick="openTopic('roblox')" class="pbtn">
+            <svg class="module-icon" aria-hidden="true" focusable="false">
+              <use href="assets/module-icons.svg?v=20261112-icons-2#brand-robloxstudio"></use>
+            </svg>
+            Roblox Studio
+          </button>
+          <button onclick="openTopic('math')" class="pbtn">
+            <svg class="module-icon" aria-hidden="true" focusable="false">
+              <use href="assets/module-icons.svg?v=20261112-icons-2#calculator"></use>
+            </svg>
+            Mathematics
+          </button>
+          <button onclick="openAcademy()" class="pbtn">
+            <svg class="module-icon" aria-hidden="true" focusable="false">
+              <use href="assets/module-icons.svg?v=20261112-icons-2#code-xml"></use>
+            </svg>
+            Coding Academy
+          </button>
         </div>
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
           <h3 class="font-bold mb-2 flex items-center gap-2">
-            <i data-lucide="settings-2" class="w-4 h-4 text-slate-400"></i> Reading comfort
+            <i data-lucide="settings-2" class="w-4 h-4 text-slate-400"></i>
+            Reading comfort
           </h3>
           <div class="flex items-center justify-between py-2.5">
             <span class="text-sm text-slate-600">Text size</span>
@@ -1224,11 +1584,17 @@
       </div>
       <div class="max-w-4xl mx-auto w-full px-4 py-8 flex-1">
         <div class="text-center mb-8">
-          <div class="text-5xl mb-2"><svg class="module-icon module-icon--lg" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#clapperboard"></use></svg></div>
+          <div class="text-5xl mb-2">
+            <svg class="module-icon module-icon--lg" aria-hidden="true" focusable="false">
+              <use href="assets/module-icons.svg?v=20261112-icons-2#clapperboard"></use>
+            </svg>
+          </div>
           <h1 class="text-3xl font-extrabold text-slate-900">Video Zone</h1>
+          <a class="font-bold underline" href="mugdhos-tutorial.html">Mugdho's Tutorial &middot; Arduino and ESP32</a>
           <p class="text-slate-500 text-sm mt-2">
-            <span id="video-count" class="font-bold text-rose-600"></span> creators and learning
-            channels to explore — Dr. Binocs, Mark Rober, Zack D. Films and more.
+            <span id="video-count" class="font-bold text-rose-600"></span>
+            creators and learning channels to explore — Dr. Binocs, Mark Rober, Zack D. Films and
+            more.
           </p>
         </div>
 
@@ -1365,7 +1731,11 @@
       </div>
       <div class="max-w-2xl mx-auto w-full px-4 py-8 flex-1">
         <div class="text-center mb-8">
-          <div class="text-5xl mb-2"><svg class="module-icon module-icon--lg" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#folder-open"></use></svg></div>
+          <div class="text-5xl mb-2">
+            <svg class="module-icon module-icon--lg" aria-hidden="true" focusable="false">
+              <use href="assets/module-icons.svg?v=20261112-icons-2#folder-open"></use>
+            </svg>
+          </div>
           <h1 class="text-3xl font-extrabold text-slate-900">My Work</h1>
           <p class="text-slate-500 text-sm mt-2">
             Your work auto-saves in this browser. Save a backup to move it anywhere — and restore it
@@ -1766,7 +2136,12 @@
       >
         <div class="p-5 border-b border-slate-100">
           <div class="flex items-center justify-between mb-3">
-            <h2 class="text-xl font-extrabold text-slate-900"><svg class="module-icon module-icon--md" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#languages"></use></svg> Translate this site</h2>
+            <h2 class="text-xl font-extrabold text-slate-900">
+              <svg class="module-icon module-icon--md" aria-hidden="true" focusable="false">
+                <use href="assets/module-icons.svg?v=20261112-icons-2#languages"></use>
+              </svg>
+              Translate this site
+            </h2>
             <button
               onclick="closeLangModal()"
               class="w-9 h-9 rounded-lg border border-slate-200 flex items-center justify-center text-slate-500 hover:text-rose-500 hover:border-rose-300 transition"
@@ -1775,8 +2150,8 @@
             </button>
           </div>
           <p class="text-xs text-slate-500 mb-3">
-            Choose a language for pages, lessons and quizzes.
-            Current language <b id="lang-cur" class="text-sky-600">English</b>
+            Choose a language for pages, lessons and quizzes. Current language
+            <b id="lang-cur" class="text-sky-600">English</b>
           </p>
           <div class="relative">
             <i
@@ -1817,7 +2192,9 @@
       <div class="max-w-3xl mx-auto">
         <div class="flex items-center justify-between mb-2 px-1">
           <span class="text-[11px] text-slate-300 font-bold"
-            >⌨️ <span id="kb-layout-name" class="text-amber-300" data-notr>ABC</span> · Typing into:
+            >⌨️
+            <span id="kb-layout-name" class="text-amber-300" data-notr>ABC</span>
+            · Typing into:
             <span id="kb-target-name" class="text-white">Search</span> · tap any box to switch</span
           >
           <button
@@ -1844,7 +2221,9 @@
         </div>
         <p id="vilox-settings-status"></p>
         <p id="vilox-settings-details"></p>
-        <p>Vilox runs on this computer. For live weather, the city you give is sent to Open-Meteo.</p>
+        <p>
+          Vilox runs on this computer. For live weather, the city you give is sent to Open-Meteo.
+        </p>
       </form>
     </dialog>
     <div
@@ -1911,14 +2290,18 @@
         title="Translate the whole site"
         class="w-12 h-12 rounded-full bg-white border border-slate-200 shadow-lg text-xl hover:shadow-xl hover:border-sky-400 transition"
       >
-        <svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#languages"></use></svg>
+        <svg class="module-icon" aria-hidden="true" focusable="false">
+          <use href="assets/module-icons.svg?v=20261112-icons-2#languages"></use>
+        </svg>
       </button>
       <button
         onclick="toggleKeyboard()"
         title="Show / hide on-screen keyboard"
         class="w-12 h-12 rounded-full bg-slate-900 text-white shadow-lg ring-2 ring-white/80 text-xl hover:bg-slate-700 transition"
       >
-        <svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#keyboard"></use></svg>
+        <svg class="module-icon" aria-hidden="true" focusable="false">
+          <use href="assets/module-icons.svg?v=20261112-icons-2#keyboard"></use>
+        </svg>
       </button>
       <button
         onclick="toggleChat()"
@@ -1929,7 +2312,9 @@
         aria-expanded="false"
         class="w-12 h-12 rounded-full bg-violet-600 text-white shadow-lg text-xl hover:bg-violet-500 transition"
       >
-        <svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#message-circle"></use></svg>
+        <svg class="module-icon" aria-hidden="true" focusable="false">
+          <use href="assets/module-icons.svg?v=20261112-icons-2#message-circle"></use>
+        </svg>
       </button>
     </div>
 
@@ -1963,6 +2348,8 @@
     <script src="js/content/curriculum/languages/lesson-bank-01.js"></script>
     <script src="js/content/curriculum/general-knowledge/lesson-bank-01.js"></script>
     <script src="js/content/curriculum/arduino/lesson-bank-01.js"></script>
+    <script src="js/content/curriculum/arduino/project-sketches.js?v=20261119-course-nav"></script>
+    <script src="js/content/curriculum/arduino/practical-course.js?v=20261119-course-nav"></script>
     <script src="js/content/curriculum/esp32/lesson-bank-01.js"></script>
     <script src="js/content/curriculum/blender/lesson-bank-01.js"></script>
     <script src="js/content/curriculum/web-development/lesson-bank-01.js"></script>
@@ -1989,7 +2376,7 @@
     <script src="js/content/videos/creator-catalog.js?v=20261110-video"></script>
     <script src="js/content/curriculum/subject-index.js"></script>
     <script src="js/content/curriculum/web-browsers/lesson-bank-01.js?v=20261114"></script>
-    <script src="js/core/app-core.js?v=20261114-browsers-2"></script>
+    <script src="js/core/app-core.js?v=20261119-course-nav"></script>
     <script src="js/features/app-features.js?v=20261113-chat"></script>
     <script src="js/features/localization/language-support.js?v=20261114-translate"></script>
     <script src="js/features/learning/explore.js?v=20261112-icons"></script>
@@ -2014,7 +2401,8 @@
     <script src="js/features/accessibility/visual-polish.js"></script>
     <script src="js/features/learning/study-hub.js?v=20261112-icons"></script>
     <script src="js/content/books/catalog-data.js?v=20261114-genres"></script>
-    <script src="js/features/reading/book-reader.js?v=20261114-search"></script>
+    <script src="js/content/books/additional-books.js?v=20261117"></script>
+    <script src="js/features/reading/book-reader.js?v=20261117-books"></script>
     <script src="js/content/books/public-domain-collection.js?v=20261112-editions"></script>
     <script src="js/features/learning/module-menu.js?v=20261112-icons"></script>
     <script src="js/core/feedback.js"></script>
@@ -2029,15 +2417,18 @@
     <script src="js/features/creation/electronics-builder.js?v=20261110-2"></script>
     <script src="js/features/ai/voice-settings.js"></script>
     <script src="js/features/ai/gemini-live-audio.js"></script>
-    <script src="js/features/ai/local-speech.js?v=20261113-mic3"></script>
-    <script src="js/features/ai/voice-call.js?v=20261114-vercel"></script>
-    <script src="js/core/data-api.js?v=20261114-vercel"></script>
+    <script src="js/features/ai/browser-call.js?v=20261124-simple1"></script>
+    <script src="js/features/ai/local-speech.js?v=20261124-simple1"></script>
+    <script src="js/features/ai/voice-call.js?v=20261125-call-label"></script>
+    <script src="js/core/data-api.js?v=20261121-learning2"></script>
     <script src="js/core/device-state.js?v=20261113-scroll"></script>
-    <script src="js/features/search/quick-search.js?v=20261112-icons"></script>
+    <script src="js/features/search/quick-search.js?v=20261119-course-nav"></script>
     <script type="module" src="js/features/ai/deepseek-chat.js?v=20261113-weather"></script>
-    <script src="js/features/accessibility/all-ages.js?v=20261113-organized"></script>
+    <script src="js/features/accessibility/all-ages.js?v=20261119-palettes"></script>
     <script src="js/features/builders/ai-assistant-entry.js"></script>
     <script src="js/features/builders/navigation.js"></script>
+    <script src="js/features/learning/landing-page.js?v=20261119-course-nav"></script>
+    <script src="js/features/learning/photo-scene.js?v=20261124-scene1"></script>
     <script>
       (() => {
         const pageParams = new URLSearchParams(location.search);
@@ -2051,6 +2442,15 @@
           setTimeout(startGameAI, 100);
         }
       })();
+    </script>
+    <script src="js/features/learning/learning-model.js?v=20261121-learning2"></script>
+    <script src="js/content/courses/guided-projects.js?v=20261121-learning4"></script>
+    <script src="js/features/learning/offline-packs.js?v=20261121-learning2"></script>
+    <script src="js/features/learning/learning-journey.js?v=20261121-learning2"></script>
+    <script src="js/features/learning/cloud-progress.js?v=20261121-learning3"></script>
+    <script>
+      const learningSection = new URLSearchParams(location.search).get('learning');
+      if (learningSection) Journey.open(learningSection);
     </script>
   </body>
 </html>

@@ -1,0 +1,7 @@
+{
+  "name": "openlearn-lab-private-api",
+  "private": true,
+  "dependencies": {
+    "@neondatabase/serverless": "1.2.1"
+  }
+}

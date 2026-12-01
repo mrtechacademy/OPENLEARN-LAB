@@ -16,7 +16,9 @@
     <a class="skip-link" href="#course">Skip to the course</a>
     <header class="site-header">
       <div class="wrap header-inner">
-        <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="28" height="28" /> OPENLEARN LAB</a>
+        <a class="brand" href="index.html"
+          ><img src="assets/logo.svg" alt="" width="28" height="28" /> OPENLEARN LAB</a
+        >
         <nav aria-label="Academy navigation">
           <a href="#course">Course guide</a>
           <a href="index.html">Learning Library</a>
@@ -27,18 +29,38 @@
       <section class="hero" aria-labelledby="academy-title">
         <div class="hero-copy">
           <p class="eyebrow">Beginner to intermediate</p>
-          <svg class="module-icon module-icon--lg" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#code-xml"></use></svg>
+          <svg class="module-icon module-icon--lg" aria-hidden="true" focusable="false">
+            <use href="assets/module-icons.svg?v=20261112-icons-2#code-xml"></use>
+          </svg>
           <h1 id="academy-title">Inclusive Code<br />Academy</h1>
-          <p>Build your first website, animate with code, and put your skills to work in two hands-on projects.</p>
+          <p>
+            Build your first website, animate with code, and put your skills to work in two hands-on
+            projects.
+          </p>
           <a class="button primary" id="continue-course" href="#lesson">Start learning</a>
         </div>
         <aside class="hero-progress" aria-labelledby="progress-title">
           <h2 id="progress-title">Your progress</h2>
           <p id="total-progress">0 lessons complete</p>
-          <progress id="course-progress" value="0" max="32" aria-labelledby="progress-title"></progress>
+          <progress
+            id="course-progress"
+            value="0"
+            max="32"
+            aria-labelledby="progress-title"
+          ></progress>
           <div class="track-progress">
-            <span><svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#brand-html5"></use></svg> Web development</span><strong id="html-progress">0 / 20</strong>
-            <span><svg class="module-icon" aria-hidden="true" focusable="false"><use href="assets/module-icons.svg?v=20261112-icons-2#brand-p5dotjs"></use></svg> Creative coding</span><strong id="p5-progress">0 / 12</strong>
+            <span
+              ><svg class="module-icon" aria-hidden="true" focusable="false">
+                <use href="assets/module-icons.svg?v=20261112-icons-2#brand-html5"></use>
+              </svg>
+              Web development</span
+            ><strong id="html-progress">0 / 20</strong>
+            <span
+              ><svg class="module-icon" aria-hidden="true" focusable="false">
+                <use href="assets/module-icons.svg?v=20261112-icons-2#brand-p5dotjs"></use>
+              </svg>
+              Creative coding</span
+            ><strong id="p5-progress">0 / 12</strong>
           </div>
         </aside>
       </section>
@@ -47,9 +69,14 @@
         <div class="section-heading">
           <div>
             <h2 id="course-title">Course guide</h2>
-            <p>New to coding? Start with HTML foundations. Choose Creative coding if you want to learn by drawing and making games.</p>
+            <p>
+              New to coding? Start with HTML foundations. Choose Creative coding if you want to
+              learn by drawing and making games.
+            </p>
           </div>
-          <button id="reset-course" class="button quiet" type="button">Reset academy progress</button>
+          <button id="reset-course" class="button quiet" type="button">
+            Reset academy progress
+          </button>
         </div>
         <div class="course-layout">
           <aside class="course-nav panel" aria-label="Course modules">
@@ -67,18 +94,35 @@
               <h2 id="lesson-title" tabindex="-1"></h2>
               <p id="lesson-concept"></p>
               <div class="practice">
-                <div><h3>Try it</h3><ol id="lesson-tasks"></ol></div>
-                <div><h3>Check your work</h3><p id="lesson-check"></p></div>
+                <div>
+                  <h3>Try it</h3>
+                  <ol id="lesson-tasks"></ol>
+                </div>
+                <div>
+                  <h3>Check your work</h3>
+                  <p id="lesson-check"></p>
+                </div>
               </div>
             </div>
             <div class="workbench">
               <div class="workspace-pane">
                 <div class="pane-heading">
                   <label for="raw-code" id="editor-label">index.html</label>
-                  <button type="button" class="button primary compact" id="run-code">Run code</button>
+                  <button type="button" class="button primary compact" id="run-code">
+                    Run code
+                  </button>
                 </div>
-                <textarea id="raw-code" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-describedby="editor-help"></textarea>
-                <p id="editor-help" class="pane-help">Ctrl or ⌘ + Enter to run. Drafts save in this browser.</p>
+                <textarea
+                  id="raw-code"
+                  spellcheck="false"
+                  autocapitalize="off"
+                  autocomplete="off"
+                  wrap="off"
+                  aria-describedby="editor-help"
+                ></textarea>
+                <p id="editor-help" class="pane-help">
+                  Ctrl or ⌘ + Enter to run. Drafts save in this browser.
+                </p>
               </div>
               <div class="workspace-pane">
                 <div class="pane-heading">
@@ -90,12 +134,18 @@
             </div>
             <div class="lesson-actions">
               <div class="action-group">
-                <button type="button" class="button quiet" id="restore-starter">Reset starter</button>
-                <button type="button" class="button quiet" id="read-lesson">Read lesson aloud</button>
+                <button type="button" class="button quiet" id="restore-starter">
+                  Reset starter
+                </button>
+                <button type="button" class="button quiet" id="read-lesson">
+                  Read lesson aloud
+                </button>
               </div>
               <div class="action-group">
                 <button type="button" class="button quiet" id="previous-lesson">Previous</button>
-                <button type="button" class="button" id="complete-lesson" aria-pressed="false">Mark complete</button>
+                <button type="button" class="button" id="complete-lesson" aria-pressed="false">
+                  Mark complete
+                </button>
                 <button type="button" class="button primary" id="next-lesson">Next lesson</button>
               </div>
               <p class="save-status" id="save-status" role="status"></p>
@@ -103,10 +153,14 @@
           </article>
         </div>
       </section>
-      <noscript><p>Turn on JavaScript to use the course editor and save lesson progress.</p></noscript>
+      <noscript
+        ><p>Turn on JavaScript to use the course editor and save lesson progress.</p></noscript
+      >
     </main>
     <footer class="wrap">
-      Need help with a concept? Open the Learning Library and select <strong>Call AI</strong> to talk to Vilox.
+      Need help with a concept? Open the Learning Library and select <strong>Call AI</strong> to
+      talk to Vilox.
     </footer>
+    <script src="js/features/learning/portfolio-bridge.js?v=20261121-learning2"></script>
   </body>
 </html>

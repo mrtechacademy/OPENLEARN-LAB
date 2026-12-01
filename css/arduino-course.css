@@ -1,0 +1,42 @@
+/* Arduino Maker Course roadmap and lesson activities. */
+.maker-course {
+  margin-block: 1.25rem;
+  padding: clamp(1.2rem, 3vw, 2rem);
+  border: 1px solid var(--home-line);
+  border-radius: 1.25rem;
+  background: var(--home-panel);
+  color: var(--home-ink);
+}
+.maker-course.hidden { display: none; }
+.maker-course-kicker {
+  margin-bottom: .5rem;
+  color: var(--home-accent);
+  font-size: .875rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+.maker-course h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; line-height: 1.3; }
+.maker-course-description { max-width: 44rem; margin-top: .65rem; color: var(--home-muted); line-height: 1.7; }
+.maker-course-note { margin-block: 1rem; color: var(--home-muted); font-size: .875rem; line-height: 1.7; }
+.maker-course-actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-block: 1.25rem; }
+.maker-course-actions button, .maker-course-unit {
+  min-height: 44px;
+  padding: .75rem 1rem;
+  border: 1px solid var(--home-line);
+  border-radius: .7rem;
+  background: var(--home-panel);
+  color: var(--home-ink);
+  text-align: left;
+  font-weight: 600;
+}
+.maker-course-actions .maker-course-primary { background: var(--home-accent); color: var(--home-panel); border-color: var(--home-accent); }
+.maker-course button:hover { filter: brightness(.94); }
+.maker-course button:focus-visible, .maker-course summary:focus-visible { outline: 3px solid var(--home-accent); outline-offset: 3px; }
+.maker-course progress { display: block; width: 100%; height: .6rem; margin-block: .5rem 1rem; accent-color: var(--home-accent); }
+.maker-course summary { cursor: pointer; padding-block: .5rem; font-weight: 700; }
+.maker-course-roadmap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; padding-top: .75rem; }
+.maker-course-unit span { display: block; font-size: .875rem; font-weight: 400; color: var(--home-muted); margin-top: .3rem; }
+.maker-knowledge-check { margin-block: 1rem; padding: 1rem; border: 1px solid currentColor; border-radius: .75rem; }
+.maker-knowledge-check summary { cursor: pointer; font-weight: 700; }
+.maker-knowledge-check p { margin-top: .75rem; }
+@media (max-width: 540px) { .maker-course-roadmap { grid-template-columns: 1fr; } }

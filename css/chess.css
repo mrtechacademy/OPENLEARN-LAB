@@ -3,9 +3,46 @@
 }
 :root {
   color-scheme: light;
+  --chess-page: #f0f4fa;
+  --chess-ink: #18243e;
+  --chess-panel: #fff;
+  --chess-border: #b8c6db;
+  --chess-control-border: #738399;
+  --chess-link: #234b78;
+  --chess-muted: #3f526c;
+  --chess-focus: #8d2482;
+  --chess-result: #eaf3fa;
+  --chess-result-border: #587b9b;
+  --chess-win: #e7f5eb;
+  --chess-win-border: #3a7955;
+  --chess-loss: #fff0f1;
+  --chess-loss-border: #a16066;
+  --chess-board-border: #29425b;
+  --chess-square-light: #eef3f5;
+  --chess-square-dark: #92aec5;
   font-family: system-ui, sans-serif;
-  color: #18243e;
-  background: #f0f4fa;
+  color: var(--chess-ink);
+  background: var(--chess-page);
+}
+:root[data-display-theme='dark'] {
+  color-scheme: dark;
+  --chess-page: #111a28;
+  --chess-ink: #edf4fb;
+  --chess-panel: #1b283b;
+  --chess-border: #40516b;
+  --chess-control-border: #8294ac;
+  --chess-link: #a9d6ff;
+  --chess-muted: #c3cfdf;
+  --chess-focus: #e8a9eb;
+  --chess-result: #20364a;
+  --chess-result-border: #80b4d6;
+  --chess-win: #173c2d;
+  --chess-win-border: #79ca99;
+  --chess-loss: #452931;
+  --chess-loss-border: #e6a0ac;
+  --chess-board-border: #8294ac;
+  --chess-square-light: #bacbd6;
+  --chess-square-dark: #7895ab;
 }
 body {
   margin: 0;
@@ -28,7 +65,7 @@ li {
   line-height: 1.5;
 }
 .back {
-  color: #234b78;
+  color: var(--chess-link);
   font-weight: 700;
 }
 .game-layout {
@@ -39,9 +76,9 @@ li {
 }
 aside {
   padding: 16px;
-  border: 1px solid #b8c6db;
+  border: 1px solid var(--chess-border);
   border-radius: 14px;
-  background: #fff;
+  background: var(--chess-panel);
   margin-top: 12px;
 }
 .controls {
@@ -60,9 +97,9 @@ select,
 input {
   min-height: 44px;
   padding: 8px 12px;
-  border: 1px solid #738399;
+  border: 1px solid var(--chess-control-border);
   border-radius: 8px;
-  background: #fff;
+  background: var(--chess-panel);
 }
 .controls button,
 select {
@@ -76,7 +113,7 @@ button:focus-visible,
 select:focus-visible,
 input:focus-visible,
 a:focus-visible {
-  outline: 3px solid #8d2482;
+  outline: 3px solid var(--chess-focus);
   outline-offset: 2px;
 }
 #status {
@@ -86,18 +123,18 @@ a:focus-visible {
 .game-result {
   margin: 12px 0;
   padding: 16px;
-  border: 2px solid #587b9b;
+  border: 2px solid var(--chess-result-border);
   border-radius: 12px;
-  background: #eaf3fa;
+  background: var(--chess-result);
   overflow-wrap: anywhere;
 }
 .game-result[data-tone='win'] {
-  border-color: #3a7955;
-  background: #e7f5eb;
+  border-color: var(--chess-win-border);
+  background: var(--chess-win);
 }
 .game-result[data-tone='loss'] {
-  border-color: #a16066;
-  background: #fff0f1;
+  border-color: var(--chess-loss-border);
+  background: var(--chess-loss);
 }
 .result-label {
   margin: 0 0 4px;
@@ -127,7 +164,7 @@ a:focus-visible {
 }
 .bot-note {
   margin: -4px 0 12px;
-  color: #3f526c;
+  color: var(--chess-muted);
   font-size: 0.875rem;
 }
 .chess-credits {
@@ -137,14 +174,14 @@ a:focus-visible {
   font-size: 0.875rem;
 }
 .chess-credits a {
-  color: #234b78;
+  color: var(--chess-link);
 }
 #board {
   display: grid;
   grid-template-columns: repeat(8, minmax(0, 1fr));
   width: 100%;
   aspect-ratio: 1;
-  border: 2px solid #29425b;
+  border: 2px solid var(--chess-board-border);
   border-radius: 8px;
   overflow: hidden;
 }
@@ -156,7 +193,7 @@ a:focus-visible {
   padding: 0;
   display: grid;
   place-items: center;
-  background: #eef3f5;
+  background: var(--chess-square-light);
   cursor: pointer;
   font:
     clamp(20px, 6vw, 45px) / 1 'Segoe UI Symbol',
@@ -164,7 +201,7 @@ a:focus-visible {
     sans-serif;
 }
 .square.dark {
-  background: #92aec5;
+  background: var(--chess-square-dark);
 }
 .square:disabled {
   cursor: default;
@@ -204,7 +241,7 @@ a:focus-visible {
   position: absolute;
   inset: auto auto 2px 2px;
   font: 600 9px system-ui;
-  color: #183b50;
+  color: #142338;
 }
 label,
 select {
@@ -219,7 +256,7 @@ select {
 #room-active {
   margin: 12px 0;
   padding: 12px;
-  border: 1px solid #9cafca;
+  border: 1px solid var(--chess-border);
   border-radius: 10px;
 }
 #room-form input,
@@ -230,7 +267,7 @@ select {
 #device-players {
   min-width: 0;
   margin: 12px 0;
-  border: 1px solid #9cafca;
+  border: 1px solid var(--chess-border);
   border-radius: 10px;
 }
 .room-code {
@@ -243,9 +280,9 @@ select {
 .leaderboard {
   margin-top: 20px;
   padding: 16px;
-  border: 1px solid #9cafca;
+  border: 1px solid var(--chess-border);
   border-radius: 14px;
-  background: #fff;
+  background: var(--chess-panel);
 }
 .leaderboard table {
   width: 100%;
@@ -254,7 +291,7 @@ select {
 .leaderboard th,
 .leaderboard td {
   padding: 8px 6px;
-  border-bottom: 1px solid #b8c6db;
+  border-bottom: 1px solid var(--chess-border);
   text-align: right;
 }
 .leaderboard th:first-child,

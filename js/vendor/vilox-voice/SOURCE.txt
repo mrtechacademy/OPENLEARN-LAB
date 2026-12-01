@@ -1,0 +1,4 @@
+eSpeak-NG JavaScript/WASM package espeak-ng 1.0.2, unmodified.
+License: GPL-3.0-or-later; see LICENSE.txt.
+Corresponding package source and build instructions: https://github.com/ianmarmour/espeak-ng.js
+Upstream synthesis source: https://github.com/espeak-ng/espeak-ng

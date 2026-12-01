@@ -50,3 +50,26 @@ The numbered files in `js/parts/` are source fragments, not standalone scripts. 
 ## Formatting
 
 Use the workspace `.vscode/settings.json` formatting rules in VS Code. Keep page script order aligned with `js/module-registry.json` when adding, removing, or moving a script.
+
+## My Learning and private saving
+
+| Path | Responsibility |
+| --- | --- |
+| js/features/learning/learning-model.js | Stable lesson paths, local-day goals, review scheduling, badges, safe offline imports |
+| js/content/courses/guided-projects.js | Three original six-step projects and the bilingual audio guide |
+| js/features/learning/learning-journey.js | Dashboard, paths, guided projects, portfolio, assignments, review, badges, and read-along UI |
+| js/features/learning/cloud-progress.js | Opt-in account-bound Neon sync, revision conflicts, offline retry, backup and restore |
+| js/features/learning/offline-packs.js | Standalone lesson packs with no external resources |
+| js/features/learning/portfolio-bridge.js | Explicit snapshots from builders and Coding Academy |
+| js/features/accessibility/device-check.js | Private eight-second microphone level test |
+| api/progress.mjs | Session-authenticated private database save/load, payload limits, revision checks |
+| api/session.mjs | Google sign-in and shared signed-cookie validation |
+| css/learning-journey.css | Responsive My Learning interface and print report styling |
+
+Neon is attached to the existing Vercel project through its Free Marketplace integration. DATABASE_URL stays in private server configuration. Never copy environment files, database passwords, or session keys into public-site or browser scripts.
+
+## Animated landing photograph
+
+- js/features/learning/photo-scene.js controls in-photo effects, Pause, visibility and reduced-motion preferences.
+- css/photo-scene.css animates the plant leaves, mug steam, photographed LEDs, and notebook handwriting.
+- index.html contains a coordinate-aligned SVG over the unchanged assets/learning-workspace.webp photograph. The SVG uses the same cover crop at each screen size.

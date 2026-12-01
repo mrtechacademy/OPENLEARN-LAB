@@ -1,4 +1,4 @@
-﻿<# OPENLEARN LAB server and API; Windows PowerShell 5.1+. #>
+<# OPENLEARN LAB server and API; Windows PowerShell 5.1+. #>
 [CmdletBinding()]
 param([int]$Port=0,[switch]$Public,[string]$DataPath='',[switch]$Preview)
 $ErrorActionPreference='Stop'
@@ -371,7 +371,7 @@ function HandleApi {
     $relative=$file.Substring($rootPrefix.Length)
     if(@($relative.Split([IO.Path]::DirectorySeparatorChar)|Where-Object{$_.StartsWith('.')}).Count -gt 0){Fail 404 'Not found.';return}
     if(-not(Test-Path -LiteralPath $file -PathType Leaf)){Fail 404 'Not found.';return}
-    $types=@{'.html'='text/html; charset=utf-8';'.js'='application/javascript; charset=utf-8';'.mjs'='application/javascript; charset=utf-8';'.css'='text/css; charset=utf-8';'.json'='application/json; charset=utf-8';'.webmanifest'='application/manifest+json';'.svg'='image/svg+xml';'.png'='image/png';'.jpg'='image/jpeg';'.jpeg'='image/jpeg';'.webp'='image/webp';'.ico'='image/x-icon';'.mp3'='audio/mpeg';'.woff2'='font/woff2'}
+    $types=@{'.html'='text/html; charset=utf-8';'.js'='application/javascript; charset=utf-8';'.mjs'='application/javascript; charset=utf-8';'.css'='text/css; charset=utf-8';'.json'='application/json; charset=utf-8';'.webmanifest'='application/manifest+json';'.svg'='image/svg+xml';'.png'='image/png';'.jpg'='image/jpeg';'.jpeg'='image/jpeg';'.webp'='image/webp';'.ico'='image/x-icon';'.mp3'='audio/mpeg';'.mp4'='video/mp4';'.woff2'='font/woff2'}
     if($file -match '(?i)\.(bak|ps1|bat|exe|dll|gguf|bin|log|msi)$'){Fail 404 'Not found.';return}
     $ext=[IO.Path]::GetExtension($file).ToLowerInvariant();$contentType=$types[$ext];if(-not $contentType){$contentType='application/octet-stream'}
     $bytes=[IO.File]::ReadAllBytes($file);$script:Res.ContentType=$contentType

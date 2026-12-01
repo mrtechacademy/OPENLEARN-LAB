@@ -1154,14 +1154,20 @@ function renderHome() {
         grad: 'from-emerald-500 to-teal-600',
         badge: 'bg-emerald-100 text-emerald-700',
       };
-      return `<button onclick="openTopic('${k}')" class="topic-card text-left bg-white rounded-2xl border border-slate-200 p-5 pt-0 overflow-hidden hover:-translate-y-0.5 hover:shadow-xl transition shadow-sm">
-      <div class="h-2 -mx-5 mb-4 bg-gradient-to-r ${S.grad}"></div>
-      <div class="flex items-start justify-between"><div class="text-3xl w-12 h-12 rounded-xl flex items-center justify-center ${S.badge}">${topicIcon(k, 'md')}</div><i data-lucide="chevron-right" class="w-4 h-4 text-slate-300 mt-1"></i></div>
-      <div class="font-extrabold text-slate-900 mt-3">${T.n}</div>
-      <div class="text-xs text-slate-500 mt-1">${T.tag}</div>
-      <div class="mt-4 h-1.5 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r ${S.grad} rounded-full" style="width:${Math.max(pct, 2)}%"></div></div>
-      <div class="text-[11px] text-slate-400 mt-1.5">${done}/${T.L.length} lessons</div>
-    </button>`;
+      return `<button type="button" onclick="openTopic('${k}')" class="topic-card landing-topic">
+        <span class="landing-topic-icon ${S.badge}">${topicIcon(k, 'md')}</span>
+        <span class="landing-topic-copy">
+          <strong>${escHtml(T.n)}</strong>
+          <span>${escHtml(T.tag)}</span>
+        </span>
+        <span class="landing-topic-meta">
+          <span>${T.L.length} lessons</span>
+          <span>${done ? `${done} completed` : 'Start learning'}</span>
+        </span>
+        <span class="landing-topic-progress" role="progressbar" aria-label="Progress in ${escHtml(T.n)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pct)}">
+          <span style="width:${pct}%"></span>
+        </span>
+      </button>`;
     })
     .join('');
   const sec = document.getElementById('search-lessons'),
@@ -1220,16 +1226,16 @@ function renderHome() {
     list.innerHTML = html;
   } else sec.classList.add('hidden');
   const done = totalCount();
-  document.getElementById('total-progress').textContent = `✅ ${done}/${TOTAL_LESSONS} lessons`;
+  document.getElementById('total-progress').textContent = `${done} of ${TOTAL_LESSONS.toLocaleString()} lessons completed`;
   const qk = Object.keys(store.quizBest);
   document.getElementById('quiz-best-badge').textContent = qk.length
-    ? `🏆 Best score: ${Math.max(...qk.map((k) => store.quizBest[k])).toLocaleString()}`
+    ? `Best score: ${Math.max(...qk.map((k) => store.quizBest[k])).toLocaleString()}`
     : 'No scores yet — take your first quiz!';
   const st = readingStreak();
   document.getElementById('reading-stats-badge').textContent =
-    `${done} lessons read · ${st > 0 ? '🔥 ' + st + '-day streak' : 'start a streak today'}`;
+    `${done} lessons read · ${st > 0 ? st + '-day streak' : 'start a streak today'}`;
   document.getElementById('work-stats-badge').textContent =
-    `${done}/${TOTAL_LESSONS} lessons · auto-saved ✓`;
+    `${done} of ${TOTAL_LESSONS.toLocaleString()} lessons · saved in this browser`;
   const ex = (store.explored || []).length;
   document.getElementById('explore-badge').textContent = ex
     ? `${ex} topic${ex === 1 ? '' : 's'} explored`
@@ -1268,13 +1274,14 @@ function renderTopic() {
   const resources = document.getElementById('topic-resources');
   resources.classList.toggle('hidden', !T.resources?.length);
   resources.innerHTML = T.resources?.length
-    ? `<h2 class="mb-2 text-sm font-bold text-slate-900">Official browser guides</h2><ul class="flex flex-wrap gap-2">${T.resources.map(([name, url]) => `<li><a class="pbtn inline-flex text-sm" href="${escHtml(url)}" target="_blank" rel="noopener noreferrer">${escHtml(name)}</a></li>`).join('')}</ul>`
+    ? `<h2 class="mb-2 text-sm font-bold text-slate-900">Official reference guides</h2><ul class="flex flex-wrap gap-2">${T.resources.map(([name, url]) => `<li><a class="pbtn inline-flex text-sm" href="${escHtml(url)}" target="_blank" rel="noopener noreferrer">${escHtml(name)}</a></li>`).join('')}</ul>`
     : '';
   const done = countTopic(state.topic),
     total = T.L.length;
   document.getElementById('topic-progress-bar').style.width = (done / total) * 100 + '%';
   document.getElementById('topic-progress-text').textContent =
     `${done} of ${total} lessons completed`;
+  renderTopicCourse();
   renderTopicLessons();
   document
     .getElementById('web-builder-launch')
@@ -1296,6 +1303,38 @@ function renderTopic() {
     .classList.toggle('hidden', state.topic !== 'gamedev');
   refreshIcons();
 }
+// Structured course guides use the same stable lesson IDs as the main library.
+function renderTopicCourse() {
+  const element = document.getElementById('topic-course');
+  const course = LIB[state.topic].course;
+  element.classList.toggle('hidden', !course);
+  if (!course) {
+    element.innerHTML = '';
+    return;
+  }
+  const key = state.topic;
+  const completed = course.units.reduce((sum, unit) => sum + Array.from({ length: unit.count }, (_, offset) => !!store.learned[key + '-' + (unit.index + offset)]).filter(Boolean).length, 0);
+  element.innerHTML = `<p class="maker-course-kicker">200 practical lessons · 20 units · beginner to intermediate</p>
+    <h2 id="maker-course-title">${escHtml(course.title)}</h2>
+    <p class="maker-course-description">${escHtml(course.description)}</p>
+    <div class="maker-course-actions">
+      <button class="maker-course-primary" type="button" onclick="continueMakerCourse()">${completed ? completed === course.count ? 'Review the course' : 'Continue the course' : 'Start the course'}</button>
+      <button type="button" onclick="showScreen('circuit')">Open Circuit Lab</button>
+    </div>
+    <p>${completed} of ${course.count} course lessons completed</p>
+    <progress max="${course.count}" value="${completed}" aria-label="Arduino Maker Course progress"></progress>
+    <p class="maker-course-note">Start with an UNO R3 or follow the diagrams first. Code examples target the UNO R3. Check your board's pinout and voltage before connecting parts. Ask a grown-up to help with tools and power supplies.</p>
+    <details><summary>Explore the course roadmap</summary><div class="maker-course-roadmap">${course.units.map((unit) => `<button class="maker-course-unit" type="button" onclick="openLesson('${key}',${unit.index})">${escHtml(unit.title)}<span>${unit.count} lessons</span></button>`).join('')}</div></details>`;
+}
+
+function continueMakerCourse() {
+  const course = LIB[state.topic].course;
+  if (!course) return;
+  let next = LIB[state.topic].L.findIndex((_, index) => index >= course.start && index < course.start + course.count && !store.learned[state.topic + '-' + index]);
+  if (next < 0) next = course.start;
+  openLesson(state.topic, next);
+}
+
 // Lessons grouped into units (Foundations → advanced), each collapsible with its own progress.
 function renderTopicLessons() {
   const k = state.topic,

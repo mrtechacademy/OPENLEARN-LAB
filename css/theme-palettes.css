@@ -1,0 +1,162 @@
+/* Named palettes share colors across the library, reading tools, builders, and Chess. */
+html[data-color-theme='ocean'] {
+  --palette-bg: #edf6fc;
+  --palette-panel: #ffffff;
+  --palette-ink: #12314b;
+  --palette-muted: #465f73;
+  --palette-line: #b6ccdd;
+  --palette-accent: #075985;
+  --palette-tint: #dceef9;
+  --palette-square-light: #eef6fa;
+  --palette-square-dark: #8eafc7;
+}
+html[data-color-theme='forest'] {
+  --palette-bg: #eef5ef;
+  --palette-panel: #fbfefb;
+  --palette-ink: #193c2c;
+  --palette-muted: #496450;
+  --palette-line: #b8cebc;
+  --palette-accent: #24613d;
+  --palette-tint: #deeddf;
+  --palette-square-light: #edf4e9;
+  --palette-square-dark: #8baa8c;
+}
+html[data-color-theme='lavender'] {
+  --palette-bg: #f4f0fb;
+  --palette-panel: #fefcff;
+  --palette-ink: #302347;
+  --palette-muted: #655578;
+  --palette-line: #ccbfdf;
+  --palette-accent: #68439c;
+  --palette-tint: #e9dff5;
+  --palette-square-light: #f2ecfa;
+  --palette-square-dark: #b4a0cf;
+}
+html[data-color-theme='sunset'] {
+  --palette-bg: #fff2ed;
+  --palette-panel: #fffdfb;
+  --palette-ink: #4b2b24;
+  --palette-muted: #78554b;
+  --palette-line: #e1c0b4;
+  --palette-accent: #a13e28;
+  --palette-tint: #f9dfd3;
+  --palette-square-light: #fff0e5;
+  --palette-square-dark: #cea08a;
+}
+html[data-color-theme='midnight'] {
+  --palette-bg: #0d1428;
+  --palette-panel: #18233d;
+  --palette-ink: #edf2ff;
+  --palette-muted: #b9c8e5;
+  --palette-line: #425475;
+  --palette-accent: #adc6ff;
+  --palette-tint: #293c60;
+  --palette-square-light: #bfcce5;
+  --palette-square-dark: #7e91b3;
+}
+html[data-color-theme='sepia'] {
+  --palette-bg: #f6efdf;
+  --palette-panel: #fffaf0;
+  --palette-ink: #403323;
+  --palette-muted: #6b5a42;
+  --palette-line: #cdbd9f;
+  --palette-accent: #78502d;
+  --palette-tint: #ebe0c9;
+  --palette-square-light: #f6ecd6;
+  --palette-square-dark: #b6a07a;
+}
+html[data-theme-palette][data-color-theme] {
+  --home-bg: var(--palette-bg);
+  --home-panel: var(--palette-panel);
+  --home-ink: var(--palette-ink);
+  --home-muted: var(--palette-muted);
+  --home-line: var(--palette-line);
+  --home-accent: var(--palette-accent);
+  --home-tint: var(--palette-tint);
+  --display-bg: var(--palette-bg);
+  --display-panel: var(--palette-panel);
+  --display-ink: var(--palette-ink);
+  --display-muted: var(--palette-muted);
+  --display-border: var(--palette-line);
+  --chess-page: var(--palette-bg);
+  --chess-panel: var(--palette-panel);
+  --chess-ink: var(--palette-ink);
+  --chess-muted: var(--palette-muted);
+  --chess-border: var(--palette-line);
+  --chess-control-border: var(--palette-muted);
+  --chess-link: var(--palette-accent);
+  --chess-focus: var(--palette-accent);
+  --chess-result: var(--palette-tint);
+  --chess-result-border: var(--palette-muted);
+  --chess-board-border: var(--palette-muted);
+  --chess-square-light: var(--palette-square-light);
+  --chess-square-dark: var(--palette-square-dark);
+}
+html[data-theme-palette] body,
+html[data-theme-palette] :is(#screen-library, [class~='bg-slate-50']) {
+  background: var(--palette-bg) !important;
+  color: var(--palette-ink) !important;
+}
+html[data-theme-palette] :is(#topnav, .bg-white, .bg-white\/90, .bg-slate-100, .bg-slate-200, .panel, .toolbar, .pbtn, .reading-settings-panel, .reading-settings-panel select, .reading-settings-panel button, .unit) {
+  background: var(--palette-panel) !important;
+  color: var(--palette-ink) !important;
+  border-color: var(--palette-line) !important;
+}
+html[data-theme-palette] :is(.text-slate-950, .text-slate-900, .text-slate-800, #lesson-body) { color: var(--palette-ink) !important; }
+html[data-theme-palette] :is(.text-slate-700, .text-slate-600, .text-slate-500, .text-slate-400) { color: var(--palette-muted) !important; }
+html[data-theme-palette] :is(input, select, textarea):not([type='checkbox'], [type='radio'], [type='range'], [type='color']) {
+  background: var(--palette-panel) !important;
+  color: var(--palette-ink) !important;
+  border-color: var(--palette-muted) !important;
+}
+html[data-theme-palette] :is(.landing-button-primary, #topnav #acct-btn, .chess-action, .controls button[aria-pressed='true']) {
+  background: var(--palette-accent) !important;
+  color: var(--palette-panel) !important;
+  border-color: var(--palette-accent) !important;
+}
+html[data-theme-palette] :is(.landing-button-primary, #topnav #acct-btn):hover { filter: brightness(.93); }
+html[data-theme-palette] :is(button, a, input, select, textarea):focus-visible {
+  outline-color: var(--palette-accent) !important;
+}
+/* The chooser remains usable in short windows and on small phones. */
+.site-theme-panel {
+  width: 20rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .35rem;
+  max-height: min(36rem, calc(100dvh - 7rem));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.site-theme-panel[hidden] { display: none; }
+.site-theme-panel p, .site-theme-panel [data-site-theme='system'] { grid-column: 1 / -1; }
+.site-theme-panel button {
+  display: grid;
+  grid-template-columns: 1.25rem 1fr 1rem;
+  gap: .4rem;
+  padding-inline: .5rem;
+  font-size: .875rem;
+  line-height: 1.5;
+}
+.site-theme-panel button::before {
+  content: '';
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 1px solid #65758b;
+  border-radius: .35rem;
+  background: linear-gradient(135deg, var(--preview-bg) 50%, var(--preview-accent) 50%);
+}
+.site-theme-panel button::after { content: ''; grid-column: 3; margin: 0; }
+.site-theme-panel button[aria-pressed='true']::after { margin: 0; }
+[data-site-theme='light'] { --preview-bg: #ffffff; --preview-accent: #176452; }
+[data-site-theme='dark'] { --preview-bg: #101d1b; --preview-accent: #a5dfbd; }
+[data-site-theme='ocean'] { --preview-bg: #edf6fc; --preview-accent: #075985; }
+[data-site-theme='forest'] { --preview-bg: #eef5ef; --preview-accent: #24613d; }
+[data-site-theme='lavender'] { --preview-bg: #f4f0fb; --preview-accent: #68439c; }
+[data-site-theme='sunset'] { --preview-bg: #fff2ed; --preview-accent: #a13e28; }
+[data-site-theme='midnight'] { --preview-bg: #0d1428; --preview-accent: #adc6ff; }
+[data-site-theme='sepia'] { --preview-bg: #f6efdf; --preview-accent: #78502d; }
+[data-site-theme='system'] { --preview-bg: #ffffff; --preview-accent: #18233d; }
+@media (max-width: 600px) {
+  .site-theme-panel { position: fixed; top: 4.5rem; right: 1rem; width: calc(100% - 2rem); max-height: calc(100dvh - 6rem); }
+}

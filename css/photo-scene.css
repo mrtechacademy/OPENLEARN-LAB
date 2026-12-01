@@ -1,0 +1,205 @@
+/* Effects are registered to the original photo's coordinates, including its cover crop. */
+.landing-photo-scene {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.3rem;
+}
+
+.landing-photo-scene .photo-effects {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.photo-steam {
+  fill: none;
+  stroke: #fff9e9;
+  stroke-width: 13;
+  stroke-linecap: round;
+  stroke-dasharray: 90 160;
+  opacity: 0;
+  filter: url(#photo-steam-softness);
+  animation: photo-steam-rise 5.8s linear infinite;
+}
+
+.photo-breeze {
+  transform-origin: 488px 150px;
+  animation: photo-leaf-air 7.5s ease-in-out infinite;
+}
+
+@keyframes photo-leaf-air {
+  0%,
+  100% {
+    transform: rotate(-0.25deg) translateX(-1px);
+  }
+  45% {
+    transform: rotate(0.5deg) translateX(2px);
+  }
+  72% {
+    transform: rotate(0.1deg) translateX(0);
+  }
+}
+
+.photo-steam:nth-child(2) {
+  stroke-width: 9;
+  animation-delay: -2.2s;
+  animation-duration: 6.5s;
+}
+
+.photo-steam:nth-child(3) {
+  stroke-width: 17;
+  animation-delay: -4.1s;
+  animation-duration: 7s;
+}
+
+.photo-led {
+  animation: photo-led-breathe 3.5s ease-in-out infinite;
+}
+
+.photo-led-green {
+  animation-delay: -1.3s;
+  animation-duration: 4.3s;
+}
+
+.photo-led-yellow {
+  animation-delay: -2.5s;
+  animation-duration: 4.8s;
+}
+
+.photo-led-board {
+  animation-duration: 2.8s;
+  animation-delay: -0.8s;
+}
+
+.photo-handwriting {
+  fill: none;
+  stroke: #554333;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: photo-write 11s linear infinite;
+}
+
+.landing-photo-scene[data-scene-motion='paused'] .photo-effects * {
+  animation-play-state: paused;
+}
+
+.photo-motion-toggle {
+  position: absolute;
+  right: 0.65rem;
+  bottom: 0.65rem;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #ffffff5c;
+  border-radius: 50%;
+  background: #17352deb;
+  color: #fff;
+  box-shadow: 0 2px 8px #0000001f;
+}
+
+.photo-motion-toggle[hidden] {
+  display: none;
+}
+
+.photo-motion-toggle:hover {
+  background: #15332f;
+}
+
+.photo-motion-toggle:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: -6px;
+}
+
+.photo-motion-toggle svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+.photo-play-icon,
+.photo-motion-toggle[aria-pressed='true'] .photo-pause-icon {
+  display: none;
+}
+
+.photo-motion-toggle[aria-pressed='true'] .photo-play-icon {
+  display: block;
+}
+
+@keyframes photo-steam-rise {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: 130;
+    transform: translateY(8px);
+  }
+  22% {
+    opacity: 0.35;
+  }
+  70% {
+    opacity: 0.24;
+  }
+  100% {
+    opacity: 0;
+    stroke-dashoffset: -170;
+    transform: translateY(-18px);
+  }
+}
+
+@keyframes photo-led-breathe {
+  0%,
+  12%,
+  52%,
+  100% {
+    opacity: 0.04;
+  }
+  25%,
+  39% {
+    opacity: 0.94;
+  }
+  70%,
+  82% {
+    opacity: 0.65;
+  }
+}
+
+@keyframes photo-write {
+  0%,
+  10% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  14% {
+    stroke-dashoffset: 1;
+    opacity: 0.85;
+  }
+  68%,
+  86% {
+    stroke-dashoffset: 0;
+    opacity: 0.85;
+  }
+  97% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+  100% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+}
+
+html[data-reduce-motion] .photo-effects,
+html[data-reduce-motion] .photo-motion-toggle {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-effects,
+  .photo-motion-toggle {
+    display: none;
+  }
+}
