@@ -47,9 +47,15 @@ function Token{$h=[string]$script:Req.Headers['Authorization'];if($h -match '^Be
 function CurrentUser{$t=Token;if($t.Length -ne 64){return $null};$script:Session=List sessions|Where-Object{$_.token -eq $t -and $_.exp -gt (Now)}|Select-Object -First 1;if(-not $script:Session){return $null};return List users|Where-Object{$_.id -eq $script:Session.userId}|Select-Object -First 1}
 function Body([int]$max=2097152){if($script:Req.ContentLength64 -gt $max){throw 'BODY_TOO_LARGE'};$m=New-Object IO.MemoryStream;$b=New-Object byte[] 8192;try{while(($n=$script:Req.InputStream.Read($b,0,$b.Length)) -gt 0){if($m.Length+$n -gt $max){throw 'BODY_TOO_LARGE'};$m.Write($b,0,$n)};return $Utf8.GetString($m.ToArray())}finally{$m.Dispose()}}
 function JsonBody([int]$max=65536){$t=Body $max;if(-not $t){return [pscustomobject]@{}};try{return $t|ConvertFrom-Json}catch{throw 'BAD_JSON'}}
-function Reply($v,[int]$code=200){$b=$Utf8.GetBytes((ConvertTo-Json -InputObject $v -Depth 20 -Compress));$script:Res.StatusCode=$code;$script:Res.ContentType='application/json; charset=utf-8';$script:Res.ContentLength64=$b.Length;$script:Res.OutputStream.Write($b,0,$b.Length);$script:Res.Close()}
+# HEAD gets the same headers as GET, but HttpListener rejects any response body.
+function SendBytes([byte[]]$bytes) {
+    $script:Res.ContentLength64 = $bytes.Length
+    if ($script:Req.HttpMethod -ne 'HEAD') { $script:Res.OutputStream.Write($bytes, 0, $bytes.Length) }
+    $script:Res.Close()
+}
+function Reply($v,[int]$code=200){$b=$Utf8.GetBytes((ConvertTo-Json -InputObject $v -Depth 20 -Compress));$script:Res.StatusCode=$code;$script:Res.ContentType='application/json; charset=utf-8';SendBytes $b}
 function Fail([int]$c,[string]$m){Reply @{error=$m} $c}
-function Plain([string]$v,[string]$type='text/plain; charset=utf-8'){$b=$Utf8.GetBytes($v);$script:Res.ContentType=$type;$script:Res.ContentLength64=$b.Length;$script:Res.OutputStream.Write($b,0,$b.Length);$script:Res.Close()}
+function Plain([string]$v,[string]$type='text/plain; charset=utf-8'){$b=$Utf8.GetBytes($v);$script:Res.ContentType=$type;SendBytes $b}
 function Limited([string]$k,[int]$max,[int]$sec){$now=Now;$h=@($script:Hits[$k]|Where-Object{$_ -gt ($now-$sec)});$script:Hits[$k]=$h;return $h.Count -ge $max}
 function Hit([string]$k){$script:Hits[$k]=@($script:Hits[$k])+(Now)}
 function Ip{$ip=$script:Req.RemoteEndPoint.Address;if([Net.IPAddress]::IsLoopback($ip)){foreach($n in @('CF-Connecting-IP','X-Real-IP','X-Forwarded-For')){$v=[string]$script:Req.Headers[$n];if($v){return $v.Split(',')[0].Trim()}}};return $ip.ToString()}
@@ -153,6 +159,18 @@ function HandleApi {
 
     if ($path -eq '/api/health' -and $method -eq 'GET') {
         Reply @{ok=$true;name='OPENLEARN LAB';version=3;preview=[bool]$Preview;ai=(Test-PrivateCallRequest);aiEngine=$DeepSeekEngine;users=@(List users).Count;googleClientId=(GoogleClient)}
+        return
+    }
+    # Pages check the hosted Google session and Neon saving (api/session.mjs, api/progress.mjs).
+    # Neither runs here, so answer in the same shape. Local accounts use /api/auth/me and /api/progress.
+    if ($path -eq '/api/session' -and $method -eq 'GET') {
+        $script:Res.Headers['Cache-Control'] = 'no-store'
+        Reply @{user=$null}
+        return
+    }
+    if ($path -eq '/api/progress' -and $method -eq 'GET' -and $script:Req.QueryString['status'] -eq '1') {
+        $script:Res.Headers['Cache-Control'] = 'no-store'
+        Reply @{configured=$false;provider='Neon'}
         return
     }
     if ($path -eq '/api/auth/register' -and $method -eq 'POST') {
@@ -376,7 +394,7 @@ function HandleApi {
     $ext=[IO.Path]::GetExtension($file).ToLowerInvariant();$contentType=$types[$ext];if(-not $contentType){$contentType='application/octet-stream'}
     $bytes=[IO.File]::ReadAllBytes($file);$script:Res.ContentType=$contentType
     if($ext -in @('.html','.webmanifest')){$script:Res.Headers['Cache-Control']='no-cache'}else{$script:Res.Headers['Cache-Control']='public, max-age=3600'}
-    $script:Res.ContentLength64=$bytes.Length;$script:Res.OutputStream.Write($bytes,0,$bytes.Length);$script:Res.Close()
+    SendBytes $bytes
 }
 $listener=New-Object Net.HttpListener
 $listenPrefix=if($Public){"http://+:$Port/"}else{"http://localhost:$Port/"}
