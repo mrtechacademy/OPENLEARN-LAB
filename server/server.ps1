@@ -1,4 +1,4 @@
-<# OPENLEARN LAB server and API; Windows PowerShell 5.1+. #>
+﻿<# OPENLEARN LAB server and API; Windows PowerShell 5.1+. #>
 [CmdletBinding()]
 param([int]$Port=0,[switch]$Public,[string]$DataPath='',[switch]$Preview)
 $ErrorActionPreference='Stop'
